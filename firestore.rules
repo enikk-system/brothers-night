@@ -1,0 +1,210 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return signedIn() && request.auth.uid == "KUymziijFUdIwOPbHAOCGzCCSyK2";
+    }
+    function isMaintenance() {
+      return exists(/databases/$(database)/documents/settings/site)
+        && get(/databases/$(database)/documents/settings/site).data.maintenance == true;
+    }
+    function canUse() {
+      return isAdmin() || (signedIn() && !isMaintenance());
+    }
+    function verifiedPlayerEmail() {
+      return signedIn() && request.auth.uid != "KUymziijFUdIwOPbHAOCGzCCSyK2"
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'password';
+    }
+    function canRank() {
+      return canUse() && verifiedPlayerEmail()
+        && exists(/databases/$(database)/documents/runPlayers/$(request.auth.uid))
+        && get(/databases/$(database)/documents/runPlayers/$(request.auth.uid)).data.blocked == false;
+    }
+    function validName(n) {
+      return n is string && n.matches('^[가-힣]{2,12}$');
+    }
+
+    // Existing invitation functions
+    match /settings/site {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['maintenance', 'message', 'updatedAt'])
+        && request.resource.data.maintenance is bool
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 300
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+    match /messages/{messageId} {
+      allow read: if canUse();
+      allow create: if canUse()
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'message', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 30
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 500
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if isAdmin();
+    }
+    match /rsvps/{userId} {
+      allow read, delete: if isAdmin() || (canUse() && request.auth.uid == userId);
+      allow create, update: if isAdmin() || (
+        canUse() && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'type', 'slots', 'note', 'updatedAt'])
+        && request.resource.data.uid == userId
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.type in ['전체 일정 참여', '저녁 일정만 참여', '일부 일정 참여']
+        && request.resource.data.slots is list
+        && request.resource.data.slots.size() <= 15
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 1000
+        && request.resource.data.updatedAt == request.time
+      );
+    }
+    match /feedback/{feedbackId} {
+      allow create: if canUse()
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'note', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.note is string
+        && request.resource.data.note.size() > 0
+        && request.resource.data.note.size() <= 1000
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Old rankings: retain, but disable all legacy client writes.
+    match /arcadeScores/{id} {
+      allow read: if isAdmin();
+    }
+    match /tteokRunSessions/{uid} {
+      allow read: if isAdmin();
+    }
+    match /tteokRunScores/{id} {
+      allow read: if isAdmin();
+    }
+    match /tteokRunSessionsV2/{uid} {
+      allow read: if isAdmin();
+    }
+    match /tteokRunScoresV2/{id} {
+      allow read: if isAdmin();
+    }
+
+    // Private player profiles, written atomically with a unique name claim.
+    match /runPlayers/{uid} {
+      allow get: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow list: if isAdmin();
+      allow create: if canUse() && verifiedPlayerEmail()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasAll(['uid','name','email','blocked','createdAt'])
+        && request.resource.data.keys().hasOnly(['uid','name','email','blocked','createdAt'])
+        && request.resource.data.uid == uid
+        && validName(request.resource.data.name)
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.blocked == false
+        && request.resource.data.createdAt == request.time
+        && getAfter(/databases/$(database)/documents/runPlayerNames/$(request.resource.data.name)).data.uid == uid
+        && getAfter(/databases/$(database)/documents/runPlayerNames/$(request.resource.data.name)).data.name == request.resource.data.name;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['blocked'])
+        && request.resource.data.blocked is bool;
+      allow delete: if false;
+    }
+    match /runPlayerNames/{name} {
+      allow read: if isAdmin();
+      allow create: if canUse() && verifiedPlayerEmail()
+        && validName(name)
+        && request.resource.data.keys().hasAll(['uid','name'])
+        && request.resource.data.keys().hasOnly(['uid','name'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name == name
+        && getAfter(/databases/$(database)/documents/runPlayers/$(request.auth.uid)).data.name == name
+        && getAfter(/databases/$(database)/documents/runPlayers/$(request.auth.uid)).data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    function validRunStart(uid) {
+      let d = request.resource.data;
+      return canRank() && request.auth.uid == uid
+        && d.keys().hasAll(['uid','runId','seed','startedAt','used'])
+        && d.keys().hasOnly(['uid','runId','seed','startedAt','used'])
+        && d.uid == uid
+        && d.runId is string
+        && d.runId.matches('^[0-9a-f-]{36}$')
+        && d.seed is int && d.seed > 0 && d.seed <= 4294967295
+        && d.startedAt == request.time && d.used == false;
+    }
+    match /tteokRunSessionsV3/{uid} {
+      allow get: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow list: if isAdmin();
+      allow create: if validRunStart(uid);
+      allow update: if (
+        validRunStart(uid)
+        && request.resource.data.runId != resource.data.runId
+        && request.time - resource.data.startedAt >= duration.value(5,'s')
+      ) || (
+        canRank() && request.auth.uid == uid
+        && resource.data.used == false
+        && request.resource.data.used == true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used'])
+        && getAfter(/databases/$(database)/documents/tteokRunScoresV3/$(resource.data.runId)).data.uid == uid
+        && getAfter(/databases/$(database)/documents/tteokRunScoresV3/$(resource.data.runId)).data.createdAt == request.time
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /tteokRunScoresV3/{scoreId} {
+      function validScore() {
+        let d = request.resource.data;
+        let session = get(/databases/$(database)/documents/tteokRunSessionsV3/$(request.auth.uid)).data;
+        let profile = get(/databases/$(database)/documents/runPlayers/$(request.auth.uid)).data;
+        return d.keys().hasAll(['uid','name','score','ticks','distance','items','seed','actions','createdAt'])
+          && d.keys().hasOnly(['uid','name','score','ticks','distance','items','seed','actions','createdAt'])
+          && d.uid == request.auth.uid
+          && d.name == profile.name
+          && session.runId == scoreId && session.used == false && session.seed == d.seed
+          && d.ticks is int && d.ticks > 0 && d.ticks <= 10000000
+          && d.distance is int && d.distance >= 0
+          && d.distance * 6 <= d.ticks && d.distance * 6 > d.ticks - 6
+          && d.items is int && d.items >= 0 && d.items * 32 <= d.ticks
+          && d.score is int && d.score == d.distance + d.items * 50
+          && d.actions is string && d.actions.size() <= 200000
+          && d.createdAt == request.time
+          && request.time - session.startedAt >= duration.value(d.ticks * 16,'ms')
+          && getAfter(/databases/$(database)/documents/tteokRunSessionsV3/$(request.auth.uid)).data.used == true;
+      }
+      function validLegacy() {
+        let d = request.resource.data;
+        let old = get(/databases/$(database)/documents/tteokRunScoresV2/$(d.legacyId)).data;
+        let p = get(/databases/$(database)/documents/runPlayers/$(d.uid)).data;
+        return d.keys().hasAll(['uid','name','score','ticks','distance','items','seed','actions','createdAt','legacyId'])
+          && d.keys().hasOnly(['uid','name','score','ticks','distance','items','seed','actions','createdAt','legacyId'])
+          && d.legacyId is string && scoreId == 'legacy-' + d.legacyId
+          && p.uid == d.uid && p.name == d.name && p.blocked == false
+          && d.score == old.score && d.ticks == old.ticks && d.distance == old.distance
+          && d.items == old.items && d.seed == old.seed && d.actions == old.actions
+          && d.createdAt == request.time;
+      }
+      allow read: if canUse();
+      allow create: if (canRank() && validScore()) || (isAdmin() && validLegacy());
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // Default deny.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
