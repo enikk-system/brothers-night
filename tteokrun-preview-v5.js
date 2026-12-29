@@ -1,88 +1,39 @@
-/* Tteokguk Run v5 runner: staged kitchen obstacles and conveyor fever. Prior engines remain immutable. */
-window.TteokRunEngineV5=(function engineFactory(){
-  "use strict";
-  const G=244,PX=112,STEP=1000/60,MAX_LOG=200000;
-  const foods=[["떡","#fff0d3"],["계란","#f8cf65"],["당근","#f59a54"],["파","#9bd68a"],["버섯","#d7b59c"],["고기","#e5a18b"]];
-  const speed=t=>5.8+12.2*Math.min(1,t/10800);
-  const level=t=>Math.min(10,1+Math.floor(t/1200));
-  function rng(s){s.rand^=s.rand<<13;s.rand^=s.rand>>>17;s.rand^=s.rand<<5;return (s.rand>>>0)/4294967296}
-  const SHIELD_TICKS=120,MAGNET_TICKS=300,DOUBLE_TICKS=300,MAX_GROUP=7,FOOD_POINTS=100,FEVER_GOAL=60,FEVER_TICKS=480;
-  function shieldRng(s){s.shieldRand^=s.shieldRand<<13;s.shieldRand^=s.shieldRand>>>17;s.shieldRand^=s.shieldRand<<5;return (s.shieldRand>>>0)/4294967296}
-  function make(seed){const s={rand:seed|0,t:0,y:G,vy:0,prev:0,hp:3,items:0,bonusItems:0,score:0,inv:0,objs:[],dead:false,next:45,last:"food",drop:false,world:0,shieldRand:(seed^0x9e3779b9)||1,shield:0,shields:0,blockedHits:0,magnet:0,magnets:0,double:0,doubles:0,heals:0,healed:0,magnetItems:0,nextSpecial:0,bag:[],gauge:0,fever:0,fevers:0,feverItems:0,feverScore:0,feverRoundScore:0,feverNext:0};s.nextSpecial=720+Math.floor(shieldRng(s)*481);return s}
-  function special(s){if(!s.bag.length){s.bag=["shield","heal","magnet","double"];for(let i=s.bag.length-1;i>0;i--){const j=Math.floor(shieldRng(s)*(i+1));[s.bag[i],s.bag[j]]=[s.bag[j],s.bag[i]]}}return s.bag.pop()}
-  function trail(s,type,b,f,v){
-    const spacing=Math.max(44,Math.round(v*4.0)),x=790;
-    let offsets,heights;
-    if(type==="pot"||type==="board"){offsets=[-2,-1,0,1,2];heights=[65,116,140,116,65]}
-    else if(["ladle","shelf","crusher"].includes(type)){offsets=[-2,-1,0,1,2];heights=[24,24,24,24,24]}
-    else{const count=5+Math.floor(shieldRng(s)*3);offsets=Array.from({length:count},(_,i)=>i-2);heights=offsets.map((_,i)=>b<.30?Math.round(30+100*Math.sin(Math.PI*i/(count-1))):35)}
-    // Keep groups within their own spatial slot at high speed.
-    const gapPixels=spacing;const due=s.t>=s.nextSpecial;const specialIndex=type==="pot"||type==="board"?0:Math.floor(offsets.length/2);
-    for(let i=0;i<offsets.length;i++){const kind=due&&i===specialIndex?special(s):"food";s.objs.push({x:x+offsets[i]*gapPixels,y:G-heights[i],w:29,h:28,type:kind,f:(f+i)%foods.length});if(kind!=="food")s.nextSpecial=s.t+840+Math.floor(shieldRng(s)*481)}
-  }
-  function overlap(x,y,w,h,X,Y,W,H){return x<X+W&&x+w>X&&y<Y+H&&y+h>Y}
-  function step(s,mask){
-    if(s.dead)return;
-    s.t++;const jump=!!(mask&1),slide=!!(mask&2),ground=s.y>=G-.1;
-    if(jump&&!(s.prev&1)&&ground&&!slide){s.vy=-13.8;s.y=G-.1}
-    if(slide&&s.y<G-.1){s.vy=Math.max(15,s.vy+2.5);s.drop=true}
-    s.prev=mask;s.vy+=.64;s.y+=s.vy;if(s.y>=G){s.y=G;s.vy=0;s.drop=false}
-    if(s.inv>0)s.inv--;if(s.shield>0)s.shield--;if(s.magnet>0)s.magnet--;if(s.double>0)s.double--;const v=speed(s.t),lv=level(s.t);s.world+=v;
-    if(s.fever>0){
-      if(s.t>=s.feverNext&&s.fever>Math.ceil((790+Math.max(44,Math.round(v*4))*2-PX)/v)+4){
-        const spacing=Math.max(44,Math.round(v*4));
-        for(let j=0;j<3;j++)s.objs.push({x:790+j*spacing,y:G-30,w:29,h:28,type:"food",f:(s.t+j)%foods.length,fever:true});
-        s.feverNext=s.t+Math.max(20,Math.ceil((spacing*3+25)/v));
-      }
-    }else if(s.t>=s.next){
-      const a=rng(s),b=rng(s),f=Math.floor(rng(s)*foods.length),hazard=s.t>200&&a<Math.min(.91,.45+lv*.055);
-      let type="food";
-      if(hazard){
-        if(lv>=10&&b<.14)type="crusher";
-        else if(lv>=5&&b<.30)type="combo";
-        else if(lv>=3&&b<.45)type="board";
-        else if(lv>=3&&b<.60)type="shelf";
-        else type=s.last==="pot"&&b<.76?"ladle":s.last==="ladle"&&b<.76?"pot":b<.5?"pot":"ladle";
-      }
-      const x=790;
-      if(type==="pot"){const w=lv>=5&&b<.28?64:48;s.objs.push({x,y:G-45,w,h:45,type,f:0})}
-      else if(type==="ladle")s.objs.push({x,y:0,w:52,h:G-30,type,f:0});
-      else if(type==="board")s.objs.push({x,y:G-36,w:96,h:36,type,f:0});
-      else if(type==="shelf")s.objs.push({x,y:0,w:132,h:G-30,type,f:0});
-      else if(type==="crusher")s.objs.push({x,y:0,w:62,h:G-110,type,f:0,phase:Math.floor(rng(s)*120)});
-      else if(type==="combo"){
-        const separation=Math.ceil(v*35)+65;
-        s.objs.push({x,y:G-45,w:48,h:45,type:"pot",f:0,combo:true});
-        s.objs.push({x:x+separation,y:0,w:52,h:G-30,type:"ladle",f:0,combo:true});
-        for(let j=0;j<3;j++)s.objs.push({x:x+separation-44+j*44,y:G-24,w:29,h:28,type:"food",f:(f+j)%foods.length});
-      }
-      trail(s,type==="combo"?"pot":type,b,f,v);
-      s.last=type;
-      const gap=lv<3?Math.max(32,Math.round(82-lv*5+rng(s)*14)):Math.max(58,Math.round(90-lv*3+rng(s)*14));
-      s.next=s.t+gap+(type==="combo"?40:0);
-    }
-    const ph=slide&&s.y>=G-.1?24:60,py=s.y-ph;
-    for(const o of s.objs){o.x-=v;if(o.gone)continue;
-      if(o.type==="crusher"){const phase=(s.t+o.phase)%120;const extension=phase<48?0:phase<64?(phase-48)/16:phase<96?1:Math.max(0,1-(phase-96)/24);o.h=G-110+80*extension;o.warning=phase>=32&&phase<64;}
-
-      const contact=overlap(PX+5,py+3,29,ph-5,o.x,o.y,o.w,o.h);
-      const attract=o.type==="food"&&s.magnet>0&&Math.abs(o.x+o.w/2-(PX+19))<=150&&Math.abs(o.y+o.h/2-(py+ph/2))<=160;
-      if(contact||attract){
-        o.gone=true;
-        if(o.type==="food"){s.items++;if(s.double>0)s.bonusItems++;if(attract&&!contact)s.magnetItems++;if(s.fever>0){s.feverItems++;s.feverScore+=FOOD_POINTS*(s.double>0?2:1);s.feverRoundScore+=FOOD_POINTS*(s.double>0?2:1)}else s.gauge=Math.min(FEVER_GOAL,s.gauge+1)}
-        else if(o.type==="shield"){s.shield=SHIELD_TICKS;s.shields++}
-        else if(o.type==="heal"){s.heals++;if(s.hp<3){s.hp++;s.healed++}}
-        else if(o.type==="magnet"){s.magnet=MAGNET_TICKS;s.magnets++}
-        else if(o.type==="double"){s.double=DOUBLE_TICKS;s.doubles++}
-        else if(s.shield>0){s.blockedHits++}
-        else if(s.inv===0){s.hp--;s.inv=65;if(s.hp<=0){s.dead=true;break}}
-      }
-    }
-    s.objs=s.objs.filter(o=>o.x+o.w>-20&&!o.gone);
-    if(s.fever>0){s.fever--;if(!s.fever){s.objs=s.objs.filter(o=>!o.fever);s.next=s.t+65}}
-    else if(!s.dead&&s.gauge>=FEVER_GOAL){s.gauge=0;s.fever=FEVER_TICKS;s.fevers++;s.feverRoundScore=0;s.feverNext=s.t+1;s.objs=[];s.next=s.t+FEVER_TICKS+65;}
-    s.score=Math.floor(s.t/6)+(s.items+s.bonusItems)*FOOD_POINTS;
-  }
+/* V5 unreleased test engine: weighted ingredients, spatial courses and elevated fever conveyor. */
+window.TteokRunEngineV5=(function(){
+"use strict";
+const G=244,PX=112,STEP=1000/60,MAX_LOG=200000,SHIELD_TICKS=120,MAGNET_TICKS=300,DOUBLE_TICKS=300,MAX_GROUP=7,FOOD_POINTS=100,FEVER_GOAL=8500,FEVER_TICKS=480,FEVER_G=218;
+const foods=Object.freeze([["떡","#fff0d3",100],["파","#9bd68a",150],["계란","#f8cf65",200],["고기","#e5a18b",300]].map(Object.freeze));
+const speed=t=>5.8+12.2*Math.min(1,t/10800),level=t=>Math.min(10,1+Math.floor(t/1200)),velocity=s=>speed(s.t)*(s.fever?1.65:1);
+function rng(s){s.rand^=s.rand<<13;s.rand^=s.rand>>>17;s.rand^=s.rand<<5;return(s.rand>>>0)/4294967296}
+function make(seed){return {rand:seed|0,t:0,y:G,vy:0,prev:0,hp:3,items:0,bonusItems:0,ingredientScore:0,bonusScore:0,score:0,inv:0,objs:[],dead:false,world:0,drop:false,shield:0,shields:0,blockedHits:0,magnet:0,magnets:0,double:0,doubles:0,heals:0,healed:0,magnetItems:0,nextSpecial:780,bag:[],gauge:0,fever:0,fevers:0,feverItems:0,feverScore:0,feverRoundScore:0,cursor:330,feverCursor:0,ground:G,pickups:[],gasHits:0}}
+function special(s){if(!s.bag.length){s.bag=["shield","heal","magnet","double"];for(let i=s.bag.length-1;i>0;i--){const j=Math.floor(rng(s)*(i+1));[s.bag[i],s.bag[j]]=[s.bag[j],s.bag[i]]}}return s.bag.pop()}
+function ingredient(s){const r=rng(s);return r<.70?0:r<.86?1:r<.96?2:3}
+function food(s,x,y,fever=false,rare=false){const f=rare?1+Math.floor(rng(s)*3):ingredient(s);let type="food";if(!fever&&s.t>=s.nextSpecial&&y>=G-110){type=special(s);s.nextSpecial=s.t+840+Math.floor(rng(s)*420)}const size=type==="food"?30:44;s.objs.push({x,y:y-size/2,w:size,h:size,type,f,fever})}
+function lane(s,from,to,y,spacing){for(let x=from;x<to;x+=spacing)food(s,x,y)}
+function obstacle(s,type,x,v,lv,combo=false){let w,h,y;if(type==="pot"){w=lv>=5?62:48;h=45;y=G-h}else if(type==="board"){w=Math.round(Math.min(220,Math.max(150,v*13)));h=34;y=G-h}else if(type==="ladle"){w=52;h=G-30;y=0}else if(type==="shelf"){w=Math.round(Math.min(340,Math.max(205,v*18)));h=G-30;y=0}else{w=Math.round(Math.max(250,v*23));h=22;y=G-92}const o={x,y,w,h,type,combo};s.objs.push(o);const spacing=Math.max(46,Math.round(v*3.6));if(type==="pot"||type==="board"){const lead=Math.max(70,v*8);for(let q=x-lead;q<x+w+lead;q+=spacing){const u=(q-(x-lead))/(w+2*lead);food(s,q,G-28-108*Math.sin(Math.PI*u))}}else if(type==="surf"){lane(s,x+10,x+w,G-113,spacing)}else lane(s,x-15,x+w+20,G-15,spacing);return o}
+function generate(s,v){const lv=level(s.t),x=s.cursor,a=rng(s),b=rng(s),spacing=Math.max(46,Math.round(v*3.6));let type="food";if(s.t>180&&a<.76){const pool=lv<3?["pot","ladle"]:lv<5?["pot","ladle","board","shelf"]:lv<10?["pot","ladle","board","shelf","combo","combo"]:["pot","ladle","board","shelf","combo","combo","surf"];type=pool[Math.floor(b*pool.length)]}
+if(type==="food"){const w=Math.max(200,v*24);lane(s,x,x+w,G-24,spacing);s.cursor=x+w;return}
+let end;if(type==="combo"){const patterns=[["pot","ladle"],["board","shelf"],["shelf","pot"],["ladle","board"],["pot","board"],["shelf","ladle"],["board","ladle","pot"],["pot","shelf","board"]],pattern=patterns[Math.floor(rng(s)*patterns.length)];let pos=x+Math.max(70,v*8);lane(s,x,pos-10,G-24,spacing);for(let j=0;j<pattern.length;j++){const o=obstacle(s,pattern[j],pos,v,lv,true);end=o.x+o.w;const low=["pot","board"].includes(pattern[j]),nextLow=["pot","board"].includes(pattern[j+1]);const gap=Math.ceil(v*(low&&nextLow?40:low?16:nextLow?15:8))+35;if(j+1<pattern.length){lane(s,end+22,end+gap-25,G-24,spacing);pos=end+gap}}}else{const pos=x+Math.max(70,v*8);lane(s,x,pos-12,G-24,spacing);const o=obstacle(s,type,pos,v,lv);end=o.x+o.w}
+const recovery=Math.max(180,v*35);lane(s,end+Math.max(65,v*7),end+recovery,G-24,spacing);s.cursor=end+recovery}
+function overlap(x,y,w,h,X,Y,W,H){return x<X+W&&x+w>X&&y<Y+H&&y+h>Y}
+function fillFever(s,v){const spacing=Math.max(48,Math.round(v*3.2));while(s.feverCursor<950){const x=s.feverCursor,i=Math.round((s.world+x)/spacing),upper=i%6<4;if(upper){food(s,x,FEVER_G-85-(i%3)*24,true,i%5===0);if(i%3===0)food(s,x+spacing*.45,FEVER_G-24,true)}else food(s,x,FEVER_G-24,true,i%5===0);s.feverCursor+=spacing}}
+function step(s,mask){if(s.dead)return;s.pickups=[];s.t++;const v=velocity(s),jump=!!(mask&1),slide=!!(mask&2),base=s.fever?FEVER_G:G;s.world+=v;s.cursor-=v;s.feverCursor-=v;for(const o of s.objs)o.x-=v;
+let floor=base;for(const o of s.objs)if(o.type==="surf"&&PX+30>o.x&&PX+5<o.x+o.w&&s.y<=o.y+.2)floor=Math.min(floor,o.y);
+const grounded=s.y>=floor-.1&&s.y<=floor+.2;if(jump&&!(s.prev&1)&&grounded&&!slide){s.vy=-13.8;s.y=floor-.1}if(slide&&s.y<floor-.1){s.vy=Math.max(15,s.vy+2.5);s.drop=true}const oldY=s.y;s.prev=mask;s.vy+=.64;s.y+=s.vy;
+for(const o of s.objs)if(o.type==="surf"&&PX+30>o.x&&PX+5<o.x+o.w&&oldY<=o.y+.2&&s.y>=o.y&&s.vy>=0){s.y=o.y;s.vy=0;s.drop=false;floor=o.y;break}
+if(s.y>=base){s.y=base;s.vy=0;s.drop=false;floor=base}s.ground=floor;
+if(s.inv>0)s.inv--;if(s.shield>0)s.shield--;if(s.magnet>0)s.magnet--;if(s.double>0)s.double--;
+if(s.fever>0)fillFever(s,v);else while(s.cursor<960)generate(s,v);
+const ph=slide&&Math.abs(s.y-floor)<.2?24:60,py=s.y-ph;
+for(const o of s.objs){if(o.gone)continue;let contact=overlap(PX+5,py+3,29,ph-5,o.x,o.y,o.w,o.h);if(o.type==="surf"){contact=!o.hit&&PX+34>o.x&&PX+5<o.x+o.w&&s.y>o.y+4;if(!contact)continue;o.hit=true;if(s.shield>0)s.blockedHits++;else if(s.inv===0){s.hp--;s.gasHits++;s.inv=65;if(s.hp<=0){s.dead=true;break}}continue}
+const attract=o.type==="food"&&s.magnet>0&&Math.abs(o.x+o.w/2-(PX+19))<=150&&Math.abs(o.y+o.h/2-(py+ph/2))<=160;if(!contact&&!attract)continue;o.gone=true;
+if(o.type==="food"){const pts=foods[o.f][2],bonus=s.double>0?pts:0;s.items++;s.ingredientScore+=pts;if(bonus){s.bonusItems++;s.bonusScore+=bonus}if(attract&&!contact)s.magnetItems++;s.pickups.push({f:o.f,points:pts+bonus});if(s.fever){s.feverItems++;s.feverScore+=pts+bonus;s.feverRoundScore+=pts+bonus}else s.gauge=Math.min(FEVER_GOAL,s.gauge+pts+bonus)}
+else if(o.type==="shield"){s.shield=SHIELD_TICKS;s.shields++}else if(o.type==="heal"){s.heals++;if(s.hp<3){s.hp++;s.healed++}}else if(o.type==="magnet"){s.magnet=MAGNET_TICKS;s.magnets++}else if(o.type==="double"){s.double=DOUBLE_TICKS;s.doubles++}else if(s.shield>0)s.blockedHits++;else if(s.inv===0){s.hp--;s.inv=65;if(s.hp<=0){s.dead=true;break}}}
+s.objs=s.objs.filter(o=>o.x+o.w>-30&&!o.gone);
+if(s.fever){s.fever--;if(!s.fever){s.objs=[];s.cursor=340;s.y=Math.min(s.y,G);s.ground=G}}
+else if(!s.dead&&s.gauge>=FEVER_GOAL){s.gauge=0;s.fever=FEVER_TICKS;s.fevers++;s.feverRoundScore=0;s.objs=[];s.feverCursor=PX+85;s.y=Math.min(s.y,FEVER_G);s.ground=FEVER_G;s.vy=0;fillFever(s,velocity(s))}
+s.score=Math.floor(s.t/6)+s.ingredientScore+s.bonusScore;
+}
   function encode(actions){let last=0;return actions.map(n=>{const d=n-last;last=n;return d.toString(36)}).join(".")}
   function verify(res){
     if(!res||!Number.isSafeInteger(res.ticks)||res.ticks<1||!Number.isInteger(res.seed)||res.seed<1||res.seed>4294967295||typeof res.actions!=="string"||res.actions.length>MAX_LOG||!Number.isSafeInteger(res.score)||!Number.isSafeInteger(res.items)||res.distance!==Math.floor(res.ticks/6))return false;
@@ -95,7 +46,7 @@ window.TteokRunEngineV5=(function engineFactory(){
     while(s.t<res.ticks&&!s.dead){if(k<events.length&&events[k][0]===s.t)mask=events[k++][1];step(s,mask)}
     return s.dead&&s.t===res.ticks&&k===events.length&&s.score===res.score&&s.items===res.items;
   }
-  return Object.freeze({G,PX,STEP,MAX_LOG,SHIELD_TICKS,MAGNET_TICKS,DOUBLE_TICKS,MAX_GROUP,FOOD_POINTS,FEVER_GOAL,FEVER_TICKS,foods,speed,level,make,step,encode,verify});
+  return Object.freeze({G,PX,STEP,MAX_LOG,SHIELD_TICKS,MAGNET_TICKS,DOUBLE_TICKS,MAX_GROUP,FOOD_POINTS,FEVER_GOAL,FEVER_TICKS,FEVER_G,foods,speed,velocity,level,make,step,encode,verify});
 })();
 
 
