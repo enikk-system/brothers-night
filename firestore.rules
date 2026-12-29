@@ -293,7 +293,8 @@ service cloud.firestore {
       allow list: if isAdmin();
       allow create: if verifiedPlayerEmail() && validReview();
       allow update: if false;
-      allow delete: if isAdmin() && !exists(/databases/$(database)/documents/tteokRunRestorationsV3/$(runId));
+      allow delete: if isAdmin() && !exists(/databases/$(database)/documents/tteokRunRestorationsV3/$(runId))
+        && !existsAfter(/databases/$(database)/documents/tteokRunRestorationsV3/$(runId));
     }
 
     // Immutable approval evidence; revocation is a one-way atomic transition.
