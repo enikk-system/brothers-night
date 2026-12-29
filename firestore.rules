@@ -202,6 +202,40 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+
+    // Failed ranked attempts: evidence only, never a public score.
+    match /tteokRunReviewV3/{runId} {
+      function validReview() {
+        let d = request.resource.data;
+        let s = get(/databases/$(database)/documents/tteokRunSessionsV3/$(request.auth.uid)).data;
+        let p = get(/databases/$(database)/documents/runPlayers/$(request.auth.uid)).data;
+        return d.keys().hasAll(['uid','name','seed','ticks','distance','items','score','actions','reason','createdAt'])
+          && d.keys().hasOnly(['uid','name','seed','ticks','distance','items','score','actions','reason','createdAt'])
+          && runId.matches('^[0-9a-f-]{36}
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+)
+          && d.uid == request.auth.uid && d.name == p.name && p.uid == d.uid
+          && s.uid == d.uid && s.runId == runId && s.seed == d.seed
+          && d.seed is int && d.seed > 0 && d.seed <= 4294967295
+          && d.ticks is int && d.ticks > 0 && d.ticks <= 10000000
+          && d.distance is int && d.distance >= 0 && d.distance <= 10000000
+          && d.items is int && d.items >= 0 && d.items <= 10000000
+          && d.score is int && d.score >= 0 && d.score <= 510000000
+          && d.actions is string && d.actions.size() <= 200000
+          && d.reason is string && d.reason.size() > 0 && d.reason.size() <= 300
+          && d.createdAt == request.time;
+      }
+      allow get: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow list: if isAdmin();
+      allow create: if verifiedPlayerEmail() && validReview();
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
     // Default deny.
     match /{document=**} {
       allow read, write: if false;
