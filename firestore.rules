@@ -40,6 +40,11 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time;
       allow delete: if false;
     }
+    // Release readiness probe: read permission only; no document is required.
+    match /settings/runReleaseV3 {
+      allow get: if canRank();
+      allow list, write: if false;
+    }
     match /messages/{messageId} {
       allow read: if canUse();
       allow create: if canUse()
