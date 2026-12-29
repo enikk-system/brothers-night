@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>떡국런 v0.7.0 A10 관리자 사전 검수</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>떡국런 v0.7.0 A11 관리자 사전 검수</title><style>
 *{box-sizing:border-box}body{margin:0;background:#101025;color:#fff;font-family:Arial,'Malgun Gothic',sans-serif;overflow-x:hidden}canvas{position:fixed;inset:0;pointer-events:none;z-index:-1}main{max-width:720px;margin:auto;padding:24px}header{min-height:75vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative}.eyebrow{letter-spacing:.24em;font-size:11px;color:#f7d99b}.year{font-size:clamp(76px,20vw,150px);font-weight:900;letter-spacing:-.09em;line-height:.85;color:#f9dba3;text-shadow:0 0 60px #dca54b55;margin:35px 0 12px}h1{font-size:clamp(42px,10vw,76px);letter-spacing:-.09em;margin:12px 0}p{line-height:1.7;color:#c6c2d8}.date{font-size:14px;letter-spacing:.12em;color:#f5d6a2}.scroll{margin-top:55px;color:#c6c2d8;font-size:11px;letter-spacing:.2em}.section{margin:45px 0 70px}.section h2{font-size:32px;letter-spacing:-.05em;margin:12px 0 24px}.day{color:#f9dba3;font-size:24px;font-weight:800;margin:35px 0 12px}.event{display:grid;grid-template-columns:76px 1fr;gap:18px;padding:20px 0;border-top:1px solid #ffffff20;align-items:start}.time{color:#f7d99b;font-variant-numeric:tabular-nums;font-weight:bold}.name{font-size:19px;font-weight:bold}.sub{font-size:13px;color:#b7b2cc;margin-top:7px}.soon{border:1px solid #d9b46b66;border-radius:24px;background:linear-gradient(140deg,#e3b96318,#7566e522);padding:45px 20px;text-align:center;box-shadow:0 0 50px #e3b9630c}.soon strong{display:block;font-size:clamp(30px,8vw,58px);letter-spacing:-.06em;margin:14px 0;color:#f9dba3}footer{text-align:center;font-size:12px;color:#aaa5bd;padding:20px 0 45px}button{font:inherit;color:#b7b2cc;background:none;border:0;cursor:pointer;padding:12px}dialog{background:#202039;color:white;border:1px solid #b99a62;border-radius:16px;max-width:90%;padding:24px}dialog::backdrop{background:#000a}@media(prefers-reduced-motion:reduce){canvas{display:none}}
 
 body{background:radial-gradient(ellipse at 50% 0,#352449,#101025 65%);isolation:isolate}canvas{z-index:-1}header{min-height:92svh}.year{background:linear-gradient(110deg,#ad8147,#ffe9b6,#fff8dc,#d6a55c,#ad8147);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:shine 7s linear infinite}.year span:last-child{color:#ffe9b6}.reveal{transition:opacity .65s,transform .65s,filter .65s;opacity:0;transform:translateY(24px);filter:blur(3px)}.reveal.visible{opacity:1;transform:none;filter:none}.reveal.above{transform:translateY(-20px)}.rice{border:1px solid #d9b46b66;border-radius:24px;padding:32px 24px;background:linear-gradient(145deg,#3a293b,#1c1b32);margin-bottom:55px}.rice h2{margin:10px 0;font-size:36px}.rice .secret{border:1px dashed #d9b46b88;border-radius:14px;padding:16px;text-align:center;color:#f9dba3}.pot{display:block;margin:0 auto;width:110px;height:100px}.steam{animation:steam 2.8s ease-in-out infinite;transform-origin:center}.steam:nth-child(2){animation-delay:.6s}.steam:nth-child(3){animation-delay:1.2s}.count{font-size:clamp(60px,18vw,130px);font-weight:900;color:#ffe9b6}.celebrate{position:fixed;inset:0;z-index:10;display:grid;place-content:center;text-align:center;background:#100d25e8;pointer-events:none}.celebrate[hidden]{display:none}.confetti[hidden]{display:none}.confetti{position:fixed;inset:0;pointer-events:none;z-index:11}.celebrate h2{font-size:clamp(30px,8vw,70px);margin:0;color:#ffe9b6}.celebrate p{color:white}.scroll{animation:bob 2s ease-in-out infinite}@keyframes shine{to{background-position:220% center}}@keyframes steam{0%,100%{opacity:.25;transform:translateY(3px)}50%{opacity:1;transform:translateY(-5px)}}@keyframes bob{50%{transform:translateY(6px)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}.confetti{display:none}}
@@ -57,7 +57,7 @@ body.run-expanded-body{overflow:hidden!important}.runner .arcade-machine.run-exp
 
 .runner .run-sound{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:7px 4px;color:#d8c7a5;font-size:11px}.run-sound>span{font-weight:bold;letter-spacing:.08em}.run-sound label{display:flex;align-items:center;gap:4px}.run-sound input[type=range]{flex:1;min-width:65px;max-width:160px;accent-color:#e5c78d}.run-sound input[type=checkbox]{accent-color:#e5c78d}.run-patchnotes{margin-top:12px;border-top:1px solid #bfa36a55;padding-top:10px}.run-patchnotes summary{cursor:pointer;font-weight:bold;color:#e5c78d;font-size:13px}.run-patchnotes summary small{font-size:9px;color:#bcae98;margin-left:5px}.run-patchscroll{max-height:235px;overflow:auto;overscroll-behavior:contain;margin-top:8px;padding-right:7px}.run-patchscroll article{padding:8px 0;border-bottom:1px solid #ffffff16}.run-patchscroll time{font-size:10px;color:#bcae98;margin-right:8px;font-variant-numeric:tabular-nums}.run-patchscroll b{font-size:11px;color:#e5c78d}.run-patchscroll p{margin:3px 0;font-size:11px;line-height:1.45;color:#e0d7c7}.runner:has(#arcCover[hidden]) .arcade-machine{box-shadow:none}.runner:has(#arcCover[hidden]) .arcade-stage{box-shadow:none}.runner #runCanvas{image-rendering:auto}.runner #arcFeedback:empty{display:none}.runner #runReviewBox[hidden]{display:none!important}.run-audio-panel{padding:7px 10px 3px;margin:4px 0 8px;background:#171916;border:1px solid #bfa36a40;border-radius:5px}.run-audio-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:#d8c7a5;font-size:10px;letter-spacing:.08em}.run-audio-heading small{font-size:10px;letter-spacing:0;color:#bcae98}.run-audio-panel .run-sound{padding:5px 0}.run-audio-panel .run-sound>span{min-width:73px}.run-audio-panel .run-sound>small{min-width:30px;text-align:right}.run-audio-panel .run-sound input[type=range]{max-width:none}.run-audio-panel audio{display:none}.runner .run-audio-panel{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:3px 5px;margin:2px 0;background:transparent;border:0}.runner .run-audio-panel .run-sound{flex:1 1 180px;gap:5px;flex-wrap:nowrap;padding:2px 0;min-width:0}.runner .run-audio-panel .run-sound>span{min-width:28px}.runner .run-audio-panel .run-sound label{white-space:nowrap;font-size:10px}.runner .run-audio-panel .run-sound input[type=range]{min-width:35px;width:45px;max-width:115px}.runner .run-audio-panel .run-sound>small{min-width:26px;font-size:10px}.run-audio-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.run-fever-meter{display:flex;gap:7px;align-items:center;padding:4px 1px;color:#e5c78d;font-size:10px;letter-spacing:.04em}.run-fever-track{height:6px;border-radius:3px;background:#4d432e;flex:1;overflow:hidden}.run-fever-track i{display:block;height:100%;width:0;background:#e9c57b}.run-fever-meter small{font-variant-numeric:tabular-nums;min-width:56px;text-align:right}.run-fever-meter.is-fever .run-fever-track i{background:#a2e6b1}.run-fever-meter.is-fever{color:#b5f1b9}
 body{background:#101025}main{max-width:1140px;margin:auto;padding:18px}.preview-head{border:1px solid #bfa36a;padding:12px;border-radius:6px;background:#282319;color:#eed7ad;margin-bottom:14px}.preview-head a{color:#f2d19d}.preview-gate{padding:24px;border:1px solid #a69168;border-radius:8px}.preview-gate a{color:#e5c78d}.preview-head p{margin:6px 0}.maintenance-active #arcade{display:none!important}#arcade[hidden],#previewGate[hidden],#playerOpen[hidden],#arcStart[hidden]{display:none!important}#arcade{margin-top:12px}.preview-head h1{font-size:22px;letter-spacing:0;margin:0}.preview-head p{font-size:12px}#runReviewBox{display:none!important} .run-character-select{margin:8px 0 10px;padding:9px;background:#222827;border:1px solid #6e725d;border-radius:7px}.run-character-heading{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#ecd6a5;font:700 10px/1.3 monospace;margin-bottom:7px}.run-character-heading span{color:#c3cbb9;font:10px/1.3 Arial,sans-serif}.run-character-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.run-character-grid .run-character-card{display:flex;align-items:center;gap:5px;text-align:left;padding:6px;border:1px solid #565c4f;border-radius:5px;background:#303630;color:#f2e9d3;min-width:0;cursor:pointer}.run-character-grid .run-character-card[aria-pressed="true"]{background:#4b4632;border:2px solid #f3d390;padding:5px;box-shadow:inset 0 0 0 1px #947747}.run-character-card svg{width:42px;height:42px;flex:none}.run-character-card span{min-width:0}.run-character-card b,.run-character-card small{display:block;line-height:1.25}.run-character-card b{font-size:12px}.run-character-card small{font-size:9px;color:#d2d6bd;margin-top:3px}.run-character-card:disabled{cursor:default;opacity:.65}@media(max-width:500px){.run-character-grid .run-character-card{flex-direction:column;text-align:center!important}.run-character-card svg{width:32px;height:32px}.run-character-heading{flex-wrap:wrap}} .run-expanded .run-character-select{flex:none}.run-growth{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 0 0;font-size:11px;color:#f4d99e}.run-currency{display:flex;align-items:center;gap:5px;width:max-content;min-width:0;margin:10px 0 8px auto;padding:3px 7px;border:1px solid #9b8050;border-radius:4px;background:#1c241b;color:#f4e3bd}.run-currency svg{width:20px;height:20px;flex:none}.run-currency-copy{display:flex;align-items:baseline;gap:5px;min-width:0}.run-currency-copy small{font-size:9px;color:#c5b58f;white-space:nowrap}.run-currency-copy strong{font-size:12px;white-space:nowrap}.run-currency-copy strong b{color:#ffe39b;font-size:12px;font-variant-numeric:tabular-nums}.run-growth button{padding:5px 9px;background:#e6c98f;color:#29251f;border:0;border-radius:4px;font-weight:bold}.run-growth button:disabled{opacity:.45}.run-growth small{flex-basis:100%;font-size:9px;color:#adb9af} .run-currency-copy small{font-size:9px;color:#c5b58f;flex-basis:auto}
-/* v0.7.0 A10 */
+/* v0.7.0 A11 */
 .run-character-select{margin:14px 0 10px;padding:12px;background:#202722;border:1px solid #777153;border-radius:7px}
 .run-character-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .run-character-heading-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -85,164 +85,220 @@ body{background:#101025}main{max-width:1140px;margin:auto;padding:18px}.preview-
 .run-upgrade-btn{width:100%;min-height:34px;padding:7px 8px;border:1px solid #d8bd83;border-radius:4px;background:#e6c98f;color:#29251f;font:700 11px/1.2 monospace}
 .run-upgrade-btn:disabled{opacity:.42;cursor:not-allowed}
 .run-wallet-status{display:none!important}
+
 .run-guide-toolbar{display:flex;justify-content:flex-end;margin:8px 0 4px}
 .run-guide-toolbar button{padding:8px 13px;border:2px solid #f7d18a;border-radius:4px;background:#c83d27;color:#fff3c7;box-shadow:0 3px 0 #6d281c;font:900 10px/1.3 monospace;letter-spacing:.05em}
 .run-guide-toolbar button:hover{filter:brightness(1.15);transform:translateY(-1px)}
-.run-guide-dialog{width:min(960px,calc(100% - 24px));max-width:960px;max-height:91dvh;padding:0;overflow:hidden;border:3px solid #e2b86b;border-radius:7px;background:#141914;color:#f8e7bf;box-shadow:0 0 0 4px #321e17,0 0 0 6px #8b5634,8px 12px 0 #0008}
-.run-guide-dialog::backdrop{background:#070906e8;backdrop-filter:blur(3px)}
-.run-guide-shell{display:flex;flex-direction:column;max-height:91dvh;background:#171b16}
-.run-guide-head{display:flex;align-items:center;gap:13px;padding:12px 16px;background:linear-gradient(135deg,#30372e,#161a17 58%,#343c32);border-bottom:2px solid #778267}
-.run-guide-brand{display:flex;flex:1;flex-direction:column;gap:2px;min-width:0}
-.run-guide-brand small{font:900 9px/1.4 monospace;letter-spacing:.16em;color:#b9c995}
-.run-guide-brand h3{margin:0;color:#f9e7a8;font:1000 clamp(22px,5vw,34px)/1 "Courier New",monospace;letter-spacing:-.06em;text-shadow:2px 2px 0 #b23f28,4px 4px 0 #44291b}
-.run-guide-brand h3 em{font-style:normal;color:#fff1bb}
-.run-guide-brand>span{font:700 9px/1.4 monospace;letter-spacing:.2em;color:#d8c18e}
-.run-guide-head-stamp{padding:8px 12px;border:2px solid #f0c878;background:#b83d27;color:#fff0b4;font:900 11px/1.25 monospace;text-align:center;box-shadow:inset 0 0 0 2px #6f2918;transform:rotate(-4deg)}
-.run-guide-head button{width:36px;height:36px;flex:none;border:2px solid #f7d18a;border-radius:4px;background:#c83d27;color:#fff2ca;font:900 25px/1 monospace;box-shadow:0 3px 0 #6d281c}
-.run-guide-marquee{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:repeating-linear-gradient(135deg,#f4cf85 0 18px,#f0c47b 18px 36px);border-bottom:3px solid #34271b;color:#79321d;font:900 9px/1.3 monospace;letter-spacing:.1em}
-.run-guide-marquee b{font-size:clamp(11px,2.5vw,17px);text-align:center;letter-spacing:.03em}
-.run-guide-scroll{display:grid;gap:12px;padding:13px;overflow:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 50% 0,#29352a 0,#141a15 60%)}
-.run-guide-page{min-width:0;padding:12px;border:2px solid #66765a;background:linear-gradient(145deg,#242c23,#141a15 62%);box-shadow:inset 0 0 0 2px #0b100c,0 3px 0 #080b08}
-.run-guide-page-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px dashed #68755b}
-.run-guide-page-head> b{display:grid;place-items:center;width:38px;height:38px;flex:none;background:#c83d27;border:2px solid #f5d28b;box-shadow:inset 0 0 0 2px #6f2918;color:#fff0b4;font:900 19px/1 monospace}
-.run-guide-page-head>div{flex:1;min-width:0}
-.run-guide-page-head small{font:900 9px/1.3 monospace;letter-spacing:.15em;color:#b8ca91}
-.run-guide-page-head h4{margin:3px 0 0;color:#f9e7b1;font-size:clamp(15px,2.5vw,20px);font-weight:900;letter-spacing:-.04em}
-.run-guide-page-head>span{font:800 8px/1.3 monospace;letter-spacing:.08em;color:#e5bd72;text-align:right}
-.run-guide-dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.run-guide-shot{min-width:0;margin:0}
-.run-guide-shot-frame{position:relative;overflow:hidden;border:5px solid #0c100d;border-radius:8px;background:#161d29;box-shadow:0 0 0 1px #7c856b,inset 0 0 10px #000}
-.run-guide-shot-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#00000014 3px 4px)}
-.run-guide-shot-frame canvas{display:block;width:100%;height:auto;aspect-ratio:760/300;image-rendering:auto}
-.run-guide-shot-frame>i{position:absolute;top:7px;right:8px;padding:3px 5px;background:#111a17d9;border:1px solid #8a9b70;color:#d8e6ad;font:800 8px/1.2 monospace;letter-spacing:.08em;font-style:normal}
-.run-guide-shot figcaption{display:flex;align-items:center;gap:7px;padding:7px 2px 2px;color:#dbe7bd;font:900 10px/1.3 monospace;letter-spacing:.06em}
-.run-guide-shot kbd{padding:4px 6px;border:1px solid #d4b875;background:#c83d27;color:#fff2c8;box-shadow:0 2px 0 #6d281c;font:900 9px/1 monospace}
-.run-guide-note{margin:10px 1px 0;color:#c8d1b5;font-size:11px;line-height:1.65}
-.run-guide-score-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}
-.run-guide-score-grid>div{display:flex;align-items:center;gap:7px;min-width:0;padding:8px 9px;border:1px solid #58664e;background:#101710;box-shadow:inset 0 0 0 1px #263323}
-.run-guide-score-grid span{flex:1;color:#e7e4c8;font-size:11px;font-weight:800}
-.run-guide-score-grid b{color:#f0d08a;font:900 10px/1.2 monospace;white-space:nowrap}
-.run-guide-dot{width:17px;height:17px;flex:none;border:1px solid #e4d9bd;border-radius:50%;background:#fff4dc;box-shadow:inset 0 -4px 0 #c7bda9}
-.run-guide-dot.green{border-radius:3px;background:linear-gradient(90deg,#edf0d4 0 28%,#377c4d 28% 52%,#65b66b 52% 76%,#9bd38a 76%)}
-.run-guide-dot.egg{background:radial-gradient(circle at 53% 50%,#e5a93a 0 35%,#fff3d5 38% 100%)}
-.run-guide-dot.meat{border-radius:40% 55% 45% 50%;background:#c66650;box-shadow:inset 0 0 0 3px #f3b59a}
-.run-guide-hazard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}
-.run-guide-hazard-grid>div{display:flex;flex-direction:column;gap:5px;padding:9px;border:1px solid #58664e;background:#101710}
-.run-guide-hazard-grid b{color:#f0d08a;font:900 9px/1.3 monospace}
-.run-guide-hazard-grid span{color:#d2d8c0;font-size:10px;line-height:1.4}
-.run-guide-item-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:10px}
-.run-guide-item-grid>div{display:flex;flex-direction:column;gap:5px;min-width:0;padding:9px;border:1px solid #58664e;background:#101710;box-shadow:inset 0 0 0 1px #263323}
-.run-guide-item-grid b{color:#f0d08a;font:900 9px/1.3 monospace}
-.run-guide-item-grid span{color:#d2d8c0;font-size:10px;line-height:1.45}
-.run-guide-character-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.run-guide-character-grid figure{min-width:0;margin:0;padding:7px;border:1px solid #64745a;background:#101710}
-.run-guide-character-shot{overflow:hidden;border:3px solid #0b100d;box-shadow:0 0 0 1px #758168;background:#171f25}
-.run-guide-character-shot canvas{display:block;width:100%;height:auto;aspect-ratio:760/300}
-.run-guide-character-grid figcaption{display:flex;flex-direction:column;gap:3px;padding:7px 2px 1px}
-.run-guide-character-grid figcaption b{color:#f6dfa4;font:900 11px/1.2 monospace}
-.run-guide-character-grid figcaption span{color:#c8d1b5;font-size:10px;line-height:1.35}
-.run-guide-footer{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid #6c7658;background:#0d130e;color:#9dad83;font:800 8px/1.3 monospace;letter-spacing:.08em}
-@media(max-width:700px){
-.run-guide-dialog{width:calc(100% - 12px);max-height:94dvh}
-.run-guide-shell{max-height:94dvh}
-.run-guide-head{padding:9px 10px}
-.run-guide-head-stamp{padding:6px 8px;font-size:9px}
-.run-guide-marquee{padding:7px 8px}
-.run-guide-marquee>span{font-size:7px}
-.run-guide-scroll{padding:8px;gap:8px}
-.run-guide-page{padding:8px}
-.run-guide-page-head{gap:7px}
-.run-guide-page-head>span{font-size:7px}
-.run-guide-page-head> b{width:32px;height:32px;font-size:16px}
-.run-guide-dual{gap:6px}
-.run-guide-shot figcaption{font-size:8px;gap:4px}
-.run-guide-shot kbd{font-size:7px;padding:4px}
-.run-guide-score-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-.run-guide-hazard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-.run-guide-item-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-.run-guide-character-grid{gap:5px}
-.run-guide-character-grid figure{padding:4px}
-.run-guide-character-grid figcaption b{font-size:9px}
-.run-guide-character-grid figcaption span{font-size:8px}
-.run-guide-note{font-size:10px}
-.run-guide-footer{font-size:7px}
+.run-manual-dialog{width:min(1040px,calc(100% - 22px));height:min(88dvh,860px);max-width:1040px;max-height:88dvh;padding:0;overflow:hidden;border:4px solid #d8b96d;border-radius:5px;background:#141a1d;color:#f3e6c4;box-shadow:0 0 0 4px #34251b,0 0 0 6px #89603d,10px 14px 0 #0009}
+.run-manual-dialog::backdrop{background:#06090be8;backdrop-filter:blur(4px)}
+.run-manual-shell{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;background:linear-gradient(145deg,#1d282b,#111719 60%,#1a211e)}
+.run-manual-head{display:flex;align-items:center;gap:14px;padding:12px 16px;background:linear-gradient(105deg,#293b3b,#172327 56%,#382b24);border-bottom:2px solid #b58c4f;flex:none}
+.run-manual-brand{flex:1;min-width:0}
+.run-manual-brand small{display:block;color:#b7c8a0;font:900 9px/1.4 monospace;letter-spacing:.18em}
+.run-manual-brand h3{margin:3px 0;color:#f6e5b5;font:1000 clamp(22px,4vw,34px)/1 "Arial Black",Impact,sans-serif;letter-spacing:-.07em;text-shadow:2px 2px 0 #a33b2b,4px 4px 0 #15100d}
+.run-manual-brand h3 em{margin-left:5px;color:#e9b967;font:900 .42em/1 monospace;letter-spacing:.1em;vertical-align:middle;font-style:normal}
+.run-manual-brand>span{color:#c4b58f;font:800 8px/1.4 monospace;letter-spacing:.18em}
+.run-manual-stamp{display:flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid #b99b68;background:#151d20;color:#e8d6a6;font-family:monospace;transform:rotate(-3deg)}
+.run-manual-stamp b{font-size:8px;letter-spacing:.12em}
+.run-manual-stamp strong{font-size:20px;line-height:1}
+.run-manual-head>button{width:36px;height:36px;flex:none;border:2px solid #e6c17d;border-radius:3px;background:#a83b2c;color:#fff0ca;font:900 25px/1 monospace;box-shadow:0 3px 0 #4d211b}
+.run-manual-led{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 13px;background:#0d1417;border-bottom:1px solid #43534e;color:#9fb28e;font:800 8px/1.3 monospace;letter-spacing:.15em;flex:none}
+.run-manual-led b{color:#e5c17a;font-size:9px}
+.run-manual-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:8px 10px;background:#202a2c;border-bottom:2px solid #a17c4b;flex:none}
+.run-manual-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;padding:9px 8px;border:1px solid #485754;border-bottom:3px solid #11191a;border-radius:2px;background:linear-gradient(#2b3838,#1b2527);color:#b8c0ae;font:900 12px/1.2 Arial,sans-serif}
+.run-manual-tabs button i{color:#d4a75e;font:900 9px/1 monospace;font-style:normal}
+.run-manual-tabs button[aria-selected=true]{border-color:#e2bc78;border-bottom-color:#d8a34f;background:linear-gradient(#8b422e,#592c24);color:#fff0c7;box-shadow:inset 0 0 0 1px #bd7550,0 2px 0 #0d1213}
+.run-manual-tabs button:focus-visible,.run-manual-head button:focus-visible{outline:2px solid #fff0b7;outline-offset:2px}
+.run-manual-content{flex:1 1 0%;min-height:0;overflow:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 50% 0,#2b3c3b 0,#182224 56%,#12191b 100%)}
+.run-manual-panel{padding:14px 16px 16px;min-width:0}
+.run-manual-panel[hidden]{display:none!important}
+.run-manual-intro{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px;padding:0 1px 9px;border-bottom:1px solid #61715e}
+.run-manual-intro small{display:block;color:#d1a966;font:900 9px/1.3 monospace;letter-spacing:.16em}
+.run-manual-intro h4{margin:4px 0 0;color:#f6e6c2;font-size:clamp(18px,2.5vw,24px);font-weight:1000;letter-spacing:-.055em}
+.run-manual-intro>b{flex:none;color:#9db39a;font:900 8px/1.3 monospace;letter-spacing:.12em;text-align:right}
+.run-manual-control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.run-manual-scene,.run-manual-hazard{min-width:0;margin:0;border:1px solid #65715c;background:#11191b;box-shadow:0 3px 0 #090e10}
+.run-manual-visual{position:relative;overflow:hidden;border:5px solid #0b1113;background:#111a20;box-shadow:inset 0 0 0 1px #b59a69}
+.run-manual-visual::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#00000013 3px 4px)}
+.run-manual-dialog canvas{display:block!important;position:relative!important;inset:auto!important;z-index:1!important;width:100%!important;max-width:100%;height:auto!important;aspect-ratio:760/300;pointer-events:none}
+.run-manual-scene-label{position:absolute;top:8px;left:8px;z-index:2;padding:4px 7px;border:1px solid #e2bf7d;background:#111a1ddd;color:#f4d99b;font:900 8px/1.2 monospace;letter-spacing:.1em}
+.run-manual-scene-index{position:absolute;right:9px;bottom:8px;z-index:2;color:#fff0c6;font:1000 22px/1 monospace;text-shadow:2px 2px #172020}
+.run-manual-scene-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px}
+.run-manual-scene-caption>div{display:flex;align-items:baseline;gap:8px;min-width:0}
+.run-manual-scene-caption b{color:#f5e3b9;font-size:15px;font-weight:1000}
+.run-manual-scene-caption small{color:#aab9a7;font-size:10px}
+.run-manual-scene-caption kbd{flex:none;padding:6px 8px;border:1px solid #d5b477;background:#873c2d;color:#fff0c7;font:900 10px/1 monospace;box-shadow:0 2px 0 #3c211a}
+.run-manual-action-rail{display:grid;grid-template-columns:1fr 1.35fr auto;align-items:center;gap:9px;margin-top:10px;padding:9px 11px;border:1px solid #596a5e;background:#0e1719}
+.run-manual-action{display:flex;align-items:center;gap:8px;min-width:0}
+.run-manual-key{display:grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid #e1c17c;border-bottom:3px solid #936a3b;border-radius:3px;background:#c5b18a;color:#2b2923;font:1000 20px/1 monospace}
+.run-manual-key.touch{width:42px;font-size:10px}
+.run-manual-action b{display:block;color:#ead9b1;font-size:11px}
+.run-manual-action small{display:block;color:#9daea2;font-size:9px;line-height:1.35}
+.run-manual-hint{color:#d4b77d;font-size:10px;font-weight:800;text-align:right}
+.run-manual-hazard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.run-manual-hazard{overflow:hidden}
+.run-manual-hazard .run-manual-visual{border-width:4px}
+.run-manual-hazard-caption{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:8px 9px}
+.run-manual-hazard-caption b{color:#f1dfb7;font-size:12px}
+.run-manual-hazard-caption strong{color:#e5bd78;font:900 9px/1.3 monospace;text-align:right}
+.run-manual-course-note,.run-manual-upgrade-note{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-left:3px solid #d5a65e;background:#11191b;color:#b8c7b1;font-size:10px;line-height:1.5}
+.run-manual-course-note b,.run-manual-upgrade-note b{flex:none;color:#f0d69e;font:900 10px/1.2 monospace}
+.run-manual-item-stage{max-width:760px;margin:0 auto 11px;border:1px solid #6c775f;background:#101719}
+.run-manual-item-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.run-manual-item{display:flex;align-items:center;gap:8px;min-width:0;padding:10px 8px;border:1px solid #58695c;background:linear-gradient(145deg,#253334,#131b1d);box-shadow:0 2px 0 #090f10}
+.run-manual-item-mark{display:grid;place-items:center;width:34px;height:34px;flex:none;border:2px solid #81d8e4;border-radius:50%;background:#203d48;color:#d5faff;font:1000 15px/1 monospace}
+.run-manual-item-mark.magnet{border-color:#c4a2ee;background:#392b4d;color:#e8d7ff}
+.run-manual-item-mark.double{border-color:#e5c66f;background:#4b4024;color:#fff0a8}
+.run-manual-item-mark.hp{border-color:#e99a9a;background:#512c37;color:#ffe2df}
+.run-manual-item-mark.hp.big{border-width:3px;background:#79452f}
+.run-manual-item>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.run-manual-item b{color:#f2e3bf;font-size:10px;white-space:nowrap}
+.run-manual-item strong{color:#edc475;font:900 12px/1 monospace}
+.run-manual-item small{color:#aebdad;font-size:9px;line-height:1.3}
+.run-manual-runner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.run-manual-runner{min-width:0;overflow:hidden;border:1px solid #66715e;background:#111a1c;box-shadow:0 3px 0 #080e10}
+.run-manual-runner-art{position:relative;overflow:hidden;border-bottom:1px solid #71806a;background:#111b20}
+.run-manual-runner-art>span{position:absolute;top:7px;left:8px;padding:4px 6px;background:#111a1de8;border:1px solid #b7955f;color:#e7d3a2;font:900 8px/1 monospace}
+.run-manual-runner-info{padding:10px 11px}
+.run-manual-runner-info h5{margin:0 0 7px;color:#f4e4bd;font-size:18px;font-weight:1000}
+.run-manual-runner-info>b{display:inline-block;margin-bottom:5px;color:#e6bc73;font-size:11px}
+.run-manual-runner-info p{min-height:32px;margin:0;color:#b7c4b2;font-size:10px;line-height:1.5}
+.run-manual-stat{display:flex;align-items:center;gap:6px;margin-top:9px;padding-top:7px;border-top:1px solid #46594f;color:#91a58e;font:800 8px/1 monospace}
+.run-manual-stat strong{margin-right:auto;color:#f0d69c;font-size:13px}
+.run-manual-score-layout{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.run-manual-score-side,.run-manual-fever-side{min-width:0;overflow:hidden;border:1px solid #66735e;background:#10191b}
+.run-manual-food-points{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:9px}
+.run-manual-food-points>div{display:grid;grid-template-columns:12px 1fr;align-items:center;gap:4px 6px;padding:7px 6px;border:1px solid #42574e;background:#1c2928}
+.run-manual-food-points i{grid-row:span 2;width:11px;height:11px;border-radius:50%;background:#f5e7cb}
+.run-manual-food-points i.green{border-radius:2px;background:#75b979}
+.run-manual-food-points i.egg{background:#eabf57}
+.run-manual-food-points i.meat{background:#c66d5a}
+.run-manual-food-points b{color:#d6dfc9;font-size:9px}
+.run-manual-food-points strong{color:#f0cd83;font:900 10px/1 monospace}
+.run-manual-fever-copy{display:flex;flex-direction:column;gap:5px;padding:10px 12px}
+.run-manual-fever-copy b{color:#f7df9c;font-size:14px}
+.run-manual-fever-copy span{color:#d2d9c7;font-size:11px;line-height:1.45}
+.run-manual-fever-copy small{color:#b2c69f;font:800 9px/1.4 monospace}
+.run-manual-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 12px;border-top:1px solid #68735d;background:#0b1214;color:#829487;font:800 8px/1.3 monospace;letter-spacing:.08em;flex:none}
+@media(max-width:760px){
+.run-manual-dialog{width:calc(100% - 12px);height:min(94dvh,900px);max-height:94dvh}
+.run-manual-head{padding:9px 10px}
+.run-manual-brand h3{font-size:23px}
+.run-manual-tabs{gap:3px;padding:6px}
+.run-manual-tabs button{flex-direction:column;gap:3px;padding:6px 3px;font-size:10px}
+.run-manual-tabs button i{font-size:8px}
+.run-manual-panel{padding:10px}
+.run-manual-control-grid{gap:7px}
+.run-manual-scene-caption{align-items:flex-start;flex-direction:column;gap:5px;padding:7px}
+.run-manual-scene-caption>div{flex-direction:column;gap:2px}
+.run-manual-scene-caption b{font-size:13px}
+.run-manual-scene-caption small{font-size:8px}
+.run-manual-scene-caption kbd{font-size:8px;padding:5px}
+.run-manual-action-rail{grid-template-columns:1fr 1fr;gap:7px;padding:7px}
+.run-manual-hint{grid-column:1/-1;text-align:left}
+.run-manual-hazard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.run-manual-item-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.run-manual-item{padding:8px 6px}
+.run-manual-runner-grid{gap:6px}
+.run-manual-runner-info{padding:7px}
+.run-manual-runner-info h5{font-size:14px}
+.run-manual-runner-info p{font-size:9px;min-height:54px}
+.run-manual-stat{gap:3px;font-size:7px}
+.run-manual-stat strong{font-size:11px}
+.run-manual-score-layout{grid-template-columns:1fr;gap:8px}
+.run-manual-food-points{padding:7px}
+.run-manual-footer{font-size:7px;flex-wrap:wrap}
 }
-@media(max-width:420px){.run-guide-dual{grid-template-columns:1fr}.run-guide-character-grid{grid-template-columns:1fr}.run-guide-character-grid figure{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px}.run-guide-character-grid figcaption{padding:4px}}
-
-/* A10 guide layout repair: isolate the manual canvases from the page background canvas. */
-.run-guide-dialog{height:min(91dvh,900px);max-height:91dvh}
-.run-guide-shell{height:100%;max-height:none;min-height:0}
-.run-guide-scroll{flex:1 1 0%;min-height:0;min-width:0;overflow-x:hidden;overflow-y:auto;align-content:start;grid-auto-rows:max-content;overscroll-behavior:contain;scrollbar-gutter:stable}
-.run-guide-dialog canvas{position:relative;inset:auto;z-index:auto;pointer-events:none}
-.run-guide-shot-frame canvas,.run-guide-character-shot canvas{display:block;position:relative;inset:auto;z-index:auto;width:100%;max-width:100%;height:auto;aspect-ratio:760/300}
-.run-guide-page,.run-guide-note,.run-guide-hazard-grid span,.run-guide-item-grid span,.run-guide-character-grid figcaption span{overflow-wrap:anywhere;word-break:normal}
-.run-guide-marquee,.run-guide-footer{flex-wrap:wrap}
-@media(max-width:700px){
-.run-guide-dialog{height:min(94dvh,900px);max-height:94dvh}
-.run-guide-shell{height:100%;max-height:none;min-height:0}
-.run-guide-scroll{flex:1 1 0%;min-height:0;overflow-x:hidden;overflow-y:auto;padding-bottom:max(12px,env(safe-area-inset-bottom))}
-.run-guide-footer{justify-content:flex-start}
+@media(max-width:430px){
+.run-manual-led{font-size:7px;letter-spacing:.08em}
+.run-manual-led b{font-size:8px}
+.run-manual-intro h4{font-size:17px}
+.run-manual-intro>b{font-size:7px}
+.run-manual-control-grid{grid-template-columns:1fr}
+.run-manual-scene-caption{flex-direction:row;align-items:center}
+.run-manual-scene-caption>div{flex-direction:row;align-items:baseline;gap:6px}
+.run-manual-runner-grid{grid-template-columns:1fr}
+.run-manual-runner{display:grid;grid-template-columns:42% 1fr}
+.run-manual-runner-art{display:flex;align-items:center}
+.run-manual-runner-art canvas{height:100%!important;object-fit:cover}
+.run-manual-runner-info p{min-height:0}
+.run-manual-stat{flex-wrap:wrap}
+.run-manual-footer span:last-child{display:none}
 }
-</style></head><body class="maintenance-active"><main><div class="preview-head"><h1>ADMIN PREVIEW · v0.7.0 A10</h1><p>운영 서버 정상 이용 유지 · 신규 패치 사전 검수 · 테스트 기록 서버 미등록</p><a href="admin.html">관리자 콘솔 복귀</a> · <a href="index.html">운영 사이트 v0.6.21</a></div><div id="previewGate" class="preview-gate" role="status">관리자 인증 및 서버 권한 확인 중… <a href="admin.html">콘솔 로그인</a></div><div class="audioctl"><small id="audioStatus" role="status">♪ BGM</small><label class="mute-toggle"><input id="audioMute" type="checkbox" aria-label="BGM 음소거"><span>음소거</span></label><input id="volume" aria-label="BGM 음량" type="range" min="0" max="1" step=".01" value=".35"><audio id="bgm" src="%EB%88%88%20%EC%98%A4%EB%8A%94%20%EC%97%B0%EB%A8%90%20%EB%B0%A4%2C%20%EB%94%B0%EB%9C%BB%ED%95%9C%20%EC%B9%B4%ED%8E%98%20%EC%9E%AC%EC%A6%88%20%ED%94%8C%EB%A0%88%EC%9D%B4%EB%A6%AC%EC%8A%A4%ED%8A%B8%20%20%20Winter%20Cozy%20Cafe%20Jazz%20BGM%20(%EC%A0%80%EC%9E%91%EA%B6%8C%20%ED%94%84%EB%A6%AC).mp3" loop preload="auto"></audio></div><section id="arcade" hidden class="arcade runner" aria-labelledby="arcadeTitle"><div class="arcade-mast"><span>BR. ARCADE / 01</span><span>01 / ENDLESS RUNNER</span></div><div class="arcade-heading"><div class="run-marquee"><span class="run-marquee-kicker">★ PALGONGRO ARCADE ★</span><h2 id="arcadeTitle">떡국<span class="runner-title">런!</span></h2><span class="runner-en">TTEOKGUK RUN</span></div><div class="run-free"><span>FREE</span><b>PLAY</b><small>NO COIN</small></div></div><p class="arcade-intro">시간제한은 없습니다. 달리는 속도는 최대 ×3.00까지 빨라지고 장애물 배치도 까다로워집니다. 체력 소진과 낭떠러지 추락을 피하며 최고 기록에 도전하세요.</p><div class="player-compact"><span><i aria-hidden="true"></i><span id="playerCompactName">GUEST PLAYER</span></span><button type="button" id="playerOpen" hidden>플레이어 인증 ↗</button></div><div class="runner-layout"><div class="arcade-machine"><div class="cabinet-top"><span><i></i> SYSTEM ONLINE</span><button type="button" id="arcExpand" aria-pressed="false">⛶ 화면 확대</button></div><div class="arcade-hud runner-hud"><div><small>SCORE</small><b id="arcScore">00000</b></div><div><small>INGREDIENT</small><b id="arcCombo">00</b></div><div><small>HP</small><b id="runHp">100%</b></div><div><small>TIME</small><b id="arcTime">0.0</b></div></div><div class="run-audio-panel"><small id="runBgmState" class="run-audio-status" role="status">게임 시작 시 전용 BGM 재생</small><div class="run-sound"><span>BGM</span><label><input type="checkbox" id="runBgmMute"> 음소거</label><input id="runBgmVolume" type="range" min="0" max="1" step=".05" value=".35" aria-label="게임 BGM 음량"><small id="runBgmStatus">35%</small></div><div class="run-sound"><span>SFX</span><label><input type="checkbox" id="runSfxMute"> 음소거</label><input id="runSfxVolume" type="range" min="0" max="1" step=".05" value=".35" aria-label="게임 효과음 음량"><small id="runSfxStatus">35%</small></div><audio id="runBgm" src="Tteokguk%20Rush_V2.mp3" loop preload="auto"></audio></div><div class="runner-speed"><span id="runLevel">LEVEL 01</span><span id="runSpeed">SPEED ×1.00</span></div><div class="arcade-progress"><i id="arcProgress"></i></div><div class="arcade-stage runner-stage"><canvas id="runCanvas" width="760" height="300" aria-label="떡국런 횡스크롤 게임"></canvas><div id="arcCover" class="arcade-cover"><div id="arcCoverTitle">TTEOKGUK RUN</div><p id="arcCoverText">점프 · 슬라이딩 · 공중 급강하로 살아남으세요.</p><div class="run-starts"><button type="button" id="arcStart" hidden disabled>RANK PLAY ▶</button><button type="button" id="arcPractice" disabled>신규 패치 테스트 PLAY</button></div><div id="arcOverActions" class="run-over-actions" hidden><button type="button" id="arcRetry">다시 플레이 ↻</button><button type="button" id="arcSaveOverlay" hidden>저장 재시도</button><button type="button" id="arcMenu">모드 선택</button></div><p id="arcOverStatus" role="status" hidden></p></div></div><div class="runner-controls"><button type="button" id="runJump" aria-label="점프" disabled><b>↑ JUMP</b><small>SPACE / ↑</small></button><button type="button" id="runSlide" aria-label="슬라이딩" disabled><b>↓ SLIDE</b><small>↓ / S · 공중에서는 급강하</small></button></div><div class="run-guide-toolbar"><button type="button" id="runGuideOpen">▣ 게임 설명 · 아이템 도감</button></div><section class="run-character-select" aria-label="캐릭터 선택"><div class="run-character-heading"><div class="run-character-heading-copy"><b>SELECT YOUR RUNNER</b><span id="runCharacterStatus">떡국이 · Lv.1 / 30</span></div><div class="run-currency" aria-label="보유 재화 떡국떡"><svg viewBox="0 0 40 40" role="img" aria-label="떡국떡 아이콘"><ellipse cx="12" cy="12" rx="9" ry="5.5" transform="rotate(-24 12 12)" fill="#fff4dc" stroke="#b9a17c" stroke-width="1.5"/><ellipse cx="27" cy="12" rx="9" ry="5.5" transform="rotate(20 27 12)" fill="#fff8e8" stroke="#b9a17c" stroke-width="1.5"/><ellipse cx="18" cy="25" rx="10" ry="6" transform="rotate(-12 18 25)" fill="#f5e8cf" stroke="#b9a17c" stroke-width="1.5"/><path d="M7 12q5 3 10-1M22 12q5 3 10-1M9 25q8 4 17-1" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg><span class="run-currency-copy"><small>떡국떡</small><strong><b id="runWallet">0</b></strong></span></div></div><div class="run-character-grid"><article class="run-character-card is-selected" data-card-character="tteok"><button type="button" class="run-character-pick" data-run-character="tteok" aria-pressed="true"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M7 24Q10 49 28 49T49 24Z" fill="#f2e6cd" stroke="#8c9da3" stroke-width="2"/><path d="M11 38Q28 47 45 38" fill="none" stroke="#5082a1" stroke-width="4"/><ellipse cx="28" cy="24" rx="21" ry="9" fill="#f5cf85" stroke="#9aa8a8" stroke-width="2"/><g fill="#fffbed"><ellipse cx="19" cy="22" rx="7" ry="3" transform="rotate(-20 19 22)"/><ellipse cx="34" cy="26" rx="8" ry="3" transform="rotate(20 34 26)"/></g><path d="M25 18l4 5m9-6 3 5" stroke="#71a666" stroke-width="3"/><path d="M20 13q-4-5 0-10m15 10q-4-5 0-10" stroke="#c4d7db" fill="none" stroke-linecap="round"/><path d="M22 33v3m12-3v3" stroke="#42352a" stroke-width="2.8" stroke-linecap="round"/><path d="M25 39q3 3 6 0" stroke="#42352a" fill="none" stroke-width="1.5"/></svg><span><b>떡국이</b><small id="charLv-tteok">Lv.1</small></span></button><div class="run-character-stats"><div><small>MAX HP</small><b id="charHp-tteok">100</b></div><div><small>SCORE RATE</small><b id="charScore-tteok">100%</b></div></div><button type="button" class="run-upgrade-btn" data-run-upgrade="tteok">강화 · 40개</button></article><article class="run-character-card" data-card-character="mandu"><button type="button" class="run-character-pick" data-run-character="mandu" aria-pressed="false"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M5 31Q8 16 22 12L27 6 34 12Q49 16 51 32Q52 48 28 49Q4 48 5 31Z" fill="#f0dfc2" stroke="#b79a75" stroke-width="2"/><path d="M13 22Q18 27 19 31M21 15Q25 22 25 29M30 13Q33 21 33 28M39 17Q41 23 40 30" stroke="#c3a986" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M9 42Q28 50 47 42" stroke="#6d9668" stroke-width="4" fill="none"/><path d="M22 33v3m12-3v3" stroke="#42352a" stroke-width="2.8" stroke-linecap="round"/><path d="M25 39q3 3 6 0" stroke="#42352a" fill="none" stroke-width="1.5"/></svg><span><b>만두리</b><small id="charLv-mandu">Lv.1</small></span></button><div class="run-character-stats"><div><small>MAX HP</small><b id="charHp-mandu">100</b></div><div><small>SCORE RATE</small><b id="charScore-mandu">100%</b></div></div><button type="button" class="run-upgrade-btn" data-run-upgrade="mandu">강화 · 40개</button></article><article class="run-character-card" data-card-character="jidan"><button type="button" class="run-character-pick" data-run-character="jidan" aria-pressed="false"><svg viewBox="0 0 56 56" aria-hidden="true"><g stroke="#b99547" stroke-width="1.4"><rect x="11" y="10" width="12" height="37" rx="3" fill="#fae397" transform="rotate(-17 17 28)"/><rect x="22" y="7" width="12" height="40" rx="3" fill="#f4c45e" transform="rotate(-3 28 27)"/><rect x="34" y="12" width="12" height="36" rx="3" fill="#ffe299" transform="rotate(13 40 30)"/></g><path d="M10 39h36l-2 6H12z" fill="#c56c4c"/><path d="M22 33v3m12-3v3" stroke="#42352a" stroke-width="2.8" stroke-linecap="round"/><path d="M25 39q3 3 6 0" stroke="#42352a" fill="none" stroke-width="1.5"/></svg><span><b>지다니</b><small id="charLv-jidan">Lv.1</small></span></button><div class="run-character-stats"><div><small>MAX HP</small><b id="charHp-jidan">150</b></div><div><small>SCORE RATE</small><b id="charScore-jidan">100%</b></div></div><button type="button" class="run-upgrade-btn" data-run-upgrade="jidan">강화 · 40개</button></article></div><small id="runWalletStatus" class="run-wallet-status" role="status" hidden>관리자 테스트 재화</small></section><div id="arcResult" class="arcade-result" hidden><div class="arcade-result-line"><span>FINAL SCORE</span><strong id="arcFinal">0</strong></div><div id="arcRankForm" hidden><span id="arcName"></span></div><p class="run-name-note">MVP 상품 수령 및 본인 확인을 위해 본명 사용을 권장합니다. 입력한 이름은 공개 순위표에 표시됩니다.<br><strong>본명이 아닌 이름을 사용하거나 이름을 잘못 기재하여 본인 확인 및 상품 수령이 불가능한 경우, 그에 따른 불이익은 본인이 감수해야 합니다.</strong></p><p id="arcSaveStatus" role="status"></p></div><div id="arcFeedback" class="arcade-feedback" role="status">연습은 바로 시작할 수 있습니다.</div><div class="arcade-feedback" id="runReviewBox" hidden><p id="runReviewStatus" role="status"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="runReviewExport" class="arc-btn">복구용 기록 저장</button><button type="button" id="runReviewRetry" class="arc-btn">검수 기록 서버 저장 재시도</button></div></div></div><aside class="arcade-ranking"><div class="arcade-ranking-head"><span>PREVIEW / v0.7.0 A10</span><b>LOCAL TEST</b></div><p>운영 점수에 반영되지 않는 사전 검수입니다.</p><p>관리자 전용 사전 검수입니다. 플레이 기록과 재화는 정식 운영 기록에 반영되지 않습니다.</p><a href="admin.html" style="color:#e5c78d">관리자 콘솔 복귀</a></aside></div><dialog id="runGuideDialog" class="run-guide-dialog" aria-labelledby="runGuideTitle">
-<div class="run-guide-shell">
-<header class="run-guide-head">
-<div class="run-guide-brand"><small>PLAYER'S MANUAL / VOL. 01</small><h3 id="runGuideTitle">TTEOKGUK <em>RUN</em></h3><span>ARCADE FIELD GUIDE</span></div>
-<div class="run-guide-head-stamp">INSERT<br>COIN</div>
+</style></head><body class="maintenance-active"><main><div class="preview-head"><h1>ADMIN PREVIEW · v0.7.0 A11</h1><p>운영 서버 정상 이용 유지 · 신규 패치 사전 검수 · 테스트 기록 서버 미등록</p><a href="admin.html">관리자 콘솔 복귀</a> · <a href="index.html">운영 사이트 v0.6.21</a></div><div id="previewGate" class="preview-gate" role="status">관리자 인증 및 서버 권한 확인 중… <a href="admin.html">콘솔 로그인</a></div><div class="audioctl"><small id="audioStatus" role="status">♪ BGM</small><label class="mute-toggle"><input id="audioMute" type="checkbox" aria-label="BGM 음소거"><span>음소거</span></label><input id="volume" aria-label="BGM 음량" type="range" min="0" max="1" step=".01" value=".35"><audio id="bgm" src="%EB%88%88%20%EC%98%A4%EB%8A%94%20%EC%97%B0%EB%A8%90%20%EB%B0%A4%2C%20%EB%94%B0%EB%9C%BB%ED%95%9C%20%EC%B9%B4%ED%8E%98%20%EC%9E%AC%EC%A6%88%20%ED%94%8C%EB%A0%88%EC%9D%B4%EB%A6%AC%EC%8A%A4%ED%8A%B8%20%20%20Winter%20Cozy%20Cafe%20Jazz%20BGM%20(%EC%A0%80%EC%9E%91%EA%B6%8C%20%ED%94%84%EB%A6%AC).mp3" loop preload="auto"></audio></div><section id="arcade" hidden class="arcade runner" aria-labelledby="arcadeTitle"><div class="arcade-mast"><span>BR. ARCADE / 01</span><span>01 / ENDLESS RUNNER</span></div><div class="arcade-heading"><div class="run-marquee"><span class="run-marquee-kicker">★ PALGONGRO ARCADE ★</span><h2 id="arcadeTitle">떡국<span class="runner-title">런!</span></h2><span class="runner-en">TTEOKGUK RUN</span></div><div class="run-free"><span>FREE</span><b>PLAY</b><small>NO COIN</small></div></div><p class="arcade-intro">시간제한은 없습니다. 달리는 속도는 최대 ×3.00까지 빨라지고 장애물 배치도 까다로워집니다. 체력 소진과 낭떠러지 추락을 피하며 최고 기록에 도전하세요.</p><div class="player-compact"><span><i aria-hidden="true"></i><span id="playerCompactName">GUEST PLAYER</span></span><button type="button" id="playerOpen" hidden>플레이어 인증 ↗</button></div><div class="runner-layout"><div class="arcade-machine"><div class="cabinet-top"><span><i></i> SYSTEM ONLINE</span><button type="button" id="arcExpand" aria-pressed="false">⛶ 화면 확대</button></div><div class="arcade-hud runner-hud"><div><small>SCORE</small><b id="arcScore">00000</b></div><div><small>INGREDIENT</small><b id="arcCombo">00</b></div><div><small>HP</small><b id="runHp">100%</b></div><div><small>TIME</small><b id="arcTime">0.0</b></div></div><div class="run-audio-panel"><small id="runBgmState" class="run-audio-status" role="status">게임 시작 시 전용 BGM 재생</small><div class="run-sound"><span>BGM</span><label><input type="checkbox" id="runBgmMute"> 음소거</label><input id="runBgmVolume" type="range" min="0" max="1" step=".05" value=".35" aria-label="게임 BGM 음량"><small id="runBgmStatus">35%</small></div><div class="run-sound"><span>SFX</span><label><input type="checkbox" id="runSfxMute"> 음소거</label><input id="runSfxVolume" type="range" min="0" max="1" step=".05" value=".35" aria-label="게임 효과음 음량"><small id="runSfxStatus">35%</small></div><audio id="runBgm" src="Tteokguk%20Rush_V2.mp3" loop preload="auto"></audio></div><div class="runner-speed"><span id="runLevel">LEVEL 01</span><span id="runSpeed">SPEED ×1.00</span></div><div class="arcade-progress"><i id="arcProgress"></i></div><div class="arcade-stage runner-stage"><canvas id="runCanvas" width="760" height="300" aria-label="떡국런 횡스크롤 게임"></canvas><div id="arcCover" class="arcade-cover"><div id="arcCoverTitle">TTEOKGUK RUN</div><p id="arcCoverText">점프 · 슬라이딩 · 공중 급강하로 살아남으세요.</p><div class="run-starts"><button type="button" id="arcStart" hidden disabled>RANK PLAY ▶</button><button type="button" id="arcPractice" disabled>신규 패치 테스트 PLAY</button></div><div id="arcOverActions" class="run-over-actions" hidden><button type="button" id="arcRetry">다시 플레이 ↻</button><button type="button" id="arcSaveOverlay" hidden>저장 재시도</button><button type="button" id="arcMenu">모드 선택</button></div><p id="arcOverStatus" role="status" hidden></p></div></div><div class="runner-controls"><button type="button" id="runJump" aria-label="점프" disabled><b>↑ JUMP</b><small>SPACE / ↑</small></button><button type="button" id="runSlide" aria-label="슬라이딩" disabled><b>↓ SLIDE</b><small>↓ / S · 공중에서는 급강하</small></button></div><div class="run-guide-toolbar"><button type="button" id="runGuideOpen">▣ 게임 설명 · 아이템 도감</button></div><section class="run-character-select" aria-label="캐릭터 선택"><div class="run-character-heading"><div class="run-character-heading-copy"><b>SELECT YOUR RUNNER</b><span id="runCharacterStatus">떡국이 · Lv.1 / 30</span></div><div class="run-currency" aria-label="보유 재화 떡국떡"><svg viewBox="0 0 40 40" role="img" aria-label="떡국떡 아이콘"><ellipse cx="12" cy="12" rx="9" ry="5.5" transform="rotate(-24 12 12)" fill="#fff4dc" stroke="#b9a17c" stroke-width="1.5"/><ellipse cx="27" cy="12" rx="9" ry="5.5" transform="rotate(20 27 12)" fill="#fff8e8" stroke="#b9a17c" stroke-width="1.5"/><ellipse cx="18" cy="25" rx="10" ry="6" transform="rotate(-12 18 25)" fill="#f5e8cf" stroke="#b9a17c" stroke-width="1.5"/><path d="M7 12q5 3 10-1M22 12q5 3 10-1M9 25q8 4 17-1" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg><span class="run-currency-copy"><small>떡국떡</small><strong><b id="runWallet">0</b></strong></span></div></div><div class="run-character-grid"><article class="run-character-card is-selected" data-card-character="tteok"><button type="button" class="run-character-pick" data-run-character="tteok" aria-pressed="true"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M7 24Q10 49 28 49T49 24Z" fill="#f2e6cd" stroke="#8c9da3" stroke-width="2"/><path d="M11 38Q28 47 45 38" fill="none" stroke="#5082a1" stroke-width="4"/><ellipse cx="28" cy="24" rx="21" ry="9" fill="#f5cf85" stroke="#9aa8a8" stroke-width="2"/><g fill="#fffbed"><ellipse cx="19" cy="22" rx="7" ry="3" transform="rotate(-20 19 22)"/><ellipse cx="34" cy="26" rx="8" ry="3" transform="rotate(20 34 26)"/></g><path d="M25 18l4 5m9-6 3 5" stroke="#71a666" stroke-width="3"/><path d="M20 13q-4-5 0-10m15 10q-4-5 0-10" stroke="#c4d7db" fill="none" stroke-linecap="round"/><path d="M22 33v3m12-3v3" stroke="#42352a" stroke-width="2.8" stroke-linecap="round"/><path d="M25 39q3 3 6 0" stroke="#42352a" fill="none" stroke-width="1.5"/></svg><span><b>떡국이</b><small id="charLv-tteok">Lv.1</small></span></button><div class="run-character-stats"><div><small>MAX HP</small><b id="charHp-tteok">100</b></div><div><small>SCORE RATE</small><b id="charScore-tteok">100%</b></div></div><button type="button" class="run-upgrade-btn" data-run-upgrade="tteok">강화 · 40개</button></article><article class="run-character-card" data-card-character="mandu"><button type="button" class="run-character-pick" data-run-character="mandu" aria-pressed="false"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M5 31Q8 16 22 12L27 6 34 12Q49 16 51 32Q52 48 28 49Q4 48 5 31Z" fill="#f0dfc2" stroke="#b79a75" stroke-width="2"/><path d="M13 22Q18 27 19 31M21 15Q25 22 25 29M30 13Q33 21 33 28M39 17Q41 23 40 30" stroke="#c3a986" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M9 42Q28 50 47 42" stroke="#6d9668" stroke-width="4" fill="none"/><path d="M22 33v3m12-3v3" stroke="#42352a" stroke-width="2.8" stroke-linecap="round"/><path d="M25 39q3 3 6 0" stroke="#42352a" fill="none" stroke-width="1.5"/></svg><span><b>만두리</b><small id="charLv-mandu">Lv.1</small></span></button><div class="run-character-stats"><div><small>MAX HP</small><b id="charHp-mandu">100</b></div><div><small>SCORE RATE</small><b id="charScore-mandu">100%</b></div></div><button type="button" class="run-upgrade-btn" data-run-upgrade="mandu">강화 · 40개</button></article><article class="run-character-card" data-card-character="jidan"><button type="button" class="run-character-pick" data-run-character="jidan" aria-pressed="false"><svg viewBox="0 0 56 56" aria-hidden="true"><g stroke="#b99547" stroke-width="1.4"><rect x="11" y="10" width="12" height="37" rx="3" fill="#fae397" transform="rotate(-17 17 28)"/><rect x="22" y="7" width="12" height="40" rx="3" fill="#f4c45e" transform="rotate(-3 28 27)"/><rect x="34" y="12" width="12" height="36" rx="3" fill="#ffe299" transform="rotate(13 40 30)"/></g><path d="M10 39h36l-2 6H12z" fill="#c56c4c"/><path d="M22 33v3m12-3v3" stroke="#42352a" stroke-width="2.8" stroke-linecap="round"/><path d="M25 39q3 3 6 0" stroke="#42352a" fill="none" stroke-width="1.5"/></svg><span><b>지다니</b><small id="charLv-jidan">Lv.1</small></span></button><div class="run-character-stats"><div><small>MAX HP</small><b id="charHp-jidan">150</b></div><div><small>SCORE RATE</small><b id="charScore-jidan">100%</b></div></div><button type="button" class="run-upgrade-btn" data-run-upgrade="jidan">강화 · 40개</button></article></div><small id="runWalletStatus" class="run-wallet-status" role="status" hidden>관리자 테스트 재화</small></section><div id="arcResult" class="arcade-result" hidden><div class="arcade-result-line"><span>FINAL SCORE</span><strong id="arcFinal">0</strong></div><div id="arcRankForm" hidden><span id="arcName"></span></div><p class="run-name-note">MVP 상품 수령 및 본인 확인을 위해 본명 사용을 권장합니다. 입력한 이름은 공개 순위표에 표시됩니다.<br><strong>본명이 아닌 이름을 사용하거나 이름을 잘못 기재하여 본인 확인 및 상품 수령이 불가능한 경우, 그에 따른 불이익은 본인이 감수해야 합니다.</strong></p><p id="arcSaveStatus" role="status"></p></div><div id="arcFeedback" class="arcade-feedback" role="status">연습은 바로 시작할 수 있습니다.</div><div class="arcade-feedback" id="runReviewBox" hidden><p id="runReviewStatus" role="status"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="runReviewExport" class="arc-btn">복구용 기록 저장</button><button type="button" id="runReviewRetry" class="arc-btn">검수 기록 서버 저장 재시도</button></div></div></div><aside class="arcade-ranking"><div class="arcade-ranking-head"><span>PREVIEW / v0.7.0 A11</span><b>LOCAL TEST</b></div><p>운영 점수에 반영되지 않는 사전 검수입니다.</p><p>관리자 전용 사전 검수입니다. 플레이 기록과 재화는 정식 운영 기록에 반영되지 않습니다.</p><a href="admin.html" style="color:#e5c78d">관리자 콘솔 복귀</a></aside></div><dialog id="runGuideDialog" class="run-manual-dialog" aria-labelledby="runGuideTitle">
+<div class="run-manual-shell">
+<header class="run-manual-head">
+<div class="run-manual-brand"><small>ARCADE TRAINING ROOM / 01</small><h3 id="runGuideTitle">떡국런 <em>RUN MANUAL</em></h3><span>PLAY SMART. LAST LONGER.</span></div>
+<div class="run-manual-stamp"><b>PLAYER</b><strong>01</strong></div>
 <button type="button" id="runGuideClose" aria-label="게임 설명 닫기">×</button>
 </header>
-<div class="run-guide-marquee"><span>HOW TO PLAY</span><b>RUN / COLLECT / SURVIVE</b><span>NO. 01—05</span></div>
-<div class="run-guide-scroll">
-<section class="run-guide-page">
-<div class="run-guide-page-head"><b>01</b><div><small>CONTROL SYSTEM</small><h4>점프와 슬라이딩</h4></div><span>PLAYER ACTION</span></div>
-<div class="run-guide-dual">
-<figure class="run-guide-shot"><div class="run-guide-shot-frame"><canvas data-guide-scene="jump" width="760" height="300" aria-label="실제 게임 렌더러로 그린 점프 장면"></canvas><i>JUMP / 01</i></div><figcaption><kbd>SPACE / ↑</kbd><b>JUMP</b></figcaption></figure>
-<figure class="run-guide-shot"><div class="run-guide-shot-frame"><canvas data-guide-scene="slide" width="760" height="300" aria-label="실제 게임 렌더러로 그린 슬라이딩 장면"></canvas><i>SLIDE / 02</i></div><figcaption><kbd>↓ / S</kbd><b>SLIDE · DIVE</b></figcaption></figure>
+<div class="run-manual-led"><span>TRAINING DECK</span><b>SELECT A TOPIC</b><span>INSERT COIN TO CONTINUE</span></div>
+<nav class="run-manual-tabs" role="tablist" aria-label="게임 설명 분류">
+<button type="button" role="tab" id="manualTabControls" data-manual-tab="controls" aria-controls="manualPanelControls" aria-selected="true"><i>01</i><span>조작</span></button>
+<button type="button" role="tab" id="manualTabHazards" data-manual-tab="hazards" aria-controls="manualPanelHazards" aria-selected="false" tabindex="-1"><i>02</i><span>장애물</span></button>
+<button type="button" role="tab" id="manualTabItems" data-manual-tab="items" aria-controls="manualPanelItems" aria-selected="false" tabindex="-1"><i>03</i><span>아이템</span></button>
+<button type="button" role="tab" id="manualTabRunners" data-manual-tab="runners" aria-controls="manualPanelRunners" aria-selected="false" tabindex="-1"><i>04</i><span>러너</span></button>
+<button type="button" role="tab" id="manualTabScore" data-manual-tab="score" aria-controls="manualPanelScore" aria-selected="false" tabindex="-1"><i>05</i><span>점수·피버</span></button>
+</nav>
+<main class="run-manual-content">
+<section class="run-manual-panel" id="manualPanelControls" data-manual-panel="controls" role="tabpanel" aria-labelledby="manualTabControls">
+<div class="run-manual-intro"><div><small>01 / BASIC CONTROL</small><h4>넘고, 숙이고, 급강하.</h4></div><b>3 ACTIONS</b></div>
+<div class="run-manual-control-grid">
+<article class="run-manual-scene">
+<div class="run-manual-visual"><canvas data-guide-scene="jump" width="760" height="300" aria-label="떡국이가 냄비를 점프로 넘는 실제 게임 장면"></canvas><span class="run-manual-scene-label">JUMP OVER</span><span class="run-manual-scene-index">01</span></div>
+<div class="run-manual-scene-caption"><div><b>점프</b><small>냄비 · 도마 · 낭떠러지</small></div><kbd>SPACE / ↑</kbd></div>
+</article>
+<article class="run-manual-scene">
+<div class="run-manual-visual"><canvas data-guide-scene="slide" width="760" height="300" aria-label="떡국이가 국자 아래를 슬라이딩하는 실제 게임 장면"></canvas><span class="run-manual-scene-label">SLIDE UNDER</span><span class="run-manual-scene-index">02</span></div>
+<div class="run-manual-scene-caption"><div><b>슬라이딩</b><small>국자 · 선반 · 하강 숟가락</small></div><kbd>↓ / S</kbd></div>
+</article>
 </div>
-<p class="run-guide-note">냄비와 도마, 낭떠러지는 점프로 넘으세요. 국자와 선반 아래에서는 슬라이딩합니다. 공중에서 아래 키를 누르면 급강하합니다. 모바일에서는 게임 화면 아래의 점프·슬라이딩 버튼을 사용합니다.</p>
-</section>
-<section class="run-guide-page">
-<div class="run-guide-page-head"><b>02</b><div><small>INGREDIENT SCORE</small><h4>재료를 모아 점수를 올리세요</h4></div><span>COLLECT LOG</span></div>
-<div class="run-guide-shot-frame run-guide-shot-wide"><canvas data-guide-scene="score" width="760" height="300" aria-label="게임 내 실제 떡, 파, 계란, 고기 재료 렌더링"></canvas><i>INGREDIENT FIELD / LIVE ART</i></div>
-<div class="run-guide-score-grid">
-<div><i class="run-guide-dot tteok"></i><span>떡</span><b>100 PT</b></div>
-<div><i class="run-guide-dot green"></i><span>파</span><b>150 PT</b></div>
-<div><i class="run-guide-dot egg"></i><span>계란</span><b>200 PT</b></div>
-<div><i class="run-guide-dot meat"></i><span>고기</span><b>300 PT</b></div>
-</div>
-<p class="run-guide-note">재료 점수에 생존 점수와 보너스 점수가 더해집니다. 캐릭터의 SCORE RATE가 최종 점수에 적용되며, 더블 스코어 아이템을 획득하면 재료 점수가 2배가 됩니다.</p>
-</section>
-<section class="run-guide-page">
-<div class="run-guide-page-head"><b>03</b><div><small>OBSTACLE DATABASE</small><h4>주방의 장애물을 돌파하세요</h4></div><span>HAZARD INDEX</span></div>
-<div class="run-guide-shot-frame run-guide-shot-wide"><canvas data-guide-scene="hazards" width="760" height="300" aria-label="게임에 등장하는 냄비, 도마, 낭떠러지, 가스불 렌더링"></canvas><i>KITCHEN HAZARDS / LIVE ART</i></div>
-<div class="run-guide-hazard-grid">
-<div><b>POT / BOARD</b><span>점프</span></div><div><b>LADLE / SHELF</b><span>슬라이딩</span></div><div><b>PIT</b><span>점프로 통과 · 추락 시 사망 처리</span></div><div><b>GAS STAIR</b><span>발판 높이를 읽고 이동</span></div>
-</div>
-<p class="run-guide-note">Lv.5부터 2~4연속 복합 장애물이 등장합니다. Lv.7부터 계단형 가스불 구간이 추가되고, Lv.9부터 하강 숟가락이 등장합니다. 장애물 사이의 재료가 회피 동선을 가리지 않도록 배치됩니다.</p>
-</section>
-<section class="run-guide-page">
-<div class="run-guide-page-head"><b>04</b><div><small>SPECIAL ITEM DATABASE</small><h4>전투를 돕는 특수 아이템</h4></div><span>POWER UP</span></div>
-<div class="run-guide-shot-frame run-guide-shot-wide"><canvas data-guide-scene="items" width="760" height="300" aria-label="게임 내 실제 보호막, 체력, 자석, 더블 아이템 렌더링"></canvas><i>POWER-UP DISPLAY / LIVE ART</i></div>
-<div class="run-guide-item-grid">
-<div><b>SHIELD</b><span>2초간 무적 · 충돌한 장애물 파괴</span></div>
-<div><b>MAGNET</b><span>5초간 주변 재료를 끌어당김</span></div>
-<div><b>DOUBLE</b><span>5초간 재료 점수 2배</span></div>
-<div><b>HP SMALL</b><span>체력 +8</span></div>
-<div><b>HP LARGE</b><span>체력 +20</span></div>
+<div class="run-manual-action-rail">
+<div class="run-manual-action"><span class="run-manual-key">↓</span><div><b>급강하</b><small>공중에서 아래 키</small></div></div>
+<div class="run-manual-action"><span class="run-manual-key touch">TAP</span><div><b>모바일</b><small>화면 아래 점프·슬라이딩 버튼</small></div></div>
+<div class="run-manual-hint">장애물에 닿기 전에 입력하세요.</div>
 </div>
 </section>
-<section class="run-guide-page">
-<div class="run-guide-page-head"><b>05</b><div><small>FEVER / RUNNER FILE</small><h4>피버를 터뜨리고 러너를 선택하세요</h4></div><span>ULTIMATE MODE</span></div>
-<div class="run-guide-shot-frame run-guide-shot-wide"><canvas data-guide-scene="fever" width="760" height="300" aria-label="실제 게임 피버 모드와 3열 재료 컨베이어"></canvas><i>FEVER MODE / 8 SEC</i></div>
-<p class="run-guide-note">피버 게이지를 채우면 8초간 발동합니다. 화면에 펼쳐지는 3줄의 재료를 점프로 획득하세요. 피버 중에는 레벨과 피버 게이지가 오르지 않습니다.</p>
-<div class="run-guide-character-grid">
-<figure><div class="run-guide-character-shot"><canvas data-guide-scene="char-tteok" width="760" height="300" aria-label="실제 게임 렌더러의 떡국이"></canvas></div><figcaption><b>떡국이</b><span>사망 시 1회 부활</span></figcaption></figure>
-<figure><div class="run-guide-character-shot"><canvas data-guide-scene="char-mandu" width="760" height="300" aria-label="실제 게임 렌더러의 만두리"></canvas></div><figcaption><b>만두리</b><span>일반 장애물 충돌 2회 방어</span></figcaption></figure>
-<figure><div class="run-guide-character-shot"><canvas data-guide-scene="char-jidan" width="760" height="300" aria-label="실제 게임 렌더러의 지다니"></canvas></div><figcaption><b>지다니</b><span>기본 최대 HP +50%</span></figcaption></figure>
+<section class="run-manual-panel" id="manualPanelHazards" data-manual-panel="hazards" role="tabpanel" aria-labelledby="manualTabHazards" hidden>
+<div class="run-manual-intro"><div><small>02 / HAZARD RECOGNITION</small><h4>모양을 보고, 동작을 고르세요.</h4></div><b>READ THE COURSE</b></div>
+<div class="run-manual-hazard-grid">
+<article class="run-manual-hazard"><div class="run-manual-visual"><canvas data-guide-scene="hazard-pot" width="760" height="300" aria-label="냄비 장애물 게임 장면"></canvas><span class="run-manual-scene-label">JUMP</span></div><div class="run-manual-hazard-caption"><b>냄비</b><strong>점프</strong></div></article>
+<article class="run-manual-hazard"><div class="run-manual-visual"><canvas data-guide-scene="hazard-board" width="760" height="300" aria-label="도마 장애물 게임 장면"></canvas><span class="run-manual-scene-label">JUMP</span></div><div class="run-manual-hazard-caption"><b>도마</b><strong>점프</strong></div></article>
+<article class="run-manual-hazard"><div class="run-manual-visual"><canvas data-guide-scene="hazard-pit" width="760" height="300" aria-label="낭떠러지 장애물 게임 장면"></canvas><span class="run-manual-scene-label">JUMP ACROSS</span></div><div class="run-manual-hazard-caption"><b>낭떠러지</b><strong>점프로 건너기</strong></div></article>
+<article class="run-manual-hazard"><div class="run-manual-visual"><canvas data-guide-scene="hazard-ladle" width="760" height="300" aria-label="국자 장애물 게임 장면"></canvas><span class="run-manual-scene-label">SLIDE</span></div><div class="run-manual-hazard-caption"><b>국자 · 선반</b><strong>슬라이딩</strong></div></article>
+<article class="run-manual-hazard gas"><div class="run-manual-visual"><canvas data-guide-scene="hazard-gas" width="760" height="300" aria-label="계단식 가스불과 하강 숟가락 게임 장면"></canvas><span class="run-manual-scene-label">JUMP → SLIDE</span></div><div class="run-manual-hazard-caption"><b>가스불 구간</b><strong>Lv.7 등장 · Lv.9 숟가락 추가</strong></div></article>
 </div>
-<p class="run-guide-note">강화 레벨이 1 오를 때 기본 체력이 2 증가하고 점수 배율은 1%p 상승합니다. 지다니는 여기에 최대 HP 1.5배 보정이 적용됩니다. 캐릭터 고유 능력은 강화 레벨과 별개로 유지됩니다.</p>
+<div class="run-manual-course-note"><b>복합 구간</b><span>Lv.5부터 2~4연속 장애물. 급강하가 필요한 패턴과 그렇지 않은 패턴이 섞여 등장합니다.</span></div>
 </section>
-<div class="run-guide-footer"><span>TTEOKGUK RUN / FIELD MANUAL</span><b>PRESS × TO RETURN TO GAME</b><span>END OF FILE</span></div>
+<section class="run-manual-panel" id="manualPanelItems" data-manual-panel="items" role="tabpanel" aria-labelledby="manualTabItems" hidden>
+<div class="run-manual-intro"><div><small>03 / POWER-UP RACK</small><h4>아이템은 먹는 순간 발동.</h4></div><b>COLLECT & ACTIVATE</b></div>
+<div class="run-manual-item-stage"><div class="run-manual-visual"><canvas data-guide-scene="items" width="760" height="300" aria-label="게임 내 특수 아이템 다섯 종류"></canvas><span class="run-manual-scene-label">POWER-UP LINEUP</span></div></div>
+<div class="run-manual-item-grid">
+<article class="run-manual-item"><span class="run-manual-item-mark shield">S</span><div><b>보호막</b><strong>2초</strong><small>무적 · 충돌 장애물 파괴</small></div></article>
+<article class="run-manual-item"><span class="run-manual-item-mark magnet">M</span><div><b>자석</b><strong>5초</strong><small>주변 재료를 끌어당김</small></div></article>
+<article class="run-manual-item"><span class="run-manual-item-mark double">×2</span><div><b>더블 스코어</b><strong>5초</strong><small>재료 점수 2배</small></div></article>
+<article class="run-manual-item"><span class="run-manual-item-mark hp">＋</span><div><b>체력 충전 소</b><strong>+8 HP</strong><small>즉시 체력 회복</small></div></article>
+<article class="run-manual-item"><span class="run-manual-item-mark hp big">＋</span><div><b>체력 충전 대</b><strong>+20 HP</strong><small>정해진 구간에서 등장</small></div></article>
 </div>
+</section>
+<section class="run-manual-panel" id="manualPanelRunners" data-manual-panel="runners" role="tabpanel" aria-labelledby="manualTabRunners" hidden>
+<div class="run-manual-intro"><div><small>04 / RUNNER SELECT</small><h4>세 러너, 서로 다른 생존법.</h4></div><b>LEVEL 01 / 30</b></div>
+<div class="run-manual-runner-grid">
+<article class="run-manual-runner"><div class="run-manual-runner-art"><canvas data-guide-scene="char-tteok" width="760" height="300" aria-label="떡국이 실제 게임 캐릭터"></canvas><span>01 / REVIVE</span></div><div class="run-manual-runner-info"><h5>떡국이</h5><b>1회 부활</b><p>사망 1초 후 부활 · 체력 30% · 부활 후 2초 무적</p><div class="run-manual-stat"><span>BASE HP</span><strong>100</strong><span>SPECIAL</span></div></div></article>
+<article class="run-manual-runner"><div class="run-manual-runner-art"><canvas data-guide-scene="char-mandu" width="760" height="300" aria-label="만두리 실제 게임 캐릭터"></canvas><span>02 / GUARD</span></div><div class="run-manual-runner-info"><h5>만두리</h5><b>충돌 2회 방어</b><p>일반 장애물 충돌 피해 2회 무시 · 추락은 방어 불가</p><div class="run-manual-stat"><span>BASE HP</span><strong>100</strong><span>SPECIAL</span></div></div></article>
+<article class="run-manual-runner"><div class="run-manual-runner-art"><canvas data-guide-scene="char-jidan" width="760" height="300" aria-label="지다니 실제 게임 캐릭터"></canvas><span>03 / VITALITY</span></div><div class="run-manual-runner-info"><h5>지다니</h5><b>최대 HP +50%</b><p>기본 최대 체력 150 · 체력 우위로 오래 생존</p><div class="run-manual-stat"><span>BASE HP</span><strong>150</strong><span>SPECIAL</span></div></div></article>
+</div>
+<div class="run-manual-upgrade-note"><b>공통 강화</b><span>강화 1레벨마다 기본 HP +2 · 점수 배율 +1%p. 고유 능력은 강화되지 않습니다.</span></div>
+</section>
+<section class="run-manual-panel" id="manualPanelScore" data-manual-panel="score" role="tabpanel" aria-labelledby="manualTabScore" hidden>
+<div class="run-manual-intro"><div><small>05 / SCORE & FEVER</small><h4>재료를 모아 피버를 여세요.</h4></div><b>RUN FOR THE HIGH SCORE</b></div>
+<div class="run-manual-score-layout">
+<div class="run-manual-score-side"><div class="run-manual-visual"><canvas data-guide-scene="score" width="760" height="300" aria-label="떡, 파, 계란, 고기 재료 실제 게임 장면"></canvas><span class="run-manual-scene-label">INGREDIENT POINTS</span></div><div class="run-manual-food-points"><div><i class="tteok"></i><b>떡</b><strong>100</strong></div><div><i class="green"></i><b>파</b><strong>150</strong></div><div><i class="egg"></i><b>계란</b><strong>200</strong></div><div><i class="meat"></i><b>고기</b><strong>300</strong></div></div></div>
+<div class="run-manual-fever-side"><div class="run-manual-visual"><canvas data-guide-scene="fever" width="760" height="300" aria-label="피버 모드에서 세 줄의 재료를 점프로 획득하는 장면"></canvas><span class="run-manual-scene-label">FEVER / 8 SEC</span></div><div class="run-manual-fever-copy"><b>피버는 8초간 지속.</b><span>3줄로 쏟아지는 재료를 점프로 직접 획득하세요.</span><small>피버 중 레벨·피버 게이지 상승 정지</small></div></div>
+</div>
+</section>
+</main>
+<footer class="run-manual-footer"><span>TTK RUN / PLAYER'S FIELD NOTES</span><b>← → TOPIC SELECT</b><span>ESC / × CLOSE</span></footer>
 </div>
 </dialog></section></main>
 <script src="tteokrun-engine-v2.js"></script><script src="tteokrun-engine-v3.js"></script><script src="tteokrun-engine-v4.js"></script><script src="tteokrun-preview-v5.js?r=3"></script><script src="tteokrun-preview-v6.js?r=4"></script><script src="tteokrun-preview-v7.js?r=5"></script><script src="tteokrun-preview-v8.js?r=6"></script><script src="tteokrun-preview-v9.js?r=7"></script><script src="tteokrun-preview-v10.js?r=8"></script><script src="tteokrun-preview-v11.js?r=9"></script><script src="tteokrun-preview-v12.js?r=10"></script><script src="tteokrun-preview-v13.js?r=11"></script><script src="tteokrun-preview-v14.js?r=12"></script><script src="tteokrun-preview-v15.js?r=13"></script><script src="tteokrun-preview-v16.js?r=15"></script><script src="tteokrun-preview-v17.js?r=1"></script><script src="tteokrun-preview-v18.js?r=2"></script><script src="tteokrun-preview-v19.js?r=3"></script><script src="tteokrun-preview-v20.js?r=4"></script><script src="tteokrun-preview-v21.js?r=5"></script>
@@ -294,7 +350,15 @@ function invalidate(reason){if(!ranked)return;invalid=true;if(invalidReasons.siz
 function allowInput(e,press=false){if(!ranked||e.isTrusted===true)return true;if(press){rejectedInputs++;invalidate("스크립트 생성 입력 감지");}return false}
 function clockIssue(now,start,last,ticks,stepMs){if(!Number.isFinite(now)||now<last||now<start)return "경기 시간 이상";const desired=Math.floor((now-start)/stepMs);if(desired<ticks)return "경기 시간 역행";if(desired-ticks>90)return "프레임 지연(1.5초 초과)";return ""}
 let selectedCharacter="tteok";try{const saved=localStorage.getItem("br-preview-character");if(Object.prototype.hasOwnProperty.call(E.characters,saved))selectedCharacter=saved}catch(_){};let adminTest=false;let active=false,starting=false,rankReady=false,ranked=false,registered=false,submitting=false,saveFailed=false,result=null,state=null,seed=1,runId=null,raf=0,startAt=0,actions=[],lastMask=0,invalid=false,keys=new Set(),touch={jump:false,slide:false},pulse=0,notice="",noticeUntil=0;
-const guideDialog=$("runGuideDialog");let guideShotsReady=false;$("runGuideOpen").addEventListener("click",()=>{const shots=[...document.querySelectorAll("[data-guide-scene]")];if(!guideShotsReady||shots.some(target=>target.dataset.rendered!=="true")){renderGuideShots();guideShotsReady=shots.length>0&&shots.every(target=>target.dataset.rendered==="true")}if(!guideDialog.open)guideDialog.showModal()});$("runGuideClose").addEventListener("click",()=>guideDialog.close());guideDialog.addEventListener("click",event=>{if(event.target===guideDialog)guideDialog.close()});let walletBusy=false;
+const guideDialog=$("runGuideDialog");let guideShotsReady=false;
+const manualTabs=[...guideDialog.querySelectorAll("[data-manual-tab]")],manualPanels=[...guideDialog.querySelectorAll("[data-manual-panel]")];
+function selectManualTab(name,focus=false){for(const tab of manualTabs){const on=tab.dataset.manualTab===name;tab.setAttribute("aria-selected",String(on));tab.tabIndex=on?0:-1;if(on&&focus)tab.focus()}for(const panel of manualPanels)panel.hidden=panel.dataset.manualPanel!==name;const content=guideDialog.querySelector(".run-manual-content");if(content)content.scrollTop=0}
+for(let i=0;i<manualTabs.length;i++){const tab=manualTabs[i];tab.addEventListener("click",()=>selectManualTab(tab.dataset.manualTab));tab.addEventListener("keydown",event=>{if(!["ArrowRight","ArrowLeft","Home","End"].includes(event.key))return;event.preventDefault();let next=i;if(event.key==="ArrowRight")next=(i+1)%manualTabs.length;else if(event.key==="ArrowLeft")next=(i+manualTabs.length-1)%manualTabs.length;else if(event.key==="Home")next=0;else next=manualTabs.length-1;selectManualTab(manualTabs[next].dataset.manualTab,true)})}
+selectManualTab("controls");
+$("runGuideOpen").addEventListener("click",()=>{const shots=[...guideDialog.querySelectorAll("[data-guide-scene]")];if(!guideShotsReady||shots.some(target=>target.dataset.rendered!=="true")){renderGuideShots();guideShotsReady=shots.length>0&&shots.every(target=>target.dataset.rendered==="true")}if(!guideDialog.open)guideDialog.showModal()});
+$("runGuideClose").addEventListener("click",()=>guideDialog.close());
+guideDialog.addEventListener("click",event=>{if(event.target===guideDialog)guideDialog.close()});
+let walletBusy=false;
 function syncCharacter(){
 for(const b of document.querySelectorAll("[data-run-character]")){
 const id=b.dataset.runCharacter,lv=profile.levels[id],selected=id===selectedCharacter;
@@ -365,32 +429,43 @@ const p=make(0x71e0,character,1);p.t=480;p.levelTicks=480;p.world=1680;p.score=2
 const food=(x,y,f)=>({type:"food",x,y,w:30,h:30,f,fever:false});
 const item=(type,x,y)=>({type,x,y,w:44,h:44});
 for(const target of document.querySelectorAll("[data-guide-scene]")){
+try{
 const scene=target.dataset.guideScene,buffer=document.createElement("canvas");buffer.width=760;buffer.height=300;
-const bufferCtx=buffer.getContext("2d");if(!bufferCtx)continue;ctx=bufferCtx;
+const bufferCtx=buffer.getContext("2d");if(!bufferCtx)throw Error("2D canvas unavailable");ctx=bufferCtx;
 let p=makeGuideState(scene.startsWith("char-")?scene.slice(5):"tteok");
 if(scene==="jump"){
-p.y=G-76;p.vy=-7;p.prev=1;p.objs=[{type:"pot",x:224,y:G-45,w:48,h:45},food(340,G-115,1),food(395,G-145,0),{type:"ladle",x:555,y:0,w:52,h:G-30}];
+p.y=G-76;p.vy=-7;p.prev=1;p.objs=[{type:"pot",x:224,y:G-45,w:48,h:45},food(340,G-115,1),food(395,G-145,0)];
 }else if(scene==="slide"){
 p.y=G;p.prev=2;p.objs=[{type:"ladle",x:126,y:0,w:52,h:G-30},{type:"shelf",x:340,y:0,w:230,h:G-30},food(610,G-65,2)];
 }else if(scene==="score"){
 p.objs=[food(250,G-72,0),food(355,G-72,1),food(460,G-72,2),food(565,G-72,3)];
-}else if(scene==="hazards"){
-p.y=G-50;p.vy=-4;p.prev=1;p.objs=[{type:"pot",x:215,y:G-45,w:48,h:45},{type:"board",x:310,y:G-34,w:205,h:34,diveGate:true},{type:"pit",x:535,y:G,w:66,h:56,bridged:false},{type:"surf",x:625,y:G-80,w:135,h:22,hit:false,extinguished:false}];
+}else if(scene==="hazard-pot"){
+p.y=G-76;p.vy=-7;p.prev=1;p.objs=[{type:"pot",x:300,y:G-45,w:48,h:45}];
+}else if(scene==="hazard-board"){
+p.y=G-76;p.vy=-7;p.prev=1;p.objs=[{type:"board",x:290,y:G-34,w:220,h:34,diveGate:false}];
+}else if(scene==="hazard-pit"){
+p.y=G-78;p.vy=-7;p.prev=1;p.objs=[{type:"pit",x:270,y:G,w:128,h:56,bridged:false}];
+}else if(scene==="hazard-ladle"){
+p.y=G;p.prev=2;p.objs=[{type:"ladle",x:285,y:0,w:52,h:G-30}];
+}else if(scene==="hazard-gas"){
+p.y=G-85;p.ground=G-85;p.objs=[{type:"surf",x:245,y:G-85,w:275,h:22,hit:false,extinguished:false,stair:true,spawnLevel:9},{type:"gasSpoon",x:425,y:0,w:54,h:G-85-78,floorY:G-85,spawnLevel:9,stair:true}];
 }else if(scene==="items"){
 p.objs=[item("shield",190,G-92),item("magnet",305,G-92),item("double",420,G-92),item("healSmall",535,G-92),item("healBig",650,G-92)];
 }else if(scene==="fever"){
-p.fever=360;p.y=E.FEVER_G;p.ground=E.FEVER_G;p.prev=0;
+p.fever=E.FEVER_TICKS;p.y=E.FEVER_G;p.ground=E.FEVER_G;p.prev=0;
 for(let row=0;row<3;row++)for(let col=0;col<7;col++)p.objs.push(food(195+col*82+(row===1?34:0),E.FEVER_G-25-row*55,(col+row)%4));
 }else if(scene.startsWith("char-")){
 p.objs=[food(310,G-70,0),{type:"pot",x:380,y:G-45,w:48,h:45}];
 }
 lastDrawScore=p.score;draw(p,0);
 target.width=760;target.height=300;const targetCtx=target.getContext("2d");
+if(!targetCtx)throw Error("target canvas unavailable");
 if(scene.startsWith("char-"))targetCtx.drawImage(buffer,0,90,506,200,0,0,760,300);
 else targetCtx.drawImage(buffer,0,0,760,300);
-target.dataset.rendered="true";
+target.dataset.rendered="true";delete target.dataset.renderError;
+}catch(err){target.dataset.renderError=String(err?.message||err);target.dataset.rendered="false"}
 }
-}catch(err){for(const target of document.querySelectorAll("[data-guide-scene]"))if(!target.dataset.rendered)target.dataset.renderError="true"}
+}catch(err){for(const target of document.querySelectorAll("[data-guide-scene]")){target.dataset.renderError=String(err?.message||err);target.dataset.rendered="false"}}
 finally{ctx=mainCtx;impactUntil=saved.impactUntil;impactAt=saved.impactAt;impactX=saved.impactX;impactY=saved.impactY;impactKind=saved.impactKind;impactAmount=saved.impactAmount;pickupFx=saved.pickupFx;breakFx=saved.breakFx;lastDrawScore=saved.lastDrawScore;scoreFlashAt=saved.scoreFlashAt;scoreFlashValue=saved.scoreFlashValue}
 }
 function refresh(){syncCharacter();$("arcStart").disabled=document.body.classList.contains("admin-preview")||active||starting||submitting;$("playerOpen").disabled=document.body.classList.contains("admin-preview")||active||starting||submitting;$("arcPractice").disabled=active||starting||submitting||walletBusy;$("arcRetry").disabled=submitting||starting||walletBusy;$("arcMenu").disabled=submitting||starting||walletBusy;$("arcSaveOverlay").disabled=submitting;$("arcSaveOverlay").hidden=!result?.eligible||registered||!saveFailed;$("arcSaveOverlay").textContent="저장 재시도";$("runJump").disabled=!active;$("runSlide").disabled=!active}
