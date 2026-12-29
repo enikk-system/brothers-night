@@ -169,6 +169,35 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Recovery: only server-preserved evidence with a permitted failure reason.
+    function recoverableReason(reason) {
+      return reason is string && (
+        reason.matches('^(프레임 지연[(]1[.]5초 초과[)]|창 포커스 이탈|화면 또는 탭 이탈)( / (프레임 지연[(]1[.]5초 초과[)]|창 포커스 이탈|화면 또는 탭 이탈))*$')
+        || reason in ['랭킹 저장 실패: permission-denied', '랭킹 저장 실패: session-conflict']
+      );
+    }
+    function recoveryFieldsMatch(d, old) {
+      return d.uid == old.uid && d.name == old.name && d.seed == old.seed
+        && d.ticks == old.ticks && d.distance == old.distance
+        && d.items == old.items && d.score == old.score && d.actions == old.actions;
+    }
+    function recoveryScoreBounds(d, id) {
+      return d.ticks is int && d.ticks > 0 && d.ticks <= 216000
+        && d.distance is int && d.distance >= 0
+        && d.distance * 6 <= d.ticks && d.distance * 6 > d.ticks - 6
+        && d.items is int && d.items >= 0 && d.score is int
+        && d.seed is int && d.seed > 0 && d.seed <= 4294967295
+        && d.actions is string && d.actions.size() <= 200000
+        && (
+          (id.matches('^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
+            && d.items * 32 <= (d.ticks + 32) * 7
+            && d.score >= d.distance + d.items * 50
+            && d.score <= d.distance + d.items * 100
+            && (d.score - d.distance) % 50 == 0)
+          || (!id.matches('^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
+            && d.items * 32 <= d.ticks && d.score == d.distance + d.items * 50)
+        );
+    }
     match /tteokRunScoresV3/{scoreId} {
       function validScore() {
         let d = request.resource.data;
@@ -210,10 +239,32 @@ service cloud.firestore {
           && d.items == old.items && d.seed == old.seed && d.actions == old.actions
           && d.createdAt == request.time;
       }
+      function validRestoredScore() {
+        let d = request.resource.data;
+        let old = get(/databases/$(database)/documents/tteokRunReviewV3/$(scoreId)).data;
+        let p = get(/databases/$(database)/documents/runPlayers/$(d.uid)).data;
+        let approval = getAfter(/databases/$(database)/documents/tteokRunRestorationsV3/$(scoreId)).data;
+        return scoreId.matches('^[0-9a-f-]{36}$')
+          && !exists(/databases/$(database)/documents/tteokRunRestorationsV3/$(scoreId))
+          && d.keys().hasAll(['uid','name','score','ticks','distance','items','seed','actions','createdAt','restored'])
+          && d.keys().hasOnly(['uid','name','score','ticks','distance','items','seed','actions','createdAt','restored'])
+          && d.restored == true && d.createdAt == request.time
+          && recoveryFieldsMatch(d, old) && recoveryScoreBounds(d, scoreId)
+          && recoverableReason(old.reason)
+          && p.uid == d.uid && p.name == d.name && p.blocked == false
+          && approval.uid == d.uid && approval.score == d.score
+          && approval.status == 'approved' && approval.approvedAt == request.time;
+      }
       allow read: if canUse();
-      allow create: if (canRank() && validScore()) || (isAdmin() && validLegacy());
+      allow create: if (canRank() && validScore()) || (isAdmin() && (('restored' in request.resource.data && validRestoredScore()) || ('legacyId' in request.resource.data && validLegacy())));
       allow update: if false;
-      allow delete: if isAdmin();
+      allow delete: if isAdmin() && (
+        !('restored' in resource.data) || (
+          get(/databases/$(database)/documents/tteokRunRestorationsV3/$(scoreId)).data.status == 'approved'
+          && getAfter(/databases/$(database)/documents/tteokRunRestorationsV3/$(scoreId)).data.status == 'revoked'
+          && getAfter(/databases/$(database)/documents/tteokRunRestorationsV3/$(scoreId)).data.revokedAt == request.time
+        )
+      );
     }
 
 
@@ -241,7 +292,38 @@ service cloud.firestore {
       allow list: if isAdmin();
       allow create: if verifiedPlayerEmail() && validReview();
       allow update: if false;
-      allow delete: if isAdmin();
+      allow delete: if isAdmin() && !exists(/databases/$(database)/documents/tteokRunRestorationsV3/$(runId));
+    }
+
+    // Immutable approval evidence; revocation is a one-way atomic transition.
+    match /tteokRunRestorationsV3/{runId} {
+      function validApproval() {
+        let d = request.resource.data;
+        let old = get(/databases/$(database)/documents/tteokRunReviewV3/$(runId)).data;
+        let score = getAfter(/databases/$(database)/documents/tteokRunScoresV3/$(runId)).data;
+        return runId.matches('^[0-9a-f-]{36}$')
+          && !exists(/databases/$(database)/documents/tteokRunScoresV3/$(runId))
+          && d.keys().hasAll(['uid','name','score','originalReason','reason','approvedBy','approvedAt','status'])
+          && d.keys().hasOnly(['uid','name','score','originalReason','reason','approvedBy','approvedAt','status'])
+          && d.uid == old.uid && d.name == old.name && d.score == old.score
+          && d.originalReason == old.reason && recoverableReason(old.reason)
+          && d.reason is string && d.reason.size() >= 5 && d.reason.size() <= 500
+          && d.approvedBy == request.auth.uid && d.approvedAt == request.time && d.status == 'approved'
+          && score.restored == true && score.createdAt == request.time && recoveryFieldsMatch(score, old);
+      }
+      function validRevocation() {
+        let d = request.resource.data;
+        return resource.data.status == 'approved' && d.status == 'revoked'
+          && d.diff(resource.data).affectedKeys().hasOnly(['status','revokedBy','revokedAt','revokeReason'])
+          && d.revokedBy == request.auth.uid && d.revokedAt == request.time
+          && d.revokeReason is string && d.revokeReason.size() >= 5 && d.revokeReason.size() <= 500
+          && get(/databases/$(database)/documents/tteokRunScoresV3/$(runId)).data.restored == true
+          && !existsAfter(/databases/$(database)/documents/tteokRunScoresV3/$(runId));
+      }
+      allow read: if isAdmin();
+      allow create: if isAdmin() && validApproval();
+      allow update: if isAdmin() && validRevocation();
+      allow delete: if false;
     }
 
     // Default deny.
