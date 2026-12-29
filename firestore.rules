@@ -328,6 +328,20 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Admin-only preview growth. Public accounts are not allowed to mint or spend client-side.
+    match /tteokRunGrowthPreview/{uid} {
+      allow get: if isAdmin() && request.auth.uid == uid;
+      allow list, delete: if false;
+      allow create, update: if isAdmin() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['balance','levels','receipts','updatedAt'])
+        && request.resource.data.balance is int && request.resource.data.balance >= 0 && request.resource.data.balance <= 100000000
+        && request.resource.data.levels.keys().hasOnly(['tteok','mandu','jidan'])
+        && request.resource.data.levels.tteok is int && request.resource.data.levels.tteok >= 1 && request.resource.data.levels.tteok <= 30
+        && request.resource.data.levels.mandu is int && request.resource.data.levels.mandu >= 1 && request.resource.data.levels.mandu <= 30
+        && request.resource.data.levels.jidan is int && request.resource.data.levels.jidan >= 1 && request.resource.data.levels.jidan <= 30
+        && request.resource.data.receipts is list && request.resource.data.receipts.size() <= 100
+        && request.resource.data.updatedAt == request.time;
+    }
     // Default deny.
     match /{document=**} {
       allow read, write: if false;
