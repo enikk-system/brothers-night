@@ -55,10 +55,10 @@ service cloud.firestore {
     function validIngredientScore(d, id) {
       return (
         (isRunV5(id)
-          && d.items * 32 <= (d.ticks + 32) * 7
+          && d.items <= d.ticks * 2 + 100
           && d.score >= d.distance + d.items * 100
-          && d.score <= d.distance + d.items * 200
-          && (d.score - d.distance) % 100 == 0)
+          && d.score <= d.distance + d.items * 600
+          && (d.score - d.distance) % 50 == 0)
         || (!isRunV5(id)
           && id.matches('^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
           && d.items * 32 <= (d.ticks + 32) * 7
@@ -292,7 +292,7 @@ service cloud.firestore {
           && d.ticks is int && d.ticks > 0 && d.ticks <= 10000000
           && d.distance is int && d.distance >= 0 && d.distance <= 10000000
           && d.items is int && d.items >= 0 && d.items <= 10000000
-          && d.score is int && d.score >= 0 && d.score <= 510000000
+          && d.score is int && d.score >= 0 && d.score <= (isRunV5(runId) ? 12002000000 : 510000000)
           && d.actions is string && d.actions.size() <= 200000
           && d.reason is string && d.reason.size() > 0 && d.reason.size() <= 300
           && d.createdAt == request.time;
