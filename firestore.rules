@@ -45,6 +45,31 @@ service cloud.firestore {
       allow get: if canRank();
       allow list, write: if false;
     }
+    match /settings/runReleaseV5 {
+      allow get: if canRank();
+      allow list, write: if false;
+    }
+    function isRunV5(id) {
+      return id.matches('^74746f6b-0005-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$');
+    }
+    function validIngredientScore(d, id) {
+      return (
+        (isRunV5(id)
+          && d.items * 32 <= (d.ticks + 32) * 7
+          && d.score >= d.distance + d.items * 100
+          && d.score <= d.distance + d.items * 200
+          && (d.score - d.distance) % 100 == 0)
+        || (!isRunV5(id)
+          && id.matches('^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
+          && d.items * 32 <= (d.ticks + 32) * 7
+          && d.score >= d.distance + d.items * 50
+          && d.score <= d.distance + d.items * 100
+          && (d.score - d.distance) % 50 == 0)
+        || (!id.matches('^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
+          && d.items * 32 <= d.ticks
+          && d.score == d.distance + d.items * 50)
+      );
+    }
     match /messages/{messageId} {
       allow read: if canUse();
       allow create: if canUse()
@@ -188,15 +213,7 @@ service cloud.firestore {
         && d.items is int && d.items >= 0 && d.score is int
         && d.seed is int && d.seed > 0 && d.seed <= 4294967295
         && d.actions is string && d.actions.size() <= 200000
-        && (
-          (id.matches('^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
-            && d.items * 32 <= (d.ticks + 32) * 7
-            && d.score >= d.distance + d.items * 50
-            && d.score <= d.distance + d.items * 100
-            && (d.score - d.distance) % 50 == 0)
-          || (!id.matches('^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
-            && d.items * 32 <= d.ticks && d.score == d.distance + d.items * 50)
-        );
+        && validIngredientScore(d, id);
     }
     match /tteokRunScoresV3/{scoreId} {
       function validScore() {
@@ -213,16 +230,7 @@ service cloud.firestore {
           && d.distance is int && d.distance >= 0
           && d.distance * 6 <= d.ticks && d.distance * 6 > d.ticks - 6
           && d.items is int && d.items >= 0 && d.score is int
-          && (
-            (scoreId.matches('^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
-              && d.items * 32 <= (d.ticks + 32) * 7
-              && d.score >= d.distance + d.items * 50
-              && d.score <= d.distance + d.items * 100
-              && (d.score - d.distance) % 50 == 0)
-            || (!scoreId.matches('^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
-              && d.items * 32 <= d.ticks
-              && d.score == d.distance + d.items * 50)
-          )
+          && validIngredientScore(d, scoreId)
           && d.actions is string && d.actions.size() <= 200000
           && d.createdAt == request.time
           && request.time - session.startedAt >= duration.value(d.ticks * 16,'ms')
