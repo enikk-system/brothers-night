@@ -1,11 +1,11 @@
 /* V5 unreleased test engine: weighted ingredients, spatial courses and elevated fever conveyor. */
 window.TteokRunEngineV5=(function(){
 "use strict";
-const G=244,PX=112,STEP=1000/60,MAX_LOG=200000,SHIELD_TICKS=120,MAGNET_TICKS=300,DOUBLE_TICKS=300,MAX_GROUP=7,FOOD_POINTS=100,FEVER_GOAL=20000,FEVER_TICKS=480,FEVER_G=218,FEVER_RECOVERY=240;
+const G=244,PX=112,STEP=1000/60,MAX_LOG=200000,SHIELD_TICKS=120,MAGNET_TICKS=300,DOUBLE_TICKS=300,MAX_GROUP=7,FOOD_POINTS=100,FEVER_GOAL=35000,FEVER_TICKS=480,FEVER_G=218,FEVER_RECOVERY=240,FEVER_COOLDOWN=2700;
 const foods=Object.freeze([["떡","#fff0d3",100],["파","#9bd68a",150],["계란","#f8cf65",200],["고기","#e5a18b",300]].map(Object.freeze));
 const speed=t=>5.8+12.2*Math.min(1,t/10800),level=t=>Math.min(10,1+Math.floor(t/1200)),velocity=s=>speed(s.t)*(s.fever?1.65:1);
 function rng(s){s.rand^=s.rand<<13;s.rand^=s.rand>>>17;s.rand^=s.rand<<5;return(s.rand>>>0)/4294967296}
-function make(seed){return {rand:seed|0,t:0,y:G,vy:0,prev:0,hp:3,items:0,bonusItems:0,ingredientScore:0,bonusScore:0,score:0,inv:0,objs:[],dead:false,world:0,drop:false,shield:0,shields:0,blockedHits:0,magnet:0,magnets:0,double:0,doubles:0,heals:0,healed:0,magnetItems:0,nextSpecial:780,bag:[],gauge:0,fever:0,fevers:0,feverItems:0,feverScore:0,feverRoundScore:0,cursor:330,feverCursor:0,ground:G,pickups:[],gasHits:0,recovery:0}}
+function make(seed){return {rand:seed|0,t:0,y:G,vy:0,prev:0,hp:3,items:0,bonusItems:0,ingredientScore:0,bonusScore:0,score:0,inv:0,objs:[],dead:false,world:0,drop:false,shield:0,shields:0,blockedHits:0,magnet:0,magnets:0,double:0,doubles:0,heals:0,healed:0,magnetItems:0,nextSpecial:780,bag:[],gauge:0,fever:0,fevers:0,feverItems:0,feverScore:0,feverRoundScore:0,cursor:330,feverCursor:0,ground:G,pickups:[],gasHits:0,recovery:0,feverCooldown:0}}
 function special(s){if(!s.bag.length){s.bag=["shield","heal","magnet","double"];for(let i=s.bag.length-1;i>0;i--){const j=Math.floor(rng(s)*(i+1));[s.bag[i],s.bag[j]]=[s.bag[j],s.bag[i]]}}return s.bag.pop()}
 function ingredient(s){const r=rng(s);return r<.70?0:r<.86?1:r<.96?2:3}
 const collectible=o=>o.type==="food"||["shield","heal","magnet","double"].includes(o.type);
@@ -29,15 +29,15 @@ const grounded=s.y>=floor-.1&&s.y<=floor+.2;if(jump&&!(s.prev&1)&&grounded&&!sli
 for(const o of s.objs)if(o.type==="surf"&&PX+30>o.x&&PX+5<o.x+o.w&&oldY<=o.y+.2&&s.y>=o.y&&s.vy>=0){s.y=o.y;s.vy=0;s.drop=false;floor=o.y;break}
 if(s.y>=base){s.y=base;s.vy=0;s.drop=false;floor=base}s.ground=floor;
 if(s.inv>0)s.inv--;if(s.shield>0)s.shield--;if(s.magnet>0)s.magnet--;if(s.double>0)s.double--;
-if(s.fever>0)fillFever(s,v);else{if(s.recovery>0)s.recovery--;while(s.cursor<960)generate(s,v)}
+if(s.fever>0)fillFever(s,v);else{if(s.recovery>0)s.recovery--;if(s.feverCooldown>0)s.feverCooldown--;while(s.cursor<960)generate(s,v)}
 const ph=slide&&Math.abs(s.y-floor)<.2?24:60,py=s.y-ph;
 for(const o of s.objs){if(o.gone)continue;let contact=overlap(PX+5,py+3,29,ph-5,o.x,o.y,o.w,o.h);if(o.type==="surf"){contact=!o.hit&&PX+34>o.x&&PX+5<o.x+o.w&&s.y>o.y+4;if(!contact)continue;o.hit=true;if(s.shield>0)s.blockedHits++;else if(s.inv===0){s.hp--;s.gasHits++;s.inv=65;if(s.hp<=0){s.dead=true;break}}continue}
 const attract=o.type==="food"&&(s.fever>0?Math.abs(o.x+o.w/2-(PX+19))<=88:s.magnet>0&&Math.abs(o.x+o.w/2-(PX+19))<=150&&Math.abs(o.y+o.h/2-(py+ph/2))<=160);if(!contact&&!attract)continue;o.gone=true;
 if(o.type==="food"){const pts=foods[o.f][2],bonus=s.double>0?pts:0;s.items++;s.ingredientScore+=pts;if(bonus){s.bonusItems++;s.bonusScore+=bonus}if(attract&&!contact&&s.magnet>0&&!s.fever)s.magnetItems++;s.pickups.push({f:o.f,points:pts+bonus});if(s.fever){s.feverItems++;s.feverScore+=pts+bonus;s.feverRoundScore+=pts+bonus}else s.gauge=Math.min(FEVER_GOAL,s.gauge+pts)}
 else if(o.type==="shield"){s.shield=SHIELD_TICKS;s.shields++}else if(o.type==="heal"){s.heals++;if(s.hp<3){s.hp++;s.healed++}}else if(o.type==="magnet"){s.magnet=MAGNET_TICKS;s.magnets++}else if(o.type==="double"){s.double=DOUBLE_TICKS;s.doubles++}else if(s.shield>0)s.blockedHits++;else if(s.inv===0){s.hp--;s.inv=65;if(s.hp<=0){s.dead=true;break}}}
 s.objs=s.objs.filter(o=>o.x+o.w>-30&&!o.gone);
-if(s.fever){s.fever--;if(!s.fever){s.objs=[];s.cursor=PX+105;s.recovery=FEVER_RECOVERY;s.y=Math.min(s.y,G);s.ground=G}}
-else if(!s.dead&&s.gauge>=FEVER_GOAL){s.gauge=0;s.fever=FEVER_TICKS;s.fevers++;s.feverRoundScore=0;s.objs=[];s.feverCursor=PX+105;s.y=Math.min(s.y,FEVER_G);s.ground=FEVER_G;s.vy=0;fillFever(s,velocity(s))}
+if(s.fever){s.fever--;if(!s.fever){s.objs=[];s.cursor=PX+105;s.recovery=FEVER_RECOVERY;s.feverCooldown=FEVER_COOLDOWN;s.y=Math.min(s.y,G);s.ground=G}}
+else if(!s.dead&&!s.feverCooldown&&s.gauge>=FEVER_GOAL){s.gauge=0;s.fever=FEVER_TICKS;s.fevers++;s.feverRoundScore=0;s.objs=[];s.feverCursor=PX+105;s.y=Math.min(s.y,FEVER_G);s.ground=FEVER_G;s.vy=0;fillFever(s,velocity(s))}
 s.score=Math.floor(s.t/6)+s.ingredientScore+s.bonusScore;
 }
   function encode(actions){let last=0;return actions.map(n=>{const d=n-last;last=n;return d.toString(36)}).join(".")}
@@ -52,7 +52,7 @@ s.score=Math.floor(s.t/6)+s.ingredientScore+s.bonusScore;
     while(s.t<res.ticks&&!s.dead){if(k<events.length&&events[k][0]===s.t)mask=events[k++][1];step(s,mask)}
     return s.dead&&s.t===res.ticks&&k===events.length&&s.score===res.score&&s.items===res.items;
   }
-  return Object.freeze({G,PX,STEP,MAX_LOG,SHIELD_TICKS,MAGNET_TICKS,DOUBLE_TICKS,MAX_GROUP,FOOD_POINTS,FEVER_GOAL,FEVER_TICKS,FEVER_G,FEVER_RECOVERY,foods,speed,velocity,level,make,step,encode,verify});
+  return Object.freeze({G,PX,STEP,MAX_LOG,SHIELD_TICKS,MAGNET_TICKS,DOUBLE_TICKS,MAX_GROUP,FOOD_POINTS,FEVER_GOAL,FEVER_TICKS,FEVER_G,FEVER_RECOVERY,FEVER_COOLDOWN,foods,speed,velocity,level,make,step,encode,verify});
 })();
 
 
