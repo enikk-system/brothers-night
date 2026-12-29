@@ -177,8 +177,17 @@ service cloud.firestore {
           && d.ticks is int && d.ticks > 0 && d.ticks <= 10000000
           && d.distance is int && d.distance >= 0
           && d.distance * 6 <= d.ticks && d.distance * 6 > d.ticks - 6
-          && d.items is int && d.items >= 0 && d.items * 32 <= d.ticks
-          && d.score is int && d.score == d.distance + d.items * 50
+          && d.items is int && d.items >= 0 && d.score is int
+          && (
+            (scoreId.matches('^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
+              && d.items * 32 <= (d.ticks + 32) * 7
+              && d.score >= d.distance + d.items * 50
+              && d.score <= d.distance + d.items * 100
+              && (d.score - d.distance) % 50 == 0)
+            || (!scoreId.matches('^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
+              && d.items * 32 <= d.ticks
+              && d.score == d.distance + d.items * 50)
+          )
           && d.actions is string && d.actions.size() <= 200000
           && d.createdAt == request.time
           && request.time - session.startedAt >= duration.value(d.ticks * 16,'ms')
