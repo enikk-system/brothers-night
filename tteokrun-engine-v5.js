@@ -8,7 +8,7 @@ window.TteokRunEngineV5=(function engineFactory(){
   function rng(s){s.rand^=s.rand<<13;s.rand^=s.rand>>>17;s.rand^=s.rand<<5;return (s.rand>>>0)/4294967296}
   const SHIELD_TICKS=120,MAGNET_TICKS=300,DOUBLE_TICKS=300,MAX_GROUP=7,FOOD_POINTS=100,FEVER_GOAL=60,FEVER_TICKS=480;
   function shieldRng(s){s.shieldRand^=s.shieldRand<<13;s.shieldRand^=s.shieldRand>>>17;s.shieldRand^=s.shieldRand<<5;return (s.shieldRand>>>0)/4294967296}
-  function make(seed){const s={rand:seed|0,t:0,y:G,vy:0,prev:0,hp:3,items:0,bonusItems:0,score:0,inv:0,objs:[],dead:false,next:45,last:"food",drop:false,world:0,shieldRand:(seed^0x9e3779b9)||1,shield:0,shields:0,blockedHits:0,magnet:0,magnets:0,double:0,doubles:0,heals:0,healed:0,magnetItems:0,nextSpecial:0,bag:[],gauge:0,fever:0,fevers:0,feverItems:0,feverScore:0,feverNext:0};s.nextSpecial=720+Math.floor(shieldRng(s)*481);return s}
+  function make(seed){const s={rand:seed|0,t:0,y:G,vy:0,prev:0,hp:3,items:0,bonusItems:0,score:0,inv:0,objs:[],dead:false,next:45,last:"food",drop:false,world:0,shieldRand:(seed^0x9e3779b9)||1,shield:0,shields:0,blockedHits:0,magnet:0,magnets:0,double:0,doubles:0,heals:0,healed:0,magnetItems:0,nextSpecial:0,bag:[],gauge:0,fever:0,fevers:0,feverItems:0,feverScore:0,feverRoundScore:0,feverNext:0};s.nextSpecial=720+Math.floor(shieldRng(s)*481);return s}
   function special(s){if(!s.bag.length){s.bag=["shield","heal","magnet","double"];for(let i=s.bag.length-1;i>0;i--){const j=Math.floor(shieldRng(s)*(i+1));[s.bag[i],s.bag[j]]=[s.bag[j],s.bag[i]]}}return s.bag.pop()}
   function trail(s,type,b,f,v){
     const spacing=Math.max(44,Math.round(v*4.0)),x=790;
@@ -29,7 +29,7 @@ window.TteokRunEngineV5=(function engineFactory(){
     s.prev=mask;s.vy+=.64;s.y+=s.vy;if(s.y>=G){s.y=G;s.vy=0;s.drop=false}
     if(s.inv>0)s.inv--;if(s.shield>0)s.shield--;if(s.magnet>0)s.magnet--;if(s.double>0)s.double--;const v=speed(s.t),lv=level(s.t);s.world+=v;
     if(s.fever>0){
-      if(s.t>=s.feverNext&&s.fever>95){
+      if(s.t>=s.feverNext&&s.fever>Math.ceil((790+Math.max(44,Math.round(v*4))*2-PX)/v)+4){
         const spacing=Math.max(44,Math.round(v*4));
         for(let j=0;j<3;j++)s.objs.push({x:790+j*spacing,y:G-30,w:29,h:28,type:"food",f:(s.t+j)%foods.length,fever:true});
         s.feverNext=s.t+Math.max(20,Math.ceil((spacing*3+25)/v));
@@ -58,7 +58,7 @@ window.TteokRunEngineV5=(function engineFactory(){
       }
       trail(s,type==="combo"?"pot":type,b,f,v);
       s.last=type;
-      const gap=Math.max(58,Math.round(90-lv*3+rng(s)*14));
+      const gap=lv<3?Math.max(32,Math.round(82-lv*5+rng(s)*14)):Math.max(58,Math.round(90-lv*3+rng(s)*14));
       s.next=s.t+gap+(type==="combo"?40:0);
     }
     const ph=slide&&s.y>=G-.1?24:60,py=s.y-ph;
@@ -69,7 +69,7 @@ window.TteokRunEngineV5=(function engineFactory(){
       const attract=o.type==="food"&&s.magnet>0&&Math.abs(o.x+o.w/2-(PX+19))<=150&&Math.abs(o.y+o.h/2-(py+ph/2))<=160;
       if(contact||attract){
         o.gone=true;
-        if(o.type==="food"){s.items++;if(s.double>0)s.bonusItems++;if(attract&&!contact)s.magnetItems++;if(s.fever>0){s.feverItems++;s.feverScore+=FOOD_POINTS*(s.double>0?2:1)}else s.gauge=Math.min(FEVER_GOAL,s.gauge+1)}
+        if(o.type==="food"){s.items++;if(s.double>0)s.bonusItems++;if(attract&&!contact)s.magnetItems++;if(s.fever>0){s.feverItems++;s.feverScore+=FOOD_POINTS*(s.double>0?2:1);s.feverRoundScore+=FOOD_POINTS*(s.double>0?2:1)}else s.gauge=Math.min(FEVER_GOAL,s.gauge+1)}
         else if(o.type==="shield"){s.shield=SHIELD_TICKS;s.shields++}
         else if(o.type==="heal"){s.heals++;if(s.hp<3){s.hp++;s.healed++}}
         else if(o.type==="magnet"){s.magnet=MAGNET_TICKS;s.magnets++}
@@ -80,7 +80,7 @@ window.TteokRunEngineV5=(function engineFactory(){
     }
     s.objs=s.objs.filter(o=>o.x+o.w>-20&&!o.gone);
     if(s.fever>0){s.fever--;if(!s.fever){s.objs=s.objs.filter(o=>!o.fever);s.next=s.t+65}}
-    else if(!s.dead&&s.gauge>=FEVER_GOAL){s.gauge=0;s.fever=FEVER_TICKS;s.fevers++;s.feverNext=s.t+1;s.objs=[];s.next=s.t+FEVER_TICKS+65;}
+    else if(!s.dead&&s.gauge>=FEVER_GOAL){s.gauge=0;s.fever=FEVER_TICKS;s.fevers++;s.feverRoundScore=0;s.feverNext=s.t+1;s.objs=[];s.next=s.t+FEVER_TICKS+65;}
     s.score=Math.floor(s.t/6)+(s.items+s.bonusItems)*FOOD_POINTS;
   }
   function encode(actions){let last=0;return actions.map(n=>{const d=n-last;last=n;return d.toString(36)}).join(".")}
