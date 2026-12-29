@@ -208,6 +208,7 @@ service cloud.firestore {
           && d.uid == request.auth.uid
           && d.name == profile.name
           && session.runId == scoreId && session.used == false && session.seed == d.seed
+          && !exists(/databases/$(database)/documents/tteokRunRestorationsV3/$(scoreId))
           && d.ticks is int && d.ticks > 0 && d.ticks <= 10000000
           && d.distance is int && d.distance >= 0
           && d.distance * 6 <= d.ticks && d.distance * 6 > d.ticks - 6
