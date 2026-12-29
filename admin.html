@@ -45,8 +45,10 @@ async function analyze(m,all=[],yieldFn=()=>Promise.resolve(),cancel=()=>false){
   if(s.t%60===0||s.dead)samples.push({t:s.t,hp:s.hp,score:s.score,items:s.items});
   if(s.t%6000===0){await yieldFn();if(cancel())return {kind:"cancelled"}}
  }
- const valid=s.dead&&s.t===m.ticks&&k===events.length&&s.score===m.score&&s.items===m.items;
- if(!valid)return {kind:"invalid",reason:"엔진 재생 결과와 등록 기록 불일치",actual:{ticks:s.t,score:s.score,items:s.items,dead:s.dead},expected:{ticks:m.ticks,score:m.score,items:m.items}};
+ const matched=s.t===m.ticks&&k===events.length&&s.score===m.score&&s.items===m.items;
+ const partial=matched&&!s.dead&&["FAIL","LOCAL"].includes(m.source)&&typeof m.reason==="string"&&m.reason.includes("경기 중단");
+ const valid=matched&&s.dead;
+ if(!valid&&!partial)return {kind:"invalid",reason:"엔진 재생 결과와 등록 기록 불일치",actual:{ticks:s.t,score:s.score,items:s.items,dead:s.dead},expected:{ticks:m.ticks,score:m.score,items:m.items}};
  const j=cadence(jump),l=cadence(slide),p=stats(near.pot),q=stats(near.ladle),jh=holdStats(events,1),sh=holdStats(events,2),repeats=fingerprint(m,events,all);
  const signals=[];
  for(const [label,c] of [["점프",j],["슬라이딩",l]])if(c&&c.n>=25&&c.share>=.85)signals.push(label+" 입력 간격이 대부분 같은 게임 틱에 집중됨");
@@ -54,7 +56,7 @@ async function analyze(m,all=[],yieldFn=()=>Promise.resolve(),cancel=()=>false){
  if(repeats.some(x=>!x.sameSeed))signals.push("다른 시드 경기에서 동일한 입력 로그·종료 틱 발견");
  if(repeats.some(x=>x.sameSeed&&!x.sameAccount))signals.push("다른 계정에서 동일 시드·입력 로그·종료 틱 발견");
  // Hold durations are descriptive only: fixed-length taps can be legitimate.
- return {kind:"valid",reason:"엔진 재생 일치",ticks:m.ticks,score:m.score,items:m.items,changes,jumps:jump.length,slides:slide.length,jumpCadence:j,slideCadence:l,jumpHold:jh,slideHold:sh,potDistance:p,ladleDistance:q,hits,segments,samples,foodObserved:food,obstacles,repeats,signals};
+ return {kind:partial?"partial":"valid",reason:partial?"중단 시점까지 재생 일치 · 완료 경기 아님 · 랭킹 승인 불가":"엔진 재생 일치",ticks:m.ticks,score:m.score,items:m.items,changes,jumps:jump.length,slides:slide.length,jumpCadence:j,slideCadence:l,jumpHold:jh,slideHold:sh,potDistance:p,ladleDistance:q,hits,segments,samples,foodObserved:food,obstacles,repeats,signals};
 }
 function rows(){return latest.concat(legacy,rejected,imported)}
 function text(tag,value,cls){const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;return n}
@@ -65,7 +67,7 @@ function clear(){generation++;active=false;latest=[];legacy=[];rejected=[];impor
 function metric(label,value){const d=text("div","", "audit-metric");d.append(text("small",label),text("strong",value));return d}
 function formatCad(c){return c?fmt(c.mean*1000/60)+"ms 평균 · 표준편차 "+fmt(c.sd*1000/60)+"ms · 최빈 간격 "+fmt(c.share*100)+"% ("+c.n+"개)": "표본 부족"}
 function formatNear(c){return c?fmt(c.mean)+"px 평균 · 표준편차 "+fmt(c.sd)+"px ("+c.n+"회)":"표본 없음"}
-function buildReport(m,r){const card=text("article","","audit-report");card.append(text("h3",titleOf(m)));if(m.source==="FAIL"||m.source==="LOCAL"){card.append(text("p","랭킹 미등록 · "+(m.reason||"원인 미수집")+" · 수동 검토 전용","audit-warn"));if(m.source==="LOCAL")card.append(text("p","참가자 제공 자료: 서버 인증 및 소유자 확인 불가","muted"))}const label=r.kind==="invalid"?"기록 불일치":r.kind==="limit"?"재생 한도 초과":r.signals?.length?"추가 검토 권장":"재생 일치 · 자동화 여부 미확정";card.append(text("strong",label,"audit-"+(r.kind==="invalid"?"bad":r.kind==="limit"||r.signals?.length?"warn":"ok")),text("p",r.reason));if(r.kind!=="valid"){if(r.actual)card.append(text("p","등록 "+fmt(r.expected.score)+"점 / 재생 "+fmt(r.actual.score)+"점 · 등록 "+fmt(r.expected.ticks)+"틱 / 재생 "+fmt(r.actual.ticks)+"틱"));return card}
+function buildReport(m,r){const card=text("article","","audit-report");card.append(text("h3",titleOf(m)));if(m.source==="FAIL"||m.source==="LOCAL"){card.append(text("p","랭킹 미등록 · "+(m.reason||"원인 미수집")+" · 수동 검토 전용","audit-warn"));if(m.source==="LOCAL")card.append(text("p","참가자 제공 자료: 서버 인증 및 소유자 확인 불가","muted"))}const label=r.kind==="invalid"?"기록 불일치":r.kind==="limit"?"재생 한도 초과":r.kind==="partial"?"중단 경기 재생 일치":r.signals?.length?"추가 검토 권장":"재생 일치 · 자동화 여부 미확정";card.append(text("strong",label,"audit-"+(r.kind==="invalid"?"bad":r.kind==="limit"||r.kind==="partial"||r.signals?.length?"warn":"ok")),text("p",r.reason));if(r.kind!=="valid"&&r.kind!=="partial"){if(r.actual)card.append(text("p","등록 "+fmt(r.expected.score)+"점 / 재생 "+fmt(r.actual.score)+"점 · 등록 "+fmt(r.expected.ticks)+"틱 / 재생 "+fmt(r.actual.ticks)+"틱"));return card}
  const grid=text("div","","audit-metrics");grid.append(metric("조작 상태 전환",fmt(r.changes)+"회"),metric("점프 / 슬라이딩",r.jumps+" / "+r.slides+"회"),metric("생존 / 피격",fmt(r.ticks/60)+"초 / "+r.hits.length+"회"),metric("재료 획득",r.items+"개"));card.append(grid);
  const details=text("details","");details.append(text("summary","입력 간격 · 장애물 접근 분석"));
  for(const [k,v] of [["점프 입력 간격",formatCad(r.jumpCadence)],["슬라이딩 입력 간격",formatCad(r.slideCadence)],["점프 누름 유지 시간",formatCad(r.jumpHold)],["슬라이딩 누름 유지 시간",formatCad(r.slideHold)],["냄비와 점프 입력 위치",formatNear(r.potDistance)],["국자와 슬라이딩 입력 위치",formatNear(r.ladleDistance)],["피격 시점",r.hits.map(x=>fmt(x.tick/60)+"초").join(" / ")||"없음"],["다른 경기 동일 로그(계정·시드 비교)",r.repeats.length+"건"]])details.append(text("p",k+" : "+v));card.append(details);
