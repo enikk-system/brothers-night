@@ -211,13 +211,7 @@ service cloud.firestore {
         let p = get(/databases/$(database)/documents/runPlayers/$(request.auth.uid)).data;
         return d.keys().hasAll(['uid','name','seed','ticks','distance','items','score','actions','reason','createdAt'])
           && d.keys().hasOnly(['uid','name','seed','ticks','distance','items','score','actions','reason','createdAt'])
-          && runId.matches('^[0-9a-f-]{36}
-    match /{document=**} {
-      allow read, write: if false;
-    }
-  }
-}
-)
+          && runId.matches('^[0-9a-f-]{36}$')
           && d.uid == request.auth.uid && d.name == p.name && p.uid == d.uid
           && s.uid == d.uid && s.runId == runId && s.seed == d.seed
           && d.seed is int && d.seed > 0 && d.seed <= 4294967295
