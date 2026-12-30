@@ -1,5 +1,5 @@
 /* V25 administrator-only v0.7.0 A18: denser fever rows, quieter magnet trail and clearer in-game score. */
-window.TteokRunEngineV24=(function(){
+window.TteokRunEngineV25=(function(){
 "use strict";
 const G=244,PX=112,STEP=1000/60,MAX_LOG=200000,SHIELD_TICKS=120,MAGNET_TICKS=300,DOUBLE_TICKS=300,MAX_GROUP=7,FOOD_POINTS=100,FEVER_GOAL=35000,FEVER_TICKS=480,FEVER_G=218,FEVER_RECOVERY=240,FEVER_COOLDOWN=2700;
 const foods=Object.freeze([["떡","#fff0d3",100],["파","#9bd68a",150],["계란","#f8cf65",200],["고기","#e5a18b",300]].map(Object.freeze));
@@ -217,5 +217,5 @@ s.objs=s.objs.filter(o=>o.x+o.w>-30&&!o.gone);
 })();
 
 
-/* V24 records retain prior replay compatibility. */
-(function(){const prior=window.TteokRunReplay,pattern=/^74746f6b-0025-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;window.TteokRunReplay=Object.freeze({version(record){if(record?.source==="V2")return 2;return pattern.test(record?.runId||record?.id||"")?24:prior.version(record)},engine(record){return this.version(record)===24?window.TteokRunEngineV24:prior.engine(record)},verify(record){return this.engine(record).verify(record)},newId(uuid){return "74746f6b-0024-8"+uuid.slice(15)}})})();
+/* V25 records retain prior replay compatibility. */
+(function(){const prior=window.TteokRunReplay,pattern=/^74746f6b-0025-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;window.TteokRunReplay=Object.freeze({version(record){if(record?.source==="V2")return 2;return pattern.test(record?.runId||record?.id||"")?25:prior.version(record)},engine(record){return this.version(record)===25?window.TteokRunEngineV25:prior.engine(record)},verify(record){return this.engine(record).verify(record)},newId(uuid){return "74746f6b-0025-8"+uuid.slice(15)}})})();
