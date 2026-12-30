@@ -264,7 +264,7 @@ body{background:#101025}main{max-width:1140px;margin:auto;padding:18px}.preview-
 <div class="run-manual-hazard-grid">
 <article class="run-manual-hazard"><div class="run-manual-visual"><canvas data-guide-scene="hazard-pot" width="760" height="300" aria-label="냄비 장애물 게임 장면"></canvas><span class="run-manual-scene-label">JUMP</span></div><div class="run-manual-hazard-caption"><b>냄비</b><strong>점프</strong></div></article>
 <article class="run-manual-hazard"><div class="run-manual-visual"><canvas data-guide-scene="hazard-board" width="760" height="300" aria-label="도마 장애물 게임 장면"></canvas><span class="run-manual-scene-label">JUMP</span></div><div class="run-manual-hazard-caption"><b>도마</b><strong>점프</strong></div></article>
-<article class="run-manual-hazard"><div class="run-manual-visual"><canvas data-guide-scene="hazard-pit" width="760" height="300" aria-label="낭떠러지 장애물 게임 장면"></canvas><span class="run-manual-scene-label">JUMP ACROSS</span></div><div class="run-manual-hazard-caption"><b>낭떠러지</b><strong>점프로 건너기</strong></div></article>
+<article class="run-manual-hazard"><div class="run-manual-visual"><canvas data-guide-scene="hazard-pit" width="760" height="300" aria-label="낭떠러지 장애물 게임 장면"></canvas><span class="run-manual-scene-label">JUMP ACROSS</span></div><div class="run-manual-hazard-caption"><b>낭떠러지 · Lv.2+</b><strong>점프로 건너기</strong></div></article>
 <article class="run-manual-hazard"><div class="run-manual-visual"><canvas data-guide-scene="hazard-ladle" width="760" height="300" aria-label="국자 장애물 게임 장면"></canvas><span class="run-manual-scene-label">SLIDE</span></div><div class="run-manual-hazard-caption"><b>국자 · 선반</b><strong>슬라이딩</strong></div></article>
 <article class="run-manual-hazard gas"><div class="run-manual-visual"><canvas data-guide-scene="hazard-gas" width="760" height="300" aria-label="계단식 가스불과 하강 숟가락 게임 장면"></canvas><span class="run-manual-scene-label">JUMP → SLIDE</span></div><div class="run-manual-hazard-caption"><b>가스불 구간</b><strong>Lv.7 등장 · Lv.9 숟가락 추가</strong></div></article>
 </div>
@@ -436,7 +436,7 @@ let p=makeGuideState(scene.startsWith("char-")?scene.slice(5):"tteok");
 if(scene==="jump"){
 p.y=G-76;p.vy=-7;p.prev=1;p.objs=[{type:"pot",x:224,y:G-45,w:48,h:45},food(340,G-115,1),food(395,G-145,0)];
 }else if(scene==="slide"){
-p.y=G;p.prev=2;p.objs=[{type:"ladle",x:126,y:0,w:52,h:G-30},{type:"shelf",x:340,y:0,w:230,h:G-30},food(610,G-65,2)];
+p.y=G;p.prev=2;p.objs=[{type:"ladle",x:245,y:0,w:52,h:G-30},{type:"shelf",x:430,y:0,w:230,h:G-30},food(665,G-65,2)];
 }else if(scene==="score"){
 p.objs=[food(250,G-72,0),food(355,G-72,1),food(460,G-72,2),food(565,G-72,3)];
 }else if(scene==="hazard-pot"){
