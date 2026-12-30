@@ -45,6 +45,11 @@ service cloud.firestore {
       allow get: if canRank();
       allow list, write: if false;
     }
+    // A18 ranked-play release gate. Create settings/runReleaseV24 with enabled: true only after publishing these rules.
+    match /settings/runReleaseV24 {
+      allow get: if canRank();
+      allow list, write: if false;
+    }
     match /messages/{messageId} {
       allow read: if canUse();
       allow create: if canUse()
