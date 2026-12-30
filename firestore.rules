@@ -189,7 +189,11 @@ service cloud.firestore {
         && d.seed is int && d.seed > 0 && d.seed <= 4294967295
         && d.actions is string && d.actions.size() <= 200000
         && (
-          (id.matches('^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
+          (id.matches('^74746f6b-0024-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
+            && d.items * 32 <= (d.ticks + 32) * 7
+            && d.score >= d.distance
+            && d.score * 100 <= (d.distance + d.items * 600) * 129)
+          || (id.matches('^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$') && !id.matches('^74746f6b-0024-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
             && d.items * 32 <= (d.ticks + 32) * 7
             && d.score >= d.distance + d.items * 50
             && d.score <= d.distance + d.items * 100
@@ -214,7 +218,11 @@ service cloud.firestore {
           && d.distance * 6 <= d.ticks && d.distance * 6 > d.ticks - 6
           && d.items is int && d.items >= 0 && d.score is int
           && (
-            (scoreId.matches('^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
+            (scoreId.matches('^74746f6b-0024-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
+              && d.items * 32 <= (d.ticks + 32) * 7
+              && d.score >= d.distance
+              && d.score * 100 <= (d.distance + d.items * 600) * 129)
+            || (scoreId.matches('^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$') && !scoreId.matches('^74746f6b-0024-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
               && d.items * 32 <= (d.ticks + 32) * 7
               && d.score >= d.distance + d.items * 50
               && d.score <= d.distance + d.items * 100
@@ -284,7 +292,7 @@ service cloud.firestore {
           && d.ticks is int && d.ticks > 0 && d.ticks <= 10000000
           && d.distance is int && d.distance >= 0 && d.distance <= 10000000
           && d.items is int && d.items >= 0 && d.items <= 10000000
-          && d.score is int && d.score >= 0 && d.score <= 510000000
+          && d.score is int && d.score >= 0 && (runId.matches('^74746f6b-0024-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$') ? d.score <= 2300000000 : d.score <= 510000000)
           && d.actions is string && d.actions.size() <= 200000
           && d.reason is string && d.reason.size() > 0 && d.reason.size() <= 300
           && d.createdAt == request.time;
@@ -325,6 +333,103 @@ service cloud.firestore {
       allow read: if isAdmin();
       allow create: if isAdmin() && validApproval();
       allow update: if isAdmin() && validRevocation();
+      allow delete: if false;
+    }
+
+
+    // Per-account runner growth. Coins are awarded only for a saved, used ranked session;
+    // upgrades can only spend the balance and advance one character by one level.
+    match /tteokRunGrowth/{uid} {
+      function validGrowthShape(d) {
+        return d.keys().hasAll(['balance','levels','receipts','lastRunId','updatedAt'])
+          && d.keys().hasOnly(['balance','levels','receipts','lastRunId','updatedAt'])
+          && d.balance is int && d.balance >= 0 && d.balance <= 100000000
+          && d.levels.keys().hasAll(['tteok','mandu','jidan'])
+          && d.levels.keys().hasOnly(['tteok','mandu','jidan'])
+          && d.levels.tteok is int && d.levels.tteok >= 1 && d.levels.tteok <= 30
+          && d.levels.mandu is int && d.levels.mandu >= 1 && d.levels.mandu <= 30
+          && d.levels.jidan is int && d.levels.jidan >= 1 && d.levels.jidan <= 30
+          && d.receipts is list && d.receipts.size() <= 5000
+          && d.lastRunId is string
+          && d.updatedAt == request.time;
+      }
+      function validGrowthRun(uid, id) {
+        let score = get(/databases/$(database)/documents/tteokRunScoresV3/$(id)).data;
+        let session = get(/databases/$(database)/documents/tteokRunSessionsV3/$(uid)).data;
+        return id is string && id.matches('^[0-9a-f-]{36}    match /tteokRunGrowthPreview/{uid} {
+      allow get: if isAdmin() && request.auth.uid == uid;
+      allow list, delete: if false;
+      allow create, update: if isAdmin() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['balance','levels','receipts','updatedAt'])
+        && request.resource.data.balance is int && request.resource.data.balance >= 0 && request.resource.data.balance <= 100000000
+        && request.resource.data.levels.keys().hasOnly(['tteok','mandu','jidan'])
+        && request.resource.data.levels.tteok is int && request.resource.data.levels.tteok >= 1 && request.resource.data.levels.tteok <= 30
+        && request.resource.data.levels.mandu is int && request.resource.data.levels.mandu >= 1 && request.resource.data.levels.mandu <= 30
+        && request.resource.data.levels.jidan is int && request.resource.data.levels.jidan >= 1 && request.resource.data.levels.jidan <= 30
+        && request.resource.data.receipts is list && request.resource.data.receipts.size() <= 100
+        && request.resource.data.updatedAt == request.time;
+    }
+    // Default deny.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+)
+          && exists(/databases/$(database)/documents/tteokRunScoresV3/$(id))
+          && exists(/databases/$(database)/documents/tteokRunSessionsV3/$(uid))
+          && score.uid == uid && score.score is int && score.score >= 0
+          && score.createdAt is timestamp && score.createdAt >= session.startedAt
+          && request.time - score.createdAt <= duration.value(10,'m')
+          && session.uid == uid && session.runId == id && session.used == true;
+      }
+      function validGrowthCreate(uid) {
+        let d = request.resource.data;
+        let id = d.lastRunId;
+        let score = get(/databases/$(database)/documents/tteokRunScoresV3/$(id)).data;
+        return validGrowthShape(d) && validGrowthRun(uid,id)
+          && d.balance == int((score.score - (score.score % 1000)) / 1000)
+          && d.levels.tteok == 1 && d.levels.mandu == 1 && d.levels.jidan == 1
+          && d.receipts.size() == 1 && d.receipts[0] == id;
+      }
+      function validGrowthReward(uid) {
+        let d = request.resource.data;
+        let id = d.lastRunId;
+        let score = get(/databases/$(database)/documents/tteokRunScoresV3/$(id)).data;
+        return validGrowthShape(d) && validGrowthRun(uid,id)
+          && score.createdAt >= resource.data.updatedAt
+          && !resource.data.receipts.hasAny([id])
+          && d.receipts.size() == resource.data.receipts.size() + 1
+          && d.receipts.hasAll(resource.data.receipts)
+          && d.receipts[d.receipts.size() - 1] == id
+          && d.balance == resource.data.balance + int((score.score - (score.score % 1000)) / 1000)
+          && d.levels == resource.data.levels;
+      }
+      function validGrowthUpgrade() {
+        let d = request.resource.data;
+        let old = resource.data;
+        return validGrowthShape(d)
+          && d.receipts == old.receipts && d.lastRunId == old.lastRunId
+          && (
+            (old.levels.tteok < 30
+              && d.levels.tteok == old.levels.tteok + 1
+              && d.levels.mandu == old.levels.mandu && d.levels.jidan == old.levels.jidan
+              && d.balance == old.balance - (40 + (old.levels.tteok - 1) * 10))
+            || (old.levels.mandu < 30
+              && d.levels.mandu == old.levels.mandu + 1
+              && d.levels.tteok == old.levels.tteok && d.levels.jidan == old.levels.jidan
+              && d.balance == old.balance - (40 + (old.levels.mandu - 1) * 10))
+            || (old.levels.jidan < 30
+              && d.levels.jidan == old.levels.jidan + 1
+              && d.levels.tteok == old.levels.tteok && d.levels.mandu == old.levels.mandu
+              && d.balance == old.balance - (40 + (old.levels.jidan - 1) * 10))
+          );
+      }
+      allow get: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow list: if false;
+      allow create: if canRank() && request.auth.uid == uid && validGrowthCreate(uid);
+      allow update: if canRank() && request.auth.uid == uid
+        && (validGrowthReward(uid) || validGrowthUpgrade());
       allow delete: if false;
     }
 
