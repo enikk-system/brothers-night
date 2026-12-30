@@ -17,7 +17,7 @@ function make(seed,character='tteok',upgrade=1){character=characterId(character)
 function special(s){if(!s.bag.length){s.bag=["shield","healSmall","magnet","double"];for(let i=s.bag.length-1;i>0;i--){const j=Math.floor(rng(s)*(i+1));[s.bag[i],s.bag[j]]=[s.bag[j],s.bag[i]]}}return s.bag.pop()}
 function ingredient(s){const r=rng(s);return r<.70?0:r<.86?1:r<.96?2:3}
 const collectible=o=>o.type==="food"||["shield","healSmall","healBig","magnet","double"].includes(o.type);
-function clearFood(s,x,y,size,fever=false,slideLane=false){const pad=fever?5:9,top=y-size/2;for(const o of s.objs){if(o.gone||o.x+o.w+pad<x||o.x-pad>x+size)continue;if(o.type==="pit"){if(top+size>G-12)return false;continue}if(collectible(o)){if(overlap(x-pad,top-pad,size+2*pad,size+2*pad,o.x,o.y,o.w,o.h))return false;continue}if(o.type==="surf"){if(top+size>o.y+(slideLane?1:-5))return false;continue}if(o.type==="ladle"||o.type==="shelf"||o.type==="gasSpoon"){if(top<(o.type==="gasSpoon"?o.floorY-30:o.y+o.h)+(slideLane?-1:3))return false;continue}if(overlap(x-13,top-5,size+26,size+10,o.x,o.y-22,o.w,o.h+22))return false}return true}
+function clearFood(s,x,y,size,fever=false,slideLane=false,ignore=null){const pad=fever?5:9,top=y-size/2;for(const o of s.objs){if(o===ignore||o.gone||o.x+o.w+pad<x||o.x-pad>x+size)continue;if(o.type==="pit"){if(top+size>G-12)return false;continue}if(collectible(o)){if(overlap(x-pad,top-pad,size+2*pad,size+2*pad,o.x,o.y,o.w,o.h))return false;continue}if(o.type==="surf"){if(top+size>o.y+(slideLane?1:-5))return false;continue}if(o.type==="ladle"||o.type==="shelf"||o.type==="gasSpoon"){if(top<(o.type==="gasSpoon"?o.floorY-30:o.y+o.h)+(slideLane?-1:3))return false;continue}if(overlap(x-13,top-5,size+26,size+10,o.x,o.y-22,o.w,o.h+22))return false}return true}
 function food(s,x,y,fever=false,rare=false,small=false,route=false){
  const f=rare?1+Math.floor(rng(s)*3):ingredient(s),big=!fever&&!small&&!route&&s.levelTicks>=s.nextBigTick&&y>=G-28&&clearFood(s,x-7,y,44);
  const eligible=!fever&&!small&&s.world+x+15>=s.nextSpecialWorld&&y>=G-110&&clearFood(s,x-7,y,44);
@@ -32,7 +32,7 @@ function food(s,x,y,fever=false,rare=false,small=false,route=false){
      else{type=special(s);if(type==="healSmall")s.nextSmallTick=s.levelTicks+SMALL_INTERVAL;s.nextSpecialWorld=s.world+x+15+speed(s.levelTicks)*(420+Math.floor(rng(s)*181))}
    }
  }
- const o={x:xx,y:y-size/2,w:size,h:size,type,f,fever};s.objs.push(o);return o
+ const o={x:xx,y:y-size/2,w:size,h:size,type,f,fever,slideLane:small};s.objs.push(o);return o
 }
 const foodPitch=v=>Math.max(46,Math.min(56,Math.round(v*3.5)));
 function lane(s,from,to,y,spacing,small=false){
@@ -183,7 +183,7 @@ if(s.y>=base){if(overPit||s.falling){s.falling=true;if(s.y>=G+14){s.hp=0;s.fell=
 if(s.inv>0)s.inv--;if(s.shield>0)s.shield--;if(s.magnet>0)s.magnet--;if(s.double>0)s.double--;
 if(s.fever>0)fillFever(s,v);else{if(s.recovery>0)s.recovery--;while(s.cursor<960)generate(s,v)}
 const ph=slide&&Math.abs(s.y-floor)<.2?24:60,py=s.y-ph;
-if(s.magnet>0){const targetX=PX+19,targetY=py+ph/2;for(const o of s.objs){if(o.gone||o.type!=="food")continue;const cx=o.x+o.w/2,cy=o.y+o.h/2,dx=cx-targetX,dy=cy-targetY;if(cx>760||dx< -25)continue;const pullX=dx>15?Math.min(dx-15,v+12):0,pullY=Math.sign(dy)*Math.min(18,Math.abs(dy)*.22);if(pullX>0||Math.abs(pullY)>.5){o.x-=pullX;o.y-=pullY;o.magnetized=true}}}
+if(s.magnet>0){const targetX=PX+19,targetY=py+ph/2;for(const o of s.objs){if(o.gone||o.type!=="food")continue;const cx=o.x+o.w/2,cy=o.y+o.h/2,dx=cx-targetX,dy=cy-targetY;if(cx>760||dx< -25)continue;const pullX=dx>15?Math.min(dx-15,v+12):0,pullY=Math.sign(dy)*Math.min(18,Math.abs(dy)*.22);if(pullX>0||Math.abs(pullY)>.5){const candidates=[[o.x-pullX,o.y-pullY],[o.x-pullX,o.y],[o.x,o.y-pullY]];for(const [nx,ny] of candidates){if(nx===o.x&&ny===o.y)continue;if(clearFood(s,nx+o.w/2,ny+o.h/2,o.w,!!o.fever,!!o.slideLane,o)){o.x=nx;o.y=ny;o.magnetized=true;break}}}}}
 for(const o of s.objs){if(s.dead)break;if(o.gone||o.type==="pit")continue;let contact=overlap(PX+5,py+3,29,ph-5,o.x,o.y,o.w,o.h);if(o.type==="surf"){contact=!o.hit&&PX+34>o.x&&PX+5<o.x+o.w&&s.y>o.y+4;if(!contact)continue;o.hit=true;if(s.shield>0){s.blockedHits++;o.extinguished=true;s.breaks.push({type:"surf",x:Math.max(PX+20,o.x),y:G-18,w:52,h:22})}else if(s.inv===0&&s.reviveInv===0){hurt(s);s.gasHits++}continue}
 if(!contact)continue;o.gone=true;
 if(o.type==="food"){const pts=foods[o.f][2],bonus=s.double>0?pts:0;s.items++;s.ingredientScore+=pts;if(bonus){s.bonusItems++;s.bonusScore+=bonus}if(o.magnetized)s.magnetItems++;s.pickups.push({f:o.f,points:pts+bonus});if(s.fever){s.feverItems++;s.feverScore+=pts+bonus;s.feverRoundScore+=pts+bonus}}
