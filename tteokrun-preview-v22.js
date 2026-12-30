@@ -218,4 +218,4 @@ s.objs=s.objs.filter(o=>o.x+o.w>-30&&!o.gone);
 
 
 /* V22 records retain prior replay compatibility. */
-(function(){const prior=window.TteokRunReplay,pattern=/^74746f6b-0022-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;window.TteokRunReplay=Object.freeze({version(record){if(record?.source==="V2")return 2;return pattern.test(record?.runId||record?.id||"")?21:prior.version(record)},engine(record){return this.version(record)===21?window.TteokRunEngineV22:prior.engine(record)},verify(record){return this.engine(record).verify(record)},newId(uuid){return "74746f6b-0022-8"+uuid.slice(15)}})})();
+(function(){const prior=window.TteokRunReplay,pattern=/^74746f6b-0022-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;window.TteokRunReplay=Object.freeze({version(record){if(record?.source==="V2")return 2;return pattern.test(record?.runId||record?.id||"")?22:prior.version(record)},engine(record){return this.version(record)===22?window.TteokRunEngineV22:prior.engine(record)},verify(record){return this.engine(record).verify(record)},newId(uuid){return "74746f6b-0022-8"+uuid.slice(15)}})})();
