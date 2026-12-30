@@ -27,6 +27,16 @@ service cloud.firestore {
     function validName(n) {
       return n is string && n.matches('^[가-힣]{2,12}$');
     }
+    function isV25Run(id) {
+      return id is string
+        && id.matches('^74746f6b-0025-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$');
+    }
+    function isCharacterRun(id) {
+      return id is string && (
+        id.matches('^74746f6b-0024-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
+        || isV25Run(id)
+      );
+    }
 
     // Existing invitation functions
     match /settings/site {
@@ -153,11 +163,16 @@ service cloud.firestore {
       let d = request.resource.data;
       return canRank() && request.auth.uid == uid
         && d.keys().hasAll(['uid','runId','seed','startedAt','used'])
-        && d.keys().hasOnly(['uid','runId','seed','startedAt','used'])
+        && d.keys().hasOnly(['uid','runId','seed','character','upgrade','startedAt','used'])
         && d.uid == uid
         && d.runId is string
         && d.runId.matches('^[0-9a-f-]{36}$')
         && d.seed is int && d.seed > 0 && d.seed <= 4294967295
+        && (!isCharacterRun(d.runId) || (
+          d.keys().hasAll(['character','upgrade'])
+          && d.character in ['tteok','mandu','jidan']
+          && d.upgrade is int && d.upgrade >= 1 && d.upgrade <= 30
+        ))
         && d.startedAt == request.time && d.used == false;
     }
     match /tteokRunSessionsV3/{uid} {
@@ -189,11 +204,9 @@ service cloud.firestore {
     function recoveryFieldsMatch(d, old) {
       return d.uid == old.uid && d.name == old.name && d.seed == old.seed
         && d.ticks == old.ticks && d.distance == old.distance
-        && d.items == old.items && d.score == old.score && d.actions == old.actions;
-    }
-    function isV25Run(id) {
-      return id is string
-        && id.matches('^74746f6b-0025-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$');
+        && d.items == old.items && d.score == old.score && d.actions == old.actions
+        && (('character' in old) ? ('character' in d && d.character == old.character) : !('character' in d))
+        && (('upgrade' in old) ? ('upgrade' in d && d.upgrade == old.upgrade) : !('upgrade' in d));
     }
     function recoveryScoreBounds(d, id) {
       return d.ticks is int && d.ticks > 0 && d.ticks <= 216000
@@ -202,6 +215,10 @@ service cloud.firestore {
         && d.items is int && d.items >= 0 && d.score is int
         && d.seed is int && d.seed > 0 && d.seed <= 4294967295
         && d.actions is string && d.actions.size() <= 200000
+        && (!isCharacterRun(id) || (
+          d.character in ['tteok','mandu','jidan']
+          && d.upgrade is int && d.upgrade >= 1 && d.upgrade <= 30
+        ))
         && (
           (id.matches('^74746f6b-0024-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
             && d.items * 32 <= (d.ticks + 32) * 7
@@ -226,10 +243,16 @@ service cloud.firestore {
         let session = get(/databases/$(database)/documents/tteokRunSessionsV3/$(request.auth.uid)).data;
         let profile = get(/databases/$(database)/documents/runPlayers/$(request.auth.uid)).data;
         return d.keys().hasAll(['uid','name','score','ticks','distance','items','seed','actions','createdAt'])
-          && d.keys().hasOnly(['uid','name','score','ticks','distance','items','seed','actions','createdAt'])
+          && d.keys().hasOnly(['uid','name','score','ticks','distance','items','seed','character','upgrade','actions','createdAt'])
           && d.uid == request.auth.uid
           && d.name == profile.name
           && session.runId == scoreId && session.used == false && session.seed == d.seed
+          && (!isCharacterRun(scoreId) || (
+            d.keys().hasAll(['character','upgrade'])
+            && d.character in ['tteok','mandu','jidan']
+            && d.upgrade is int && d.upgrade >= 1 && d.upgrade <= 30
+            && session.character == d.character && session.upgrade == d.upgrade
+          ))
           && !exists(/databases/$(database)/documents/tteokRunRestorationsV3/$(scoreId))
           && d.ticks is int && d.ticks > 0 && d.ticks <= 10000000
           && d.distance is int && d.distance >= 0
@@ -278,7 +301,7 @@ service cloud.firestore {
         return scoreId.matches('^[0-9a-f-]{36}$')
           && !exists(/databases/$(database)/documents/tteokRunRestorationsV3/$(scoreId))
           && d.keys().hasAll(['uid','name','score','ticks','distance','items','seed','actions','createdAt','restored'])
-          && d.keys().hasOnly(['uid','name','score','ticks','distance','items','seed','actions','createdAt','restored'])
+          && d.keys().hasOnly(['uid','name','score','ticks','distance','items','seed','character','upgrade','actions','createdAt','restored'])
           && d.restored == true && d.createdAt == request.time
           && recoveryFieldsMatch(d, old) && recoveryScoreBounds(d, scoreId)
           && recoverableReason(old.reason)
@@ -306,15 +329,21 @@ service cloud.firestore {
         let s = get(/databases/$(database)/documents/tteokRunSessionsV3/$(request.auth.uid)).data;
         let p = get(/databases/$(database)/documents/runPlayers/$(request.auth.uid)).data;
         return d.keys().hasAll(['uid','name','seed','ticks','distance','items','score','actions','reason','createdAt'])
-          && d.keys().hasOnly(['uid','name','seed','ticks','distance','items','score','actions','reason','createdAt'])
+          && d.keys().hasOnly(['uid','name','seed','ticks','distance','items','score','character','upgrade','actions','reason','createdAt'])
           && runId.matches('^[0-9a-f-]{36}$')
           && d.uid == request.auth.uid && d.name == p.name && p.uid == d.uid
           && s.uid == d.uid && s.runId == runId && s.seed == d.seed
+          && (!isCharacterRun(runId) || (
+            d.keys().hasAll(['character','upgrade'])
+            && d.character in ['tteok','mandu','jidan']
+            && d.upgrade is int && d.upgrade >= 1 && d.upgrade <= 30
+            && s.character == d.character && s.upgrade == d.upgrade
+          ))
           && d.seed is int && d.seed > 0 && d.seed <= 4294967295
           && d.ticks is int && d.ticks > 0 && d.ticks <= 10000000
           && d.distance is int && d.distance >= 0 && d.distance <= 10000000
           && d.items is int && d.items >= 0 && d.items <= 10000000
-          && d.score is int && d.score >= 0 && (runId.matches('^74746f6b-0024-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$') ? d.score <= 2300000000 : d.score <= 510000000)
+          && d.score is int && d.score >= 0 && ((runId.matches('^74746f6b-0024-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$') || isV25Run(runId)) ? d.score <= 2300000000 : d.score <= 510000000)
           && d.actions is string && d.actions.size() <= 200000
           && d.reason is string && d.reason.size() > 0 && d.reason.size() <= 300
           && d.createdAt == request.time;
