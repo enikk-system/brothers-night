@@ -38,6 +38,17 @@ service cloud.firestore {
       );
     }
 
+    // V25 떡국이 has one 60-tick revive pause; distance excludes those paused ticks.
+    // All other runs retain the strict six-tick distance window.
+    function validRunDistance(d, id) {
+      return d.distance * 6 <= d.ticks
+        && (
+          d.distance * 6 > d.ticks - 6
+          || (isV25Run(id) && ('character' in d) && d.character == 'tteok'
+            && d.distance * 6 > d.ticks - 66)
+        );
+    }
+
     // Existing invitation functions
     match /settings/site {
       allow get: if true;
@@ -211,7 +222,7 @@ service cloud.firestore {
     function recoveryScoreBounds(d, id) {
       return d.ticks is int && d.ticks > 0 && d.ticks <= 216000
         && d.distance is int && d.distance >= 0
-        && d.distance * 6 <= d.ticks && d.distance * 6 > d.ticks - 6
+        && validRunDistance(d, id)
         && d.items is int && d.items >= 0 && d.score is int
         && d.seed is int && d.seed > 0 && d.seed <= 4294967295
         && d.actions is string && d.actions.size() <= 200000
@@ -256,7 +267,7 @@ service cloud.firestore {
           && !exists(/databases/$(database)/documents/tteokRunRestorationsV3/$(scoreId))
           && d.ticks is int && d.ticks > 0 && d.ticks <= 10000000
           && d.distance is int && d.distance >= 0
-          && d.distance * 6 <= d.ticks && d.distance * 6 > d.ticks - 6
+          && validRunDistance(d, scoreId)
           && d.items is int && d.items >= 0 && d.score is int
           && (
             (scoreId.matches('^74746f6b-0024-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
