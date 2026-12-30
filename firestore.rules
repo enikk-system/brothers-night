@@ -356,26 +356,7 @@ service cloud.firestore {
       function validGrowthRun(uid, id) {
         let score = get(/databases/$(database)/documents/tteokRunScoresV3/$(id)).data;
         let session = get(/databases/$(database)/documents/tteokRunSessionsV3/$(uid)).data;
-        return id is string && id.matches('^[0-9a-f-]{36}    match /tteokRunGrowthPreview/{uid} {
-      allow get: if isAdmin() && request.auth.uid == uid;
-      allow list, delete: if false;
-      allow create, update: if isAdmin() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['balance','levels','receipts','updatedAt'])
-        && request.resource.data.balance is int && request.resource.data.balance >= 0 && request.resource.data.balance <= 100000000
-        && request.resource.data.levels.keys().hasOnly(['tteok','mandu','jidan'])
-        && request.resource.data.levels.tteok is int && request.resource.data.levels.tteok >= 1 && request.resource.data.levels.tteok <= 30
-        && request.resource.data.levels.mandu is int && request.resource.data.levels.mandu >= 1 && request.resource.data.levels.mandu <= 30
-        && request.resource.data.levels.jidan is int && request.resource.data.levels.jidan >= 1 && request.resource.data.levels.jidan <= 30
-        && request.resource.data.receipts is list && request.resource.data.receipts.size() <= 100
-        && request.resource.data.updatedAt == request.time;
-    }
-    // Default deny.
-    match /{document=**} {
-      allow read, write: if false;
-    }
-  }
-}
-)
+        return id is string && id.matches('^[0-9a-f-]{36}$')
           && exists(/databases/$(database)/documents/tteokRunScoresV3/$(id))
           && exists(/databases/$(database)/documents/tteokRunSessionsV3/$(uid))
           && score.uid == uid && score.score is int && score.score >= 0
