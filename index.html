@@ -462,28 +462,29 @@ window.BrothersMusic=Object.freeze({start:startGameMusic,stop:stopGameMusic,retr
 document.addEventListener("pointerup",syncMusic);document.addEventListener("keydown",syncMusic);
 window.addEventListener("pagehide",()=>{pageGone=true;safePause(audio);safePause(gameAudio)});window.addEventListener("pageshow",()=>{pageGone=false;syncMusic()});
 new MutationObserver(syncMusic).observe(document.body,{attributes:true,attributeFilter:["class"]});
-syncMusic();const rf=document.getElementById('rsvpForm'),partial=document.getElementById('partial');days.flat().forEach(([t,n])=>{const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.name='slots';i.value=t+' '+n;l.append(i,' '+i.value);partial.append(l)});rf.onchange=()=>{partial.hidden=rf.elements.type.value!=='일부 일정 참여'};</script><script src="tteokrun-engine-v2.js"></script><script src="tteokrun-engine-v3.js"></script><script src="tteokrun-engine-v4.js"></script>
-<script src="tteokrun-preview-v5.js?r=3"></script>
-<script src="tteokrun-preview-v6.js?r=4"></script>
-<script src="tteokrun-preview-v7.js?r=5"></script>
-<script src="tteokrun-preview-v8.js?r=6"></script>
-<script src="tteokrun-preview-v9.js?r=7"></script>
-<script src="tteokrun-preview-v10.js?r=8"></script>
-<script src="tteokrun-preview-v11.js?r=9"></script>
-<script src="tteokrun-preview-v12.js?r=10"></script>
-<script src="tteokrun-preview-v13.js?r=11"></script>
-<script src="tteokrun-preview-v14.js?r=12"></script>
-<script src="tteokrun-preview-v15.js?r=13"></script>
-<script src="tteokrun-preview-v16.js?r=15"></script>
-<script src="tteokrun-preview-v17.js?r=1"></script>
-<script src="tteokrun-preview-v18.js?r=2"></script>
-<script src="tteokrun-preview-v19.js?r=3"></script>
-<script src="tteokrun-preview-v20.js?r=4"></script>
-<script src="tteokrun-preview-v21.js?r=5"></script>
-<script src="tteokrun-preview-v22.js?r=1"></script>
-<script src="tteokrun-preview-v23.js?r=1"></script>
-<script src="tteokrun-preview-v24.js?r=1"></script>
+syncMusic();const rf=document.getElementById('rsvpForm'),partial=document.getElementById('partial');days.flat().forEach(([t,n])=>{const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.name='slots';i.value=t+' '+n;l.append(i,' '+i.value);partial.append(l)});rf.onchange=()=>{partial.hidden=rf.elements.type.value!=='일부 일정 참여'};</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <script src="tteokrun-preview-v25.js?r=4"></script>
+<script src="tteokrun-replay-compat.js?r=1"></script>
 
 <script>
 (()=>{const d=document.getElementById("playerDialog"),s=document.getElementById("playerStatus");function fallback(e){if(window.RunAuthHandlersReady)return;e.preventDefault();if(!d.open&&typeof d.showModal==="function")d.showModal();s.dataset.state="error";s.textContent="인증 시스템이 아직 연결되지 않았습니다. 페이지를 새로고침하고 네트워크 연결을 확인하세요."}for(const id of ["playerOpen","arcStart","playerLogin","playerRegister","playerReset"])document.getElementById(id)?.addEventListener("click",fallback);document.getElementById("playerAuthForm")?.addEventListener("submit",fallback);for(const id of ["playerClose","playerContinue"])document.getElementById(id)?.addEventListener("click",()=>{if(!window.RunAuthHandlersReady&&d.open)d.close()});setTimeout(()=>{if(!window.RunAuthHandlersReady){s.dataset.state="error";s.textContent="인증 모듈 로딩 실패 또는 연결 지연. 새로고침 후 재시도하세요."}},12000)})();
@@ -701,7 +702,7 @@ function readPending(uid){if(!uid)return null;if(pendingRuns.has(uid))return pen
 function storePending(p){pendingRuns.set(p.uid,p);saveErrors.delete(p.uid);try{localStorage.setItem(pendingKey(p.uid),JSON.stringify(p));return true}catch(_){return false}}
 function removePending(uid,id){if(readPending(uid)?.id!==id)return;pendingRuns.delete(uid);saveErrors.delete(uid);try{localStorage.removeItem(pendingKey(uid))}catch(_){}}
 function reportSave(p,ok,message){window.BrothersArcade?.complete(ok,message,p.id);if(!window.BrothersArcade?.getResult())status("arcFeedback",message)}
-async function flushRunSave(){if(saveInFlight||rankBusy||!playerCan()||!rankConnected||!player?.uid)return;const uid=player.uid,p=readPending(uid);if(!p||saveErrors.has(uid))return;saveInFlight=true;rankBusy=true;syncArcade();try{if(!window.BrothersArcade?.verify(p)){throw {code:"invalid-replay"}}const ref=doc(playerDb,"tteokRunScoresV3",p.id);const existing=await getDocFromServer(ref);if(existing.exists()){const d=existing.data();if(d.uid!==uid||["score","seed","ticks","distance","items","character","upgrade","actions"].some(k=>d[k]!==p[k]))throw {code:"record-conflict"}}else{const sessionRef=doc(playerDb,"tteokRunSessionsV3",uid),sessionSnap=await getDocFromServer(sessionRef),session=sessionSnap.data();if(!sessionSnap.exists()||session.uid!==uid||session.runId!==p.id||session.seed!==p.seed||session.character!==p.character||session.upgrade!==p.upgrade||session.used!==false)throw {code:"session-conflict"};if(player?.uid!==uid||playerAuth.currentUser?.uid!==uid||!playerCan())throw {code:"auth/network-request-failed"};const batch=writeBatch(playerDb);batch.update(sessionRef,{used:true});batch.set(ref,{uid,name:playerProfile.name,score:p.score,ticks:p.ticks,distance:p.distance,items:p.items,seed:p.seed,character:p.character,upgrade:p.upgrade,actions:p.actions,createdAt:serverTimestamp()});await batch.commit()}const earned=await awardGrowthRun(p,uid);removePending(uid,p.id);reportSave(p,true,earned>0?"랭킹 자동 저장 완료 · 떡국떡 +"+earned:"랭킹 자동 저장 완료");refreshReview()}catch(e){const code=e.code||"unknown";saveErrors.set(uid,code);if(["invalid-replay","record-conflict","session-conflict","permission-denied"].includes(code))archiveReview({...p,name:p.name||playerProfile?.name||"",reason:"랭킹 저장 실패: "+code});let persisted=false;try{persisted=JSON.parse(localStorage.getItem(pendingKey(uid))||"null")?.id===p.id}catch(_){}reportSave(p,false,"자동 저장 실패 · "+code+" · "+(persisted?"기록 임시 보관 완료. 저장 재시도 가능.":"현재 페이지에 기록을 보관 중입니다. 페이지를 닫지 말고 재시도하세요."))}finally{saveInFlight=false;rankBusy=false;syncArcade()}}
+async function flushRunSave(){if(saveInFlight||rankBusy||!playerCan()||!rankConnected||!player?.uid)return;const uid=player.uid,p=readPending(uid);if(!p||saveErrors.has(uid))return;saveInFlight=true;rankBusy=true;syncArcade();try{if(!await window.TteokRunReplay.verifyAsync(p)){throw {code:"invalid-replay"}}const ref=doc(playerDb,"tteokRunScoresV3",p.id);const existing=await getDocFromServer(ref);if(existing.exists()){const d=existing.data();if(d.uid!==uid||["score","seed","ticks","distance","items","character","upgrade","actions"].some(k=>d[k]!==p[k]))throw {code:"record-conflict"}}else{const sessionRef=doc(playerDb,"tteokRunSessionsV3",uid),sessionSnap=await getDocFromServer(sessionRef),session=sessionSnap.data();if(!sessionSnap.exists()||session.uid!==uid||session.runId!==p.id||session.seed!==p.seed||session.character!==p.character||session.upgrade!==p.upgrade||session.used!==false)throw {code:"session-conflict"};if(player?.uid!==uid||playerAuth.currentUser?.uid!==uid||!playerCan())throw {code:"auth/network-request-failed"};const batch=writeBatch(playerDb);batch.update(sessionRef,{used:true});batch.set(ref,{uid,name:playerProfile.name,score:p.score,ticks:p.ticks,distance:p.distance,items:p.items,seed:p.seed,character:p.character,upgrade:p.upgrade,actions:p.actions,createdAt:serverTimestamp()});await batch.commit()}const earned=await awardGrowthRun(p,uid);removePending(uid,p.id);reportSave(p,true,earned>0?"랭킹 자동 저장 완료 · 떡국떡 +"+earned:"랭킹 자동 저장 완료");refreshReview()}catch(e){const code=e.code||"unknown";saveErrors.set(uid,code);if(["invalid-replay","record-conflict","session-conflict","permission-denied"].includes(code))archiveReview({...p,name:p.name||playerProfile?.name||"",reason:"랭킹 저장 실패: "+code});let persisted=false;try{persisted=JSON.parse(localStorage.getItem(pendingKey(uid))||"null")?.id===p.id}catch(_){}reportSave(p,false,"자동 저장 실패 · "+code+" · "+(persisted?"기록 임시 보관 완료. 저장 재시도 가능.":"현재 페이지에 기록을 보관 중입니다. 페이지를 닫지 말고 재시도하세요."))}finally{saveInFlight=false;rankBusy=false;syncArcade()}}
 document.addEventListener("brothers-run-submit",e=>{if(previewRequested)return;const game=window.BrothersArcade,res=game?.getResult();if(!res?.eligible||res.id!==e.detail?.id||!gameUid||!game.verify(res)){if(res)game.complete(false,"기록 검증 실패",res.id);return}const p={...res,uid:gameUid,name:gameName};const persisted=storePending(p);refreshReview();if(!playerCan()||player.uid!==gameUid||!rankConnected){game.complete(false,persisted?"연결 대기 · 기록 보관 완료. 재연결 시 자동 저장합니다.":"연결 대기 · 이 화면을 유지하고 저장을 재시도하세요.",res.id)}flushRunSave()});
 window.addEventListener("online",()=>{if(player?.uid)saveErrors.delete(player.uid);flushRunSave()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&player?.uid){const code=saveErrors.get(player.uid);if(["unavailable","deadline-exceeded","auth/network-request-failed"].includes(code))saveErrors.delete(player.uid);flushRunSave()}});

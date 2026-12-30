@@ -431,20 +431,22 @@ body{background:#101025}main{max-width:1140px;margin:auto;padding:18px}.preview-
 <div class="simple-fever-note"><b>피버 · 8초</b><span>재료가 화면 가득 5줄로 등장합니다. 점프하지 않아도 가까이 지나가면 자동으로 획득합니다.</span></div>
 </section>
 </main></div></dialog></section></main>
-<script src="tteokrun-engine-v2.js"></script><script src="tteokrun-engine-v3.js"></script><script src="tteokrun-engine-v4.js"></script><script src="tteokrun-preview-v5.js?r=3"></script><script src="tteokrun-preview-v6.js?r=4"></script><script src="tteokrun-preview-v7.js?r=5"></script><script src="tteokrun-preview-v8.js?r=6"></script><script src="tteokrun-preview-v9.js?r=7"></script><script src="tteokrun-preview-v10.js?r=8"></script><script src="tteokrun-preview-v11.js?r=9"></script><script src="tteokrun-preview-v12.js?r=10"></script><script src="tteokrun-preview-v13.js?r=11"></script><script src="tteokrun-preview-v14.js?r=12"></script><script src="tteokrun-preview-v15.js?r=13"></script><script src="tteokrun-preview-v16.js?r=15"></script><script src="tteokrun-preview-v17.js?r=1"></script><script src="tteokrun-preview-v18.js?r=2"></script><script src="tteokrun-preview-v19.js?r=3"></script><script src="tteokrun-preview-v20.js?r=4"></script><script src="tteokrun-preview-v21.js?r=5"></script>
-<script src="tteokrun-preview-v22.js?r=1"></script>
-<script src="tteokrun-preview-v23.js?r=1"></script>
-<script src="tteokrun-preview-v24.js?r=1"></script>
-<script src="tteokrun-preview-v25.js?r=4"></script><script src="tteokrun-preview-v26.js?r=1"></script>
+
+
+
+
+<script src="tteokrun-preview-v26.js?r=1"></script>
+<script src="tteokrun-replay-compat.js?r=1"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {initializeAuth,browserSessionPersistence,onAuthStateChanged,getIdToken} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {initializeAuth,browserSessionPersistence,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {getFirestore,doc,getDocFromServer,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const ADMIN="KUymziijFUdIwOPbHAOCGzCCSyK2",app=initializeApp({apiKey:"AIzaSyB1DjLBV6B6na0lm01NnrdBJugv1fJfoyU",authDomain:"brothers-night.firebaseapp.com",projectId:"brothers-night",storageBucket:"brothers-night.firebasestorage.app",messagingSenderId:"69802927975",appId:"1:69802927975:web:07cd0d3dc7aed0487bb1c2"},"admin-console"),auth=initializeAuth(app,{persistence:browserSessionPersistence}),db=getFirestore(app);
 let previewAuthorized=false,epoch=0,initialized=false;
 const blankProfile=()=>({balance:0,levels:{tteok:1,mandu:1,jidan:1},receipts:[]});let profile=blankProfile(),profileMode='local',profileKey='',profileRef=null;
 function cleanProfile(p){const out=blankProfile();out.balance=Number.isSafeInteger(p?.balance)?Math.max(0,Math.min(100000000,p.balance)):0;for(const k of Object.keys(out.levels)){const n=p?.levels?.[k];out.levels[k]=Number.isInteger(n)?Math.max(1,Math.min(30,n)):1}out.receipts=Array.isArray(p?.receipts)?p.receipts.filter(x=>typeof x==='string').slice(-100):[];return out}
-async function loadProfile(uid){profileKey='br-preview-v070:'+uid;profileRef=doc(db,'tteokRunGrowthPreview',uid);try{const s=await getDocFromServer(profileRef);profile=cleanProfile(s.exists()?s.data():null);profileMode='cloud'}catch(_){profileMode='local';try{profile=cleanProfile(JSON.parse(localStorage.getItem(profileKey)||'null'))}catch(_){profile=blankProfile()}}}
+function prepareLocalProfile(uid){profileKey='br-preview-v070:'+uid;profileRef=doc(db,'tteokRunGrowthPreview',uid);profileMode='local';try{profile=cleanProfile(JSON.parse(localStorage.getItem(profileKey)||'null'))}catch(_){profile=blankProfile()}}
+async function loadProfile(uid,token){const ref=profileRef;try{const s=await getDocFromServer(ref);if(token!==epoch||auth.currentUser?.uid!==uid)return;profile=cleanProfile(s.exists()?s.data():null);profileMode='cloud'}catch(_){if(token!==epoch||auth.currentUser?.uid!==uid)return;profileMode='local'}if(token===epoch&&auth.currentUser?.uid===uid)window.BrothersArcade?.refreshProfile()}
 async function changeProfile(fn){if(profileMode==='cloud'){profile=await runTransaction(db,async tx=>{const snap=await tx.get(profileRef),p=cleanProfile(snap.exists()?snap.data():null);fn(p);tx.set(profileRef,{...p,updatedAt:serverTimestamp()});return p})}else{const p=cleanProfile(JSON.parse(localStorage.getItem(profileKey)||'null'));fn(p);localStorage.setItem(profileKey,JSON.stringify(p));profile=p}return profile}
 const gate=document.getElementById("previewGate"),arcade=document.getElementById("arcade");
 function setAccess(ok,msg){previewAuthorized=ok;document.body.classList.toggle("maintenance-active",!ok);document.body.classList.toggle("admin-preview",ok);arcade.hidden=!ok;gate.hidden=ok;gate.textContent=msg;if(!ok){const a=document.createElement("a");a.href="admin.html";a.textContent=" 관리자 콘솔로 돌아가기";gate.append(a)}else{document.getElementById("arcPractice").disabled=false;document.getElementById("arcPractice").textContent="신규 패치 테스트 PLAY"}}
@@ -603,5 +605,13 @@ reset();
 })();
 
 }
-onAuthStateChanged(auth,async u=>{const current=++epoch;setAccess(false,"관리자 권한 확인 중…");if(!u||u.uid!==ADMIN){setAccess(false,"관리자 콘솔에 로그인한 뒤 같은 탭에서 테스트 화면을 열어주세요.");return}try{await getIdToken(u,true);await getDocFromServer(doc(db,"tteokRunSessionsV2",ADMIN));if(current!==epoch||auth.currentUser?.uid!==ADMIN)return;await loadProfile(u.uid);if(current!==epoch||auth.currentUser?.uid!==ADMIN)return;initGame();setAccess(true,"관리자 인증 완료");window.BrothersMusic?.retry()}catch(e){if(current===epoch)setAccess(false,"관리자 서버 권한 확인 또는 게임 초기화 실패 ("+(e.code||e.message||"연결 오류")+")")}},()=>{++epoch;setAccess(false,"관리자 인증 연결 실패")});
+onAuthStateChanged(auth,u=>{
+ const current=++epoch;setAccess(false,"관리자 권한 확인 중…");
+ if(!u||u.uid!==ADMIN){setAccess(false,"관리자 콘솔에 로그인한 뒤 같은 탭에서 테스트 화면을 열어주세요.");return}
+ if(current!==epoch||auth.currentUser?.uid!==ADMIN)return;
+ prepareLocalProfile(u.uid);
+ try{initGame();setAccess(true,"관리자 인증 완료 · 테스트 화면 초기화")}catch(e){setAccess(false,"게임 초기화 실패 ("+(e.code||e.message||"연결 오류")+")");return}
+ void loadProfile(u.uid,current);
+ window.BrothersMusic?.retry();
+},()=>{++epoch;setAccess(false,"관리자 인증 연결 실패")});
 </script></body></html>
