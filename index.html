@@ -502,7 +502,7 @@ function error(id,e){status(id,"처리 실패: "+(e.code||"연결 오류")+" · 
 function saved(v){$("rsvpButtonText").textContent=v?"신청 내용 수정":"참여 신청 확정";$("cancelRsvp").hidden=!v}
 function apply(){const blocked=previewRequested?!previewAuthorized:maintenance;document.body.classList.toggle("maintenance-active",blocked);document.body.classList.toggle("admin-preview",previewRequested&&previewAuthorized);$("maintenanceScreen").hidden=!blocked;if(blocked)$("bgm").pause();if(previewRequested){$("adminPreviewBanner").hidden=false;$("adminPreviewState").textContent=previewAuthorized?(maintenance?"외부 점검 중 · 관리자 전용 테스트":"정상 운영 중 · 관리자 전용 테스트")+" · 읽기 전용 / 테스트 점수 미등록":"관리자 인증 필요";$("previewGateStatus").hidden=previewAuthorized}enable()}
 $("admin").onclick=$("adminTop").onclick=()=>location.href="admin.html";$("maintenanceReload").onclick=()=>location.reload();
-onSnapshot(doc(db,"settings","site"),{includeMetadataChanges:true},snap=>{const was=maintenance;ready=!snap.metadata.fromCache;maintenance=snap.data()?.maintenance===true;$("maintenanceMessage").textContent=snap.data()?.message||"더 나은 행사 준비를 위해 사이트를 점검하고 있습니다.";apply();if(!previewRequested&&was&&!maintenance&&ready)location.reload()},e=>{ready=false;apply();error("rsvpStatus",e);error("chatStatus",e)});
+onSnapshot(doc(db,"settings","site"),{includeMetadataChanges:true},snap=>{const was=maintenance;ready=!snap.metadata.fromCache;maintenance=snap.data()?.maintenance===true;const rawMessage=snap.data()?.message||"더 나은 행사 준비를 위해 사이트를 점검하고 있습니다.",endMatch=/^\[\[END=(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})\]\]\n?/.exec(rawMessage);$("maintenanceMessage").textContent=endMatch?["점검 종료 예정: "+endMatch[1].replace("T"," "),rawMessage.slice(endMatch[0].length).trim()].filter(Boolean).join("\n\n"):rawMessage;apply();if(!previewRequested&&was&&!maintenance&&ready)location.reload()},e=>{ready=false;apply();error("rsvpStatus",e);error("chatStatus",e)});
 const colors=["#626a91","#82705a","#537f75","#87678b","#657d98","#98735c"];
 function colorFor(uid){let n=0;for(const c of String(uid))n=(n*31+c.charCodeAt(0))>>>0;return colors[n%colors.length]}
 function initial(name){return Array.from((name||"?").trim())[0]||"?"}
@@ -662,16 +662,13 @@ if(previewRequested){
  onAuthStateChanged(previewAuth,async u=>{
   const epoch=++previewEpoch;previewAuthorized=false;previewChatStop?.();previewChatStop=null;connectArcade(null);log.replaceChildren();apply();syncArcade();
   if(!u||u.uid!==ADMIN){$("previewGateStatus").textContent="관리자 콘솔에 로그인한 뒤 같은 탭에서 관리자 테스트를 여세요.";return}
-  try{
-   await getIdToken(u,true);
-   await getDocFromServer(doc(previewDb,"tteokRunSessionsV2",ADMIN));
-   if(epoch!==previewEpoch||previewAuth.currentUser?.uid!==ADMIN)return;
-   previewAuthorized=true;apply();syncArcade();connectArcade(u,previewDb);
-   status("rsvpStatus","관리자 점검 모드 · 신청 양식 확인 가능 / 실제 저장 차단");
-   status("chatStatus","관리자 점검 모드 · 읽기 전용 / 전송 차단");
-   status("arcFeedback","관리자 테스트 · 일반 랭킹에 기록되지 않습니다.");
-   previewChatStop=onSnapshot(query(collection(previewDb,"messages"),orderBy("createdAt","asc")),snap=>{if(epoch===previewEpoch&&previewAuthorized){render(snap,u.uid);status("chatStatus","관리자 읽기 전용 · 전송 차단")}},e=>{if(epoch===previewEpoch)error("chatStatus",e)});
-  }catch(e){if(epoch===previewEpoch){previewAuthorized=false;apply();$("previewGateStatus").textContent="관리자 서버 권한 확인 실패 · 콘솔에서 다시 로그인하세요. ("+(e.code||"연결 오류")+")"}}
+  if(epoch!==previewEpoch||previewAuth.currentUser?.uid!==ADMIN)return;
+  previewAuthorized=true;apply();syncArcade();
+  status("rsvpStatus","관리자 점검 모드 · 신청 양식 확인 가능 / 실제 저장 차단");
+  status("chatStatus","관리자 점검 모드 · 읽기 전용 / 전송 차단");
+  status("arcFeedback","관리자 테스트 · 일반 랭킹에 기록되지 않습니다.");
+  Promise.resolve().then(()=>connectArcade(u,previewDb)).catch(e=>status("arcFeedback","관리자 테스트 인증 완료 · 게임 데이터 연결 일부 실패 ("+(e.code||"연결 오류")+")"));
+  try{previewChatStop=onSnapshot(query(collection(previewDb,"messages"),orderBy("createdAt","asc")),snap=>{if(epoch===previewEpoch&&previewAuthorized){render(snap,u.uid);status("chatStatus","관리자 읽기 전용 · 전송 차단")}},e=>{if(epoch===previewEpoch)error("chatStatus",e)})}catch(e){error("chatStatus",e)}
  },()=>{++previewEpoch;previewChatStop?.();previewChatStop=null;connectArcade(null);log.replaceChildren();$("previewGateStatus").textContent="관리자 인증 연결 실패";previewAuthorized=false;apply();syncArcade()});
 }
 
