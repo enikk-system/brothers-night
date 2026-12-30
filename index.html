@@ -558,7 +558,7 @@ const colors=["#626a91","#82705a","#537f75","#87678b","#657d98","#98735c"];
 function colorFor(uid){let n=0;for(const c of String(uid))n=(n*31+c.charCodeAt(0))>>>0;return colors[n%colors.length]}
 function initial(name){return Array.from((name||"?").trim())[0]||"?"}
 function refreshChatProfile(){const name=nick.value.trim();$("myAvatar").textContent=initial(name);$("myAvatar").style.background=colorFor(user?.uid||name);try{localStorage.setItem("br-nickname",name)}catch(e){}}
-try{nick.value=localStorage.getItem("br-nickname")||""}catch(e){}nick.addEventListener("input",profile);refreshChatProfile();
+try{nick.value=localStorage.getItem("br-nickname")||""}catch(e){}nick.addEventListener("input",refreshChatProfile);refreshChatProfile();
 msg.addEventListener("input",()=>status("messageLength",msg.value.length+" / 500"));
 msg.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(canUse()&&chatReady&&!sending)cf.requestSubmit()}});
 function bottom(){log.scrollTop=log.scrollHeight;$("jumpLatest").hidden=true}
