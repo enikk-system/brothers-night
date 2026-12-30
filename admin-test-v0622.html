@@ -452,10 +452,10 @@ const gate=document.getElementById("previewGate"),arcade=document.getElementById
 function setAccess(ok,msg){previewAuthorized=ok;document.body.classList.toggle("maintenance-active",!ok);document.body.classList.toggle("admin-preview",ok);arcade.hidden=!ok;gate.hidden=ok;gate.textContent=msg;if(!ok){const a=document.createElement("a");a.href="admin.html";a.textContent=" 관리자 콘솔로 돌아가기";gate.append(a)}else{document.getElementById("arcPractice").disabled=false;document.getElementById("arcPractice").textContent="신규 패치 테스트 PLAY"}}
 function initGame(){if(initialized)return;initialized=true;const audio=document.getElementById('bgm'),vol=document.getElementById('volume'),mute=document.getElementById('audioMute'),audioStatus=document.getElementById('audioStatus'),gameAudio=document.getElementById('runBgm'),gameVol=document.getElementById('runBgmVolume'),gameMute=document.getElementById('runBgmMute'),gameStatus=document.getElementById('runBgmStatus'),gameState=document.getElementById('runBgmState');
 audio.volume=.35;audio.muted=mute.checked;
-try{gameMute.checked=localStorage.getItem("br-run-bgm-muted")==="1";const stored=localStorage.getItem("br-run-bgm-volume");if(stored!==null&&Number.isFinite(Number(stored)))gameVol.value=String(Math.max(0,Math.min(1,Number(stored))))}catch(_){}
+try{gameMute.checked=localStorage.getItem("br-admin-preview-bgm-muted")==="1";const stored=localStorage.getItem("br-admin-preview-bgm-volume");if(stored!==null&&Number.isFinite(Number(stored)))gameVol.value=String(Math.max(0,Math.min(1,Number(stored))))}catch(_){}
 let musicMode="site",musicTimer=0,musicEpoch=0,pageGone=false;
 const tryingMusic=new Set(),blockedMusic=()=>pageGone||document.body.classList.contains("maintenance-active");
-function gameSettings(){gameAudio.muted=gameMute.checked;gameAudio.volume=Math.max(0,Math.min(1,Number(gameVol.value)||0));gameStatus.textContent=gameMute.checked?"OFF":Math.round(gameAudio.volume*100)+"%";try{localStorage.setItem("br-run-bgm-muted",gameMute.checked?"1":"0");localStorage.setItem("br-run-bgm-volume",String(gameAudio.volume))}catch(_){}}
+function gameSettings(){gameAudio.muted=gameMute.checked;gameAudio.volume=Math.max(0,Math.min(1,Number(gameVol.value)||0));gameStatus.textContent=gameMute.checked?"OFF":Math.round(gameAudio.volume*100)+"%";try{localStorage.setItem("br-admin-preview-bgm-muted",gameMute.checked?"1":"0");localStorage.setItem("br-admin-preview-bgm-volume",String(gameAudio.volume))}catch(_){}}
 gameMute.onchange=()=>{gameSettings();syncMusic()};gameVol.oninput=gameSettings;gameSettings();
 function allowedMusic(el){return !blockedMusic()&&(el===audio?musicMode==="site":musicMode==="game")}
 function safePause(el){try{el.pause()}catch(_){}}
@@ -610,7 +610,8 @@ onAuthStateChanged(auth,u=>{
  if(!u||u.uid!==ADMIN){setAccess(false,"관리자 콘솔에 로그인한 뒤 같은 탭에서 테스트 화면을 열어주세요.");return}
  if(current!==epoch||auth.currentUser?.uid!==ADMIN)return;
  prepareLocalProfile(u.uid);
- try{initGame();setAccess(true,"관리자 인증 완료 · 테스트 화면 초기화")}catch(e){setAccess(false,"게임 초기화 실패 ("+(e.code||e.message||"연결 오류")+")");return}
+ setAccess(true,"관리자 인증 완료 · 테스트 화면 초기화");
+ try{initGame()}catch(e){setAccess(false,"게임 초기화 실패 ("+(e.code||e.message||"연결 오류")+")");return}
  void loadProfile(u.uid,current);
  window.BrothersMusic?.retry();
 },()=>{++epoch;setAccess(false,"관리자 인증 연결 실패")});
