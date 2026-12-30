@@ -495,12 +495,63 @@ const app=initializeApp({apiKey:"AIzaSyB1DjLBV6B6na0lm01NnrdBJugv1fJfoyU",authDo
 const previewRequested=new URLSearchParams(location.search).get("adminPreview")==="1";
 let previewAuthorized=!previewRequested,previewDb=null,previewAuth=null,previewEpoch=0,previewChatStop=null;
 let user=null,stop=null,generation=0,maintenance=false,ready=false,rsvpReady=false,chatReady=false,sending=false,saving=false,rendered=0;
-if(previewRequested){document.body.classList.add("maintenance-active");$("maintenanceScreen").hidden=false;$("previewGateStatus").hidden=false;$("previewGateStatus").textContent="관리자 권한 확인 중…";$("adminPreviewBanner").hidden=false}
+if(previewRequested){
+ document.body.classList.add("maintenance-active");$("maintenanceScreen").hidden=false;$("previewGateStatus").hidden=false;$("previewGateStatus").textContent="관리자 인증 초기화 중…";$("adminPreviewBanner").hidden=false;$("previewLoginForm").hidden=false;
+ window.addEventListener("error",e=>{const m=e.message||"알 수 없는 스크립트 오류";$("previewGateStatus").hidden=false;$("previewGateStatus").textContent="운영 미리보기 스크립트 오류: "+m+" ("+(e.filename?.split("/").pop()||"index.html")+":"+e.lineno+")";$("adminPreviewState").textContent="미리보기 초기화 오류";$("previewLoginForm").hidden=false});
+ window.addEventListener("unhandledrejection",e=>{const r=e.reason,m=r?.message||r?.code||String(r||"알 수 없는 비동기 오류");$("previewGateStatus").hidden=false;$("previewGateStatus").textContent="운영 미리보기 비동기 오류: "+m;$("adminPreviewState").textContent="미리보기 연결 오류";$("previewLoginForm").hidden=false});
+}
 const status=(id,s)=>$(id).textContent=s,canUse=()=>!previewRequested&&!!user&&ready&&!maintenance;
 function enable(){rf.querySelector('button[type=submit]').disabled=!canUse()||!rsvpReady||saving;$("cancelRsvp").disabled=!canUse()||!rsvpReady||saving;cf.querySelector('button[type=submit]').disabled=!canUse()||!chatReady||sending}
 function error(id,e){status(id,"처리 실패: "+(e.code||"연결 오류")+" · 다시 시도해 주세요.")}
 function saved(v){$("rsvpButtonText").textContent=v?"신청 내용 수정":"참여 신청 확정";$("cancelRsvp").hidden=!v}
 function apply(){const blocked=previewRequested?!previewAuthorized:maintenance;document.body.classList.toggle("maintenance-active",blocked);document.body.classList.toggle("admin-preview",previewRequested&&previewAuthorized);$("maintenanceScreen").hidden=!blocked;if(blocked)$("bgm").pause();if(previewRequested){$("adminPreviewBanner").hidden=false;$("adminPreviewState").textContent=previewAuthorized?(maintenance?"외부 점검 중 · 관리자 전용 테스트":"정상 운영 중 · 관리자 전용 테스트")+" · 읽기 전용 / 테스트 점수 미등록":"관리자 인증 필요";$("previewGateStatus").hidden=previewAuthorized}enable()}
+let previewUiReady=false,previewAuthStateKnown=false,previewPendingUser=null;
+function activateAdminPreview(u){
+ const epoch=++previewEpoch;previewAuthorized=false;previewChatStop?.();previewChatStop=null;connectArcade(null);log.replaceChildren();apply();syncArcade();
+ if(!u||u.uid!==ADMIN){
+  $("previewGateStatus").textContent=u?"관리자 권한이 없는 계정입니다. 관리자 계정으로 로그인하세요.":"관리자 로그인 세션이 없습니다. 아래에서 관리자 계정으로 로그인하세요.";
+  $("adminPreviewState").textContent="관리자 인증 필요";$("previewLoginForm").hidden=false;
+  if(u&&u.uid!==ADMIN)signOut(previewAuth).catch(()=>{});
+  return
+ }
+ $("previewLoginForm").hidden=true;
+ if(epoch!==previewEpoch||previewAuth.currentUser?.uid!==ADMIN)return;
+ previewAuthorized=true;apply();syncArcade();
+ status("rsvpStatus","관리자 점검 모드 · 신청 양식 확인 가능 / 실제 저장 차단");
+ status("chatStatus","관리자 점검 모드 · 읽기 전용 / 전송 차단");
+ status("arcFeedback","관리자 테스트 · 일반 랭킹에 기록되지 않습니다.");
+ Promise.resolve().then(()=>connectArcade(u,previewDb)).catch(e=>status("arcFeedback","관리자 테스트 인증 완료 · 게임 데이터 연결 일부 실패 ("+(e.code||"연결 오류")+")"));
+ try{previewChatStop=onSnapshot(query(collection(previewDb,"messages"),orderBy("createdAt","asc")),snap=>{if(epoch===previewEpoch&&previewAuthorized){render(snap,u.uid);status("chatStatus","관리자 읽기 전용 · 전송 차단")}},e=>{if(epoch===previewEpoch)error("chatStatus",e)})}catch(e){error("chatStatus",e)}
+}
+function receivePreviewAuth(u){previewAuthStateKnown=true;previewPendingUser=u;if(previewUiReady)activateAdminPreview(u)}
+if(previewRequested){
+ try{
+  const adminApp=initializeApp(app.options,"admin-console");
+  try{previewAuth=initializeAuth(adminApp,{persistence:browserSessionPersistence})}
+  catch(e){if(e.code==="auth/already-initialized")previewAuth=getAuth(adminApp);else throw e}
+  previewDb=getFirestore(adminApp);
+  const loginForm=$("previewLoginForm"),loginStatus=$("previewLoginStatus");
+  loginForm.addEventListener("submit",async e=>{
+   e.preventDefault();const submit=loginForm.querySelector('button[type="submit"]'),data=new FormData(loginForm);
+   submit.disabled=true;loginStatus.textContent="관리자 인증 중…";
+   try{
+    const credential=await signInWithEmailAndPassword(previewAuth,String(data.get("email")||"").trim(),String(data.get("password")||""));
+    if(credential.user.uid!==ADMIN){await signOut(previewAuth);loginStatus.textContent="관리자 권한이 없는 계정입니다.";return}
+    loginForm.reset();loginStatus.textContent="인증 완료 · 운영 버전을 불러옵니다.";
+   }catch(e){loginStatus.textContent="로그인 실패: "+(e.code||"인증 오류")}
+   finally{submit.disabled=false}
+  });
+  onAuthStateChanged(previewAuth,receivePreviewAuth,e=>{
+   previewAuthStateKnown=true;previewPendingUser=null;
+   $("previewGateStatus").hidden=false;$("previewGateStatus").textContent="관리자 인증 연결 실패 · "+(e.code||e.message||"인증 오류");
+   $("adminPreviewState").textContent="관리자 인증 실패";$("previewLoginForm").hidden=false
+  });
+  setTimeout(()=>{if(!previewAuthStateKnown){$("previewGateStatus").hidden=false;$("previewGateStatus").textContent="관리자 인증 응답 지연 · 아래에서 관리자 계정으로 직접 로그인할 수 있습니다.";$("adminPreviewState").textContent="관리자 로그인 필요";$("previewLoginForm").hidden=false}},8000);
+ }catch(e){
+  $("previewGateStatus").hidden=false;$("previewGateStatus").textContent="관리자 인증 초기화 실패 · "+(e.code||e.message||"초기화 오류");
+  $("adminPreviewState").textContent="관리자 인증 초기화 실패";$("previewLoginForm").hidden=false
+ }
+}
 $("admin").onclick=$("adminTop").onclick=()=>location.href="admin.html";$("maintenanceReload").onclick=()=>location.reload();
 onSnapshot(doc(db,"settings","site"),{includeMetadataChanges:true},snap=>{const was=maintenance;ready=!snap.metadata.fromCache;maintenance=snap.data()?.maintenance===true;const rawMessage=snap.data()?.message||"더 나은 행사 준비를 위해 사이트를 점검하고 있습니다.",endMatch=/^\[\[END=(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})\]\]\n?/.exec(rawMessage);$("maintenanceMessage").textContent=endMatch?["점검 종료 예정: "+endMatch[1].replace("T"," "),rawMessage.slice(endMatch[0].length).trim()].filter(Boolean).join("\n\n"):rawMessage;apply();if(!previewRequested&&was&&!maintenance&&ready)location.reload()},e=>{ready=false;apply();error("rsvpStatus",e);error("chatStatus",e)});
 const colors=["#626a91","#82705a","#537f75","#87678b","#657d98","#98735c"];
@@ -656,56 +707,6 @@ window.addEventListener("online",()=>{if(player?.uid)saveErrors.delete(player.ui
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&player?.uid){const code=saveErrors.get(player.uid);if(["unavailable","deadline-exceeded","auth/network-request-failed"].includes(code))saveErrors.delete(player.uid);flushRunSave()}});
 window.addEventListener("beforeunload",e=>{if(player?.uid&&readPending(player.uid)){let stored=false;try{stored=JSON.parse(localStorage.getItem(pendingKey(player.uid))||"null")?.id===readPending(player.uid).id}catch(_){}if(!stored){e.preventDefault();e.returnValue=""}}});
 
-if(previewRequested){
- try{
-  const adminApp=initializeApp(app.options,"admin-console");
-  previewAuth=initializeAuth(adminApp,{persistence:browserSessionPersistence});previewDb=getFirestore(adminApp);
-  const loginForm=$("previewLoginForm"),loginStatus=$("previewLoginStatus");
-  loginForm.addEventListener("submit",async e=>{
-   e.preventDefault();const submit=loginForm.querySelector('button[type="submit"]'),data=new FormData(loginForm);
-   submit.disabled=true;loginStatus.textContent="관리자 인증 중…";
-   try{
-    const credential=await signInWithEmailAndPassword(previewAuth,String(data.get("email")||"").trim(),String(data.get("password")||""));
-    if(credential.user.uid!==ADMIN){await signOut(previewAuth);loginStatus.textContent="관리자 권한이 없는 계정입니다.";return}
-    loginForm.reset();loginStatus.textContent="인증 완료 · 운영 버전을 불러옵니다.";
-   }catch(e){loginStatus.textContent="로그인 실패: "+(e.code||"인증 오류")}
-   finally{submit.disabled=false}
-  });
-  let authStateResolved=false;
-  const authWait=setTimeout(()=>{
-   if(!authStateResolved&&previewRequested){
-    $("previewGateStatus").textContent="기존 로그인 세션 확인이 지연되고 있습니다. 아래에서 관리자 계정으로 직접 로그인할 수 있습니다.";
-    $("adminPreviewState").textContent="관리자 로그인 필요";
-    loginForm.hidden=false;
-   }
-  },8000);
-  onAuthStateChanged(previewAuth,u=>{
-   authStateResolved=true;clearTimeout(authWait);
-   const epoch=++previewEpoch;previewAuthorized=false;previewChatStop?.();previewChatStop=null;connectArcade(null);log.replaceChildren();apply();syncArcade();
-   if(!u||u.uid!==ADMIN){
-    $("previewGateStatus").textContent=u?"관리자 권한이 없는 계정입니다. 관리자 계정으로 로그인하세요.":"관리자 로그인 세션이 확인되지 않았습니다. 아래에서 관리자 계정으로 로그인하세요.";
-    $("adminPreviewState").textContent="관리자 인증 필요";loginForm.hidden=false;
-    if(u&&u.uid!==ADMIN)signOut(previewAuth).catch(()=>{});
-    return
-   }
-   loginForm.hidden=true;
-   if(epoch!==previewEpoch||previewAuth.currentUser?.uid!==ADMIN)return;
-   previewAuthorized=true;apply();syncArcade();
-   status("rsvpStatus","관리자 점검 모드 · 신청 양식 확인 가능 / 실제 저장 차단");
-   status("chatStatus","관리자 점검 모드 · 읽기 전용 / 전송 차단");
-   status("arcFeedback","관리자 테스트 · 일반 랭킹에 기록되지 않습니다.");
-   Promise.resolve().then(()=>connectArcade(u,previewDb)).catch(e=>status("arcFeedback","관리자 테스트 인증 완료 · 게임 데이터 연결 일부 실패 ("+(e.code||"연결 오류")+")"));
-   try{previewChatStop=onSnapshot(query(collection(previewDb,"messages"),orderBy("createdAt","asc")),snap=>{if(epoch===previewEpoch&&previewAuthorized){render(snap,u.uid);status("chatStatus","관리자 읽기 전용 · 전송 차단")}},e=>{if(epoch===previewEpoch)error("chatStatus",e)})}catch(e){error("chatStatus",e)}
-  },e=>{
-   authStateResolved=true;clearTimeout(authWait);++previewEpoch;previewChatStop?.();previewChatStop=null;connectArcade(null);log.replaceChildren();
-   $("previewGateStatus").textContent="관리자 인증 연결 실패 · "+(e.code||e.message||"인증 오류");$("adminPreviewState").textContent="관리자 인증 실패";loginForm.hidden=false;previewAuthorized=false;apply();syncArcade()
-  });
- }catch(e){
-  $("previewGateStatus").textContent="관리자 인증 초기화 실패 · "+(e.code||e.message||"초기화 오류");
-  $("adminPreviewState").textContent="관리자 인증 초기화 실패";$("previewLoginForm").hidden=false;
-  previewAuthorized=false;apply();syncArcade()
- }
-}
 
 function initGame(){if(initialized)return;initialized=true;const audio=document.getElementById('bgm'),vol=document.getElementById('volume'),mute=document.getElementById('audioMute'),audioStatus=document.getElementById('audioStatus'),gameAudio=document.getElementById('runBgm'),gameVol=document.getElementById('runBgmVolume'),gameMute=document.getElementById('runBgmMute'),gameStatus=document.getElementById('runBgmStatus'),gameState=document.getElementById('runBgmState');
 audio.volume=.35;audio.muted=mute.checked;
@@ -863,6 +864,7 @@ reset();
 
 }
 
+if(previewRequested){previewUiReady=true;if(previewAuthStateKnown)activateAdminPreview(previewPendingUser)}
 initGame();
 </script><script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" integrity="sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj" crossorigin="anonymous"></script><script>
 (function(){const url="https://enikk-system.github.io/brothers-night/",image="https://enikk-system.github.io/brothers-night/brothers-night-share.png",share=document.getElementById("kakaoShare"),copy=document.getElementById("copyInvite"),status=document.getElementById("shareStatus");const link=u=>({mobileWebUrl:u,webUrl:u});try{if(!window.Kakao)throw Error("SDK unavailable");if(!Kakao.isInitialized())Kakao.init("af5af65167927d5987b22257f8526736");share.disabled=!Kakao.isInitialized();}catch(e){status.textContent="카카오톡 공유 연결 실패 · 링크 복사를 이용해 주세요."}share.addEventListener("click",()=>{try{Kakao.Share.sendDefault({objectType:"feed",content:{title:"제 4회 형제모임 | 2026 형제들의 밤",description:"올해의 마지막 밤, 새해의 첫 아침을 함께.\n12월 31일 오후 9시 · 대구팔공로교회",imageUrl:image,imageWidth:600,imageHeight:315,link:link(url)},buttons:[{title:"공식 초대장 열기",link:link(url)},{title:"참여 신청하기",link:link(url+"#rsvp")}]});}catch(e){status.textContent="공유 실행 실패 · 링크 복사를 이용해 주세요."}});copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(url);status.textContent="초대장 링크를 복사했습니다."}catch(e){window.prompt("초대장 링크를 복사하세요.",url)}});})();
