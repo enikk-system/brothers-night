@@ -27,10 +27,10 @@ jobs:
           import re
 
           html = Path("index.html").read_text(encoding="utf-8")
-          blocks = re.findall(r"<script\\b([^>]*)>([\\s\\S]*?)</script\\s*>", html, re.I)
+          blocks = re.findall(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", html, re.I)
           count = 0
           for attrs, body in blocks:
-              if re.search(r"\\bsrc\\s*=", attrs, re.I):
+              if re.search(r"\bsrc\s*=", attrs, re.I):
                   continue
               path = Path(f"/tmp/inline-{count}.mjs")
               path.write_text(body, encoding="utf-8")
