@@ -489,7 +489,7 @@ syncMusic();const rf=document.getElementById('rsvpForm'),partial=document.getEle
 (()=>{const d=document.getElementById("playerDialog"),s=document.getElementById("playerStatus");function fallback(e){if(window.RunAuthHandlersReady)return;e.preventDefault();if(!d.open&&typeof d.showModal==="function")d.showModal();s.dataset.state="error";s.textContent="인증 시스템이 아직 연결되지 않았습니다. 페이지를 새로고침하고 네트워크 연결을 확인하세요."}for(const id of ["playerOpen","arcStart","playerLogin","playerRegister","playerReset"])document.getElementById(id)?.addEventListener("click",fallback);document.getElementById("playerAuthForm")?.addEventListener("submit",fallback);for(const id of ["playerClose","playerContinue"])document.getElementById(id)?.addEventListener("click",()=>{if(!window.RunAuthHandlersReady&&d.open)d.close()});setTimeout(()=>{if(!window.RunAuthHandlersReady){s.dataset.state="error";s.textContent="인증 모듈 로딩 실패 또는 연결 지연. 새로고침 후 재시도하세요."}},12000)})();
 </script><script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {getAuth,initializeAuth,browserSessionPersistence,onAuthStateChanged,signInAnonymously,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,signOut,reload,getIdToken} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {getAuth,onAuthStateChanged,signInAnonymously,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,signOut,reload,getIdToken} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {getFirestore,collection,doc,addDoc,setDoc,deleteDoc,getDoc,getDocFromServer,onSnapshot,query,orderBy,writeBatch,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyB1DjLBV6B6na0lm01NnrdBJugv1fJfoyU",authDomain:"brothers-night.firebaseapp.com",projectId:"brothers-night",storageBucket:"brothers-night.firebasestorage.app",messagingSenderId:"69802927975",appId:"1:69802927975:web:07cd0d3dc7aed0487bb1c2"}),auth=getAuth(app),db=getFirestore(app),ADMIN="KUymziijFUdIwOPbHAOCGzCCSyK2",$=id=>document.getElementById(id),rf=$("rsvpForm"),cf=$("chatForm"),log=$("chatlog"),nick=cf.elements.name,msg=cf.elements.message;
 const previewRequested=new URLSearchParams(location.search).get("adminPreview")==="1";
@@ -657,19 +657,36 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&player?.u
 window.addEventListener("beforeunload",e=>{if(player?.uid&&readPending(player.uid)){let stored=false;try{stored=JSON.parse(localStorage.getItem(pendingKey(player.uid))||"null")?.id===readPending(player.uid).id}catch(_){}if(!stored){e.preventDefault();e.returnValue=""}}});
 
 if(previewRequested){
- const adminApp=initializeApp(app.options,"admin-console");
- previewAuth=initializeAuth(adminApp,{persistence:browserSessionPersistence});previewDb=getFirestore(adminApp);
- onAuthStateChanged(previewAuth,async u=>{
-  const epoch=++previewEpoch;previewAuthorized=false;previewChatStop?.();previewChatStop=null;connectArcade(null);log.replaceChildren();apply();syncArcade();
-  if(!u||u.uid!==ADMIN){$("previewGateStatus").textContent="관리자 콘솔에 로그인한 뒤 같은 탭에서 관리자 테스트를 여세요.";return}
-  if(epoch!==previewEpoch||previewAuth.currentUser?.uid!==ADMIN)return;
-  previewAuthorized=true;apply();syncArcade();
-  status("rsvpStatus","관리자 점검 모드 · 신청 양식 확인 가능 / 실제 저장 차단");
-  status("chatStatus","관리자 점검 모드 · 읽기 전용 / 전송 차단");
-  status("arcFeedback","관리자 테스트 · 일반 랭킹에 기록되지 않습니다.");
-  Promise.resolve().then(()=>connectArcade(u,previewDb)).catch(e=>status("arcFeedback","관리자 테스트 인증 완료 · 게임 데이터 연결 일부 실패 ("+(e.code||"연결 오류")+")"));
-  try{previewChatStop=onSnapshot(query(collection(previewDb,"messages"),orderBy("createdAt","asc")),snap=>{if(epoch===previewEpoch&&previewAuthorized){render(snap,u.uid);status("chatStatus","관리자 읽기 전용 · 전송 차단")}},e=>{if(epoch===previewEpoch)error("chatStatus",e)})}catch(e){error("chatStatus",e)}
- },()=>{++previewEpoch;previewChatStop?.();previewChatStop=null;connectArcade(null);log.replaceChildren();$("previewGateStatus").textContent="관리자 인증 연결 실패";previewAuthorized=false;apply();syncArcade()});
+ try{
+  const adminApp=initializeApp(app.options,"admin-console");
+  previewAuth=getAuth(adminApp);previewDb=getFirestore(adminApp);
+  let authStateResolved=false;
+  const authWait=setTimeout(()=>{
+   if(!authStateResolved&&previewRequested){
+    $("previewGateStatus").textContent="관리자 인증 응답 지연 · 관리자 콘솔에서 로그아웃 후 다시 로그인해 주세요.";
+    status("adminPreviewState","관리자 인증 응답 지연");
+   }
+  },8000);
+  onAuthStateChanged(previewAuth,u=>{
+   authStateResolved=true;clearTimeout(authWait);
+   const epoch=++previewEpoch;previewAuthorized=false;previewChatStop?.();previewChatStop=null;connectArcade(null);log.replaceChildren();apply();syncArcade();
+   if(!u||u.uid!==ADMIN){$("previewGateStatus").textContent="관리자 콘솔 로그인 세션을 확인하지 못했습니다. 관리자 페이지에서 다시 로그인해 주세요.";return}
+   if(epoch!==previewEpoch||previewAuth.currentUser?.uid!==ADMIN)return;
+   previewAuthorized=true;apply();syncArcade();
+   status("rsvpStatus","관리자 점검 모드 · 신청 양식 확인 가능 / 실제 저장 차단");
+   status("chatStatus","관리자 점검 모드 · 읽기 전용 / 전송 차단");
+   status("arcFeedback","관리자 테스트 · 일반 랭킹에 기록되지 않습니다.");
+   Promise.resolve().then(()=>connectArcade(u,previewDb)).catch(e=>status("arcFeedback","관리자 테스트 인증 완료 · 게임 데이터 연결 일부 실패 ("+(e.code||"연결 오류")+")"));
+   try{previewChatStop=onSnapshot(query(collection(previewDb,"messages"),orderBy("createdAt","asc")),snap=>{if(epoch===previewEpoch&&previewAuthorized){render(snap,u.uid);status("chatStatus","관리자 읽기 전용 · 전송 차단")}},e=>{if(epoch===previewEpoch)error("chatStatus",e)})}catch(e){error("chatStatus",e)}
+  },e=>{
+   authStateResolved=true;clearTimeout(authWait);++previewEpoch;previewChatStop?.();previewChatStop=null;connectArcade(null);log.replaceChildren();
+   $("previewGateStatus").textContent="관리자 인증 연결 실패 · "+(e.code||e.message||"인증 오류");previewAuthorized=false;apply();syncArcade()
+  });
+ }catch(e){
+  $("previewGateStatus").textContent="관리자 인증 초기화 실패 · "+(e.code||e.message||"초기화 오류");
+  status("adminPreviewState","관리자 인증 초기화 실패");
+  previewAuthorized=false;apply();syncArcade()
+ }
 }
 
 function initGame(){if(initialized)return;initialized=true;const audio=document.getElementById('bgm'),vol=document.getElementById('volume'),mute=document.getElementById('audioMute'),audioStatus=document.getElementById('audioStatus'),gameAudio=document.getElementById('runBgm'),gameVol=document.getElementById('runBgmVolume'),gameMute=document.getElementById('runBgmMute'),gameStatus=document.getElementById('runBgmStatus'),gameState=document.getElementById('runBgmState');
