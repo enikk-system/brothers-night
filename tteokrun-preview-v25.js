@@ -1,4 +1,4 @@
-/* V25 administrator-only v0.7.0 A18: denser fever rows, quieter magnet trail and clearer in-game score. */
+/* V25 production engine: A18 character balance + R3 fever pacing; V24 replay compatibility retained. */
 window.TteokRunEngineV25=(function(){
 "use strict";
 const G=244,PX=112,STEP=1000/60,MAX_LOG=200000,SHIELD_TICKS=120,MAGNET_TICKS=300,DOUBLE_TICKS=300,MAX_GROUP=7,FOOD_POINTS=100,FEVER_GOAL=35000,FEVER_TICKS=480,FEVER_G=218,FEVER_RECOVERY=240,FEVER_COOLDOWN=2700;
