@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a2b">
+<title>HIGHER PRICE | 형제들의 밤</title>
+<style>
+:root{
+  --bg:#0c1422;--panel:#142238;--panel2:#1a2b43;--line:rgba(226,235,246,.12);
+  --ink:#f3f5f8;--muted:#a9b5c5;--gold:#e5bd73;--gold2:#f4dca8;
+  --green:#70c5a0;--red:#ed8d8d;--shadow:0 20px 60px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,#1b2b43 0,transparent 38%),linear-gradient(145deg,#0b1320,#101a2b 58%,#0d1726);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.shell{max-width:1480px;margin:0 auto;padding:26px 28px 34px}
+.topbar{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.brand-mark{width:46px;height:46px;border:1px solid rgba(229,189,115,.65);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:24px}
+.brand-copy{flex:1}
+.eyebrow{margin:0 0 3px;color:var(--gold);font-size:11px;letter-spacing:.22em;font-weight:800}
+h1{margin:0;font-size:24px;letter-spacing:.12em;font-weight:850}
+.top-status{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:9px 12px;border-radius:999px}
+.load-screen{max-width:650px;margin:8vh auto 0;padding:36px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,rgba(27,44,68,.95),rgba(17,29,47,.98));box-shadow:var(--shadow);text-align:center}
+.load-icon{width:64px;height:64px;margin:0 auto 18px;border-radius:20px;background:rgba(229,189,115,.12);border:1px solid rgba(229,189,115,.35);display:grid;place-items:center;color:var(--gold);font-size:28px}
+.load-screen h2{font-size:23px;margin:0 0 10px}
+.load-screen p{color:var(--muted);line-height:1.7;margin:0 auto 20px;max-width:500px;font-size:14px}
+.file-label{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:12px;background:var(--gold);color:#182235;font-weight:850;cursor:pointer}
+.file-label input{display:none}
+.load-error{min-height:22px;color:var(--red);font-size:12px;margin-top:14px}
+.security-note{margin-top:18px!important;font-size:12px!important;color:#8795a8!important}
+#app[hidden],#loader[hidden]{display:none!important}
+.game-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+.stage,.score-panel{border:1px solid var(--line);background:linear-gradient(160deg,rgba(24,40,62,.96),rgba(17,29,47,.98));border-radius:22px;box-shadow:var(--shadow)}
+.stage{padding:24px}
+.stage-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}
+.round-label{display:flex;align-items:center;gap:12px}
+.round-chip{border:1px solid rgba(229,189,115,.45);color:var(--gold);padding:7px 11px;border-radius:9px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.round-title{font-size:22px;font-weight:850}
+.round-sub{color:var(--muted);font-size:12px;margin-top:3px}
+.timer-box{min-width:160px;padding:12px 15px;border-radius:16px;border:1px solid rgba(229,189,115,.28);background:rgba(229,189,115,.07);text-align:center}
+.timer-caption{font-size:10px;color:var(--gold);letter-spacing:.18em;font-weight:800}
+.timer-value{font-variant-numeric:tabular-nums;font-size:32px;line-height:1.2;font-weight:850;letter-spacing:.04em;margin:3px 0}
+.timer-state{font-size:11px;color:var(--muted)}
+.timer-controls{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.timer-controls button{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 9px;font-size:11px}
+.prompt{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;margin-bottom:18px}
+.prompt strong{font-size:16px}
+.prompt span{font-size:11px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.product-card{position:relative;min-width:0;overflow:hidden;border-radius:17px;background:#f2f2ef;color:#152033;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.product-card.highest{border-color:var(--gold);box-shadow:0 0 0 3px rgba(229,189,115,.14)}
+.choice-tag{position:absolute;z-index:2;top:12px;left:12px;width:34px;height:34px;border-radius:10px;background:#15243a;color:#f5d99f;display:grid;place-items:center;font-weight:900;font-size:15px;box-shadow:0 5px 16px rgba(0,0,0,.18)}
+.highest-tag{position:absolute;z-index:2;right:12px;top:12px;background:#183b32;color:#c8f4df;padding:7px 10px;border-radius:999px;font-size:10px;font-weight:900;display:none}
+.product-card.highest .highest-tag{display:block}
+.image-wrap{height:270px;padding:16px 14px 10px;display:grid;place-items:center;background:linear-gradient(180deg,#fff,#f3f3f0)}
+.image-wrap img{width:100%;height:100%;object-fit:contain}
+.image-fallback{display:none;place-items:center;text-align:center;color:#788394;font-size:12px;padding:20px}
+.product-info{display:none;padding:14px 15px 15px;background:#fff}
+.revealed .product-info{display:block}
+.product-name{font-size:14px;font-weight:850;line-height:1.4;min-height:38px}
+.product-price{font-size:23px;font-weight:900;letter-spacing:-.03em;margin-top:7px;color:#182a43;font-variant-numeric:tabular-nums}
+.product-note{font-size:10px;line-height:1.5;color:#687586;margin-top:6px}
+.product-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;font-size:10px;color:#718094}
+.product-meta a{color:#8b6427;font-weight:800;text-decoration:none}
+.product-meta a:hover{text-decoration:underline}
+.answer-banner{margin-top:16px;border:1px solid rgba(112,197,160,.35);background:rgba(112,197,160,.09);padding:12px 15px;border-radius:13px;color:#c8f4df;font-size:14px;font-weight:800}
+.nav-controls{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.nav-controls button{border-radius:11px;padding:12px 17px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-weight:800}
+.nav-controls button.primary{background:var(--gold);border-color:var(--gold);color:#172338}
+.nav-controls button:disabled{opacity:.35;cursor:not-allowed}
+.score-panel{padding:20px;position:sticky;top:16px}
+.score-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.score-head h2{font-size:17px;margin:0}
+.admin-tag{font-size:9px;letter-spacing:.12em;color:var(--gold);border:1px solid rgba(229,189,115,.35);padding:5px 8px;border-radius:999px}
+.team-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.team-inputs label{font-size:10px;color:var(--muted);display:block;margin-bottom:5px}
+.team-inputs input{width:100%;min-width:0;border:1px solid var(--line);background:#0e1a2b;color:var(--ink);padding:9px 10px;border-radius:9px;font-weight:800}
+.score-table{width:100%;border-collapse:collapse;font-size:11px}
+.score-table th{color:var(--muted);font-weight:700;text-align:center;padding:8px 4px;border-bottom:1px solid var(--line)}
+.score-table th:first-child,.score-table td:first-child{text-align:left}
+.score-table td{padding:6px 4px;border-bottom:1px solid rgba(226,235,246,.07);text-align:center}
+.score-table tr.active{background:rgba(229,189,115,.08)}
+.score-table tr.active td:first-child{color:var(--gold);font-weight:900}
+.score-input{width:48px;text-align:center;padding:6px 2px;border-radius:7px;border:1px solid var(--line);background:#0e1a2b;color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.total-row td{padding-top:12px;border-top:1px solid rgba(229,189,115,.35);border-bottom:0;font-size:14px;font-weight:900;color:var(--gold)}
+.score-foot{font-size:10px;color:var(--muted);line-height:1.55;margin-top:12px}
+
+.score-actions button,.score-restore-label{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);border-radius:9px;padding:9px 11px;font-size:11px;font-weight:800;cursor:pointer}
+.save-status{font-size:10px;color:var(--muted)}
+.save-status{min-height:16px;margin-top:8px}
+
+.price-basis{margin-top:8px;color:#e6c98f;font-size:11px;line-height:1.6}
+.score-actions .new-game-button{flex-basis:100%;background:rgba(229,189,115,.12);border-color:rgba(229,189,115,.42);color:var(--gold2)}
+.score-actions .new-game-button:hover{background:rgba(229,189,115,.2)}
+
+.score-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.score-actions button,.score-restore-label{flex:1}
+.score-restore-label input{display:none}
+.score-actions button:hover,.score-restore-label:hover{border-color:rgba(229,189,115,.55);color:var(--gold2)}
+@media(max-width:700px){.score-actions>*{min-width:0}}
+
+.footer-note{margin-top:16px;text-align:center;color:#738196;font-size:10px}
+@media(max-width:1050px){.game-grid{grid-template-columns:1fr}.score-panel{position:static}.score-table{max-width:560px}}
+@media(max-width:700px){.shell{padding:16px}.topbar{margin-bottom:16px}.top-status{display:none}.stage{padding:16px}.stage-head{align-items:flex-start;flex-direction:column}.timer-box{width:100%}.cards{grid-template-columns:1fr}.image-wrap{height:250px}.prompt{align-items:flex-start;flex-direction:column}.round-title{font-size:19px}.nav-controls button{padding:11px 12px;font-size:12px}.load-screen{padding:26px 20px;margin-top:5vh}}
+
+/* Audience projection is isolated from the host controls. */
+#priceAudience[hidden], #priceHost[hidden]{display:none!important}
+.price-open-screen{border:1px solid rgba(229,189,115,.55);background:rgba(229,189,115,.14);color:var(--gold2);font-weight:850;border-radius:10px;padding:10px 14px;white-space:nowrap}
+.score-actions .send-score-button{flex-basis:100%;background:var(--gold);border-color:var(--gold);color:#15243a;font-size:13px}
+.score-actions .send-score-button:hover{background:var(--gold2);color:#15243a}
+#sendScoreStatus{font-size:12px;color:var(--green);min-height:16px;margin:7px 0 0}
+#priceAudience{height:100dvh;width:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(8px,1.5vh,16px);padding:clamp(12px,2.2vh,23px) clamp(14px,2.6vw,34px);overflow:hidden}
+.pa-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:0}
+.pa-title small{display:block;color:var(--gold);font-size:clamp(11px,1vw,16px);font-weight:800;letter-spacing:.22em}
+.pa-title h1{font-size:clamp(22px,3vw,42px);line-height:1.06;letter-spacing:-.04em;white-space:nowrap}
+.pa-round{color:var(--gold2);font-size:clamp(14px,1.7vw,23px);font-weight:850}
+.pa-util{display:flex;align-items:center;gap:12px}
+.pa-clock{font-variant-numeric:tabular-nums;font-size:clamp(23px,4vw,48px);font-weight:900;line-height:1;color:var(--gold2);min-width:3.3ch}
+.pa-fs{border:1px solid var(--line);color:var(--muted);background:var(--panel);padding:7px 10px;border-radius:8px;font-size:12px}
+:fullscreen .pa-fs{display:none}
+.pa-question{font-size:clamp(20px,2.4vw,33px);font-weight:900;text-align:center;margin:0;padding:4px 6px;line-height:1.17}
+.pa-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);min-height:0}
+.pa-card{display:grid;grid-template-rows:minmax(0,1fr) auto;position:relative;background:#fff;border:3px solid transparent;border-radius:16px;overflow:hidden;color:#182235;min-width:0;min-height:0}
+.pa-card.highest{border-color:var(--gold);box-shadow:0 0 0 2px rgba(229,189,115,.22)}
+.pa-letter{position:absolute;z-index:1;top:10px;left:10px;font-size:clamp(18px,2vw,28px);font-weight:950;background:#15243a;color:#f5d99f;padding:4px 13px;border-radius:9px}
+.pa-image{background:#fff;display:grid;place-items:center;min-height:0;overflow:hidden;padding:clamp(14px,2vw,26px)}
+.pa-image img{width:100%;height:100%;min-height:0;object-fit:contain}
+.pa-image span{color:#8290a0;font-weight:800}
+.pa-card-info{display:none;border-top:1px solid #dde0e4;padding:clamp(8px,1.4vh,16px) 12px;text-align:center}
+.pa-card-info strong{display:block;font-size:clamp(12px,1.5vw,21px);line-height:1.2;overflow-wrap:anywhere}
+.pa-card-info b{display:block;margin-top:3px;font-size:clamp(20px,3vw,36px);font-weight:900;color:#182a43}
+.pa-card-info span{display:block;color:#287b5d;font-weight:900;font-size:clamp(11px,1.4vw,17px)}
+.pa-cards.revealed .pa-card-info{display:block}
+.pa-footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:8px;align-items:center;text-align:center;font-size:clamp(12px,1.5vw,22px);font-weight:850;line-height:1.15}
+.pa-score{padding:5px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pa-score b{color:var(--gold2)}
+#paAnswer{color:var(--green);font-size:clamp(14px,2vw,26px);font-weight:950;line-height:1.1}
+@media(max-width:600px){.pa-title h1{font-size:18px}.pa-util{gap:5px}.pa-round{font-size:12px}.pa-question{font-size:16px}.pa-card{border-radius:9px}.pa-image{padding:5px}.pa-letter{top:3px;left:3px;font-size:14px;padding:2px 7px}.pa-card-info{padding:5px 3px}.pa-card-info b{font-size:15px}.pa-fs{font-size:10px;padding:5px}.price-open-screen{padding:7px;font-size:11px}.topbar{flex-wrap:wrap}}
+
+</style>
+</head>
+<body>
+<div class="shell" id="priceHost" hidden>
+  <header class="topbar">
+    <div class="brand-mark">4</div>
+    <div class="brand-copy">
+      <p class="eyebrow">형제들의 밤 · RECREATION 01</p>
+      <h1>HIGHER PRICE</h1>
+    </div>
+    <button type="button" class="price-open-screen" id="openPriceAudience" disabled>관객용 화면 열기 ↗</button>
+    <div class="top-status" id="topStatus">관리자 문제 파일 대기 중</div>
+  </header>
+
+  <section class="load-screen" id="loader">
+    <div class="load-icon">₩</div>
+    <h2>높은 가격 맞추기</h2>
+    <p>서버의 암호화된 문제를 불러오는 중입니다.<br>불러오지 못하면 관리자용 비공개 문제 파일을 선택하세요.</p>
+    <label class="file-label">비공개 문제 파일 불러오기
+      <input id="fileInput" type="file" accept=".json,application/json">
+    </label>
+    <div class="load-error" id="loadError" aria-live="polite"></div>
+    <p class="security-note">비공개 JSON에는 상품명·가격·정답이 들어 있습니다. 공개 저장소나 참가자에게 공유하지 마세요.<br>상품 사진은 비공개 JSON에 JPEG로 내장되어 있어 별도 이미지 폴더나 인터넷 연결 없이 표시됩니다.</p>
+  </section>
+
+  <main id="app" hidden>
+    <section class="game-grid">
+      <div class="stage">
+        <div class="stage-head">
+          <div class="round-label">
+            <div>
+              <div class="round-chip" id="roundChip">MAIN ROUND</div>
+              <div class="round-title" id="roundTitle">문제 1</div>
+              <div class="round-sub" id="roundSub">10문제 중 1번째</div>
+            </div>
+          </div>
+          <div class="timer-box">
+            <div class="timer-caption">ANSWER TIME</div>
+            <div class="timer-value" id="timerValue">00:20</div>
+            <div class="timer-state" id="timerState">대기 중</div>
+            <div class="timer-controls">
+              <button id="timerStart" type="button">시작</button>
+              <button id="timerPause" type="button">일시정지</button>
+              <button id="timerReset" type="button">초기화</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="prompt">
+          <strong>세 상품 중 공식 정상가가 가장 높은 상품 하나를 선택하세요.</strong>
+          <span>정답 공개 전까지 상품명과 가격은 표시되지 않습니다.</span>
+          <div class="price-basis" id="priceBasisNotice">가격 기준: 국내 브랜드 공식몰 정상가 기준 · 할인·회원가·쿠폰·배송비 제외</div>
+        </div>
+
+        <div class="cards" id="cards"></div>
+        <div class="answer-banner" id="answerBanner" hidden></div>
+
+        <div class="nav-controls">
+          <button id="prevButton" type="button">← 이전 문제</button>
+          <button class="primary" id="revealButton" type="button">정답 공개</button>
+          <button id="nextButton" type="button">다음 문제 →</button>
+        </div>
+      </div>
+
+      <aside class="score-panel">
+        <div class="score-head">
+          <h2>팀별 점수</h2>
+          <span class="admin-tag">HOST CONTROL</span>
+        </div>
+        <div class="team-inputs">
+          <div><label for="teamA">1팀 이름</label><input id="teamA" value="1팀" maxlength="14"></div>
+          <div><label for="teamB">2팀 이름</label><input id="teamB" value="2팀" maxlength="14"></div>
+        </div>
+        <table class="score-table">
+          <thead><tr><th>라운드</th><th id="teamAHead">1팀</th><th id="teamBHead">2팀</th></tr></thead>
+          <tbody id="scoreRows"></tbody>
+          <tfoot><tr class="total-row"><td>총점</td><td id="totalA">0</td><td id="totalB">0</td></tr></tfoot>
+        </table>
+        <div class="score-actions">
+          <button type="button" class="send-score-button" id="sendPriceScores">공통 점수판에 점수 전송</button>
+          <button id="newGameButton" class="new-game-button" type="button">새 게임 시작</button>
+          <button id="downloadScoreBackup" type="button">점수 백업 다운로드</button>
+          <label class="score-restore-label" for="scoreBackupInput">점수 백업 복구
+            <input id="scoreBackupInput" type="file" accept=".json,application/json">
+          </label>
+        </div>
+        <div id="sendScoreStatus" role="status"></div>
+        <div class="save-status" id="saveStatus" aria-live="polite">점수 자동 저장 대기 중</div>
+        <p class="score-foot">점수는 입력할 때마다 브라우저에 자동 저장됩니다. 다른 PC로 옮기거나 저장소에 문제가 생기면 백업 파일로 복구하세요.</p>
+      </aside>
+    </section>
+    <div class="footer-note">문제 데이터는 브라우저 메모리에서만 사용됩니다. 새로고침하면 서버에서 암호화된 문제를 다시 불러옵니다. 사진은 JSON에 내장되어 있어 오프라인에서도 표시됩니다.</div>
+  </main>
+</div>
+
+<main id="priceAudience" hidden aria-label="가격 맞추기 관객용 화면">
+  <header class="pa-heading">
+    <div class="pa-title"><small>BROTHERS' NIGHT · GAME 01</small><h1>높은 가격 맞추기</h1></div>
+    <div class="pa-util"><span id="paRound" class="pa-round">대기 중</span><span id="paTimer" class="pa-clock">--:--</span><button type="button" id="paFullscreen" class="pa-fs">전체화면 ⛶</button></div>
+  </header>
+  <h2 class="pa-question">세 상품 중 공식 정상가가 가장 높은 상품은?</h2>
+  <div id="paCards" class="pa-cards"><article class="pa-card"><span class="pa-letter">A</span><div class="pa-image"><span>문제 연결 대기 중</span></div></article><article class="pa-card"><span class="pa-letter">B</span><div class="pa-image"><span>문제 연결 대기 중</span></div></article><article class="pa-card"><span class="pa-letter">C</span><div class="pa-image"><span>문제 연결 대기 중</span></div></article></div>
+  <footer class="pa-footer"><div class="pa-score" id="paScoreA">A팀 0점</div><div id="paAnswer" role="status">사회자 화면 연결 대기 중</div><div class="pa-score" id="paScoreB">B팀 0점</div></footer>
+</main>
+<script src="common.js"></script>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+
+  const channel = "bn-recreation-price-v1";
+  const sameOrigin = window.location.origin;
+  function formatTimer(n) { return String(Math.floor(n / 60)).padStart(2,"0")+":"+String(n % 60).padStart(2,"0"); }
+  function audienceMode() {
+    $("priceHost").hidden = true;
+    $("priceAudience").hidden = false;
+    document.title = "높은 가격 맞추기 · 관객용";
+    function paintStatus(data) {
+      if (typeof data.timer === "number") $("paTimer").textContent = formatTimer(Math.max(0,Math.floor(data.timer)));
+      const scoreLabel = (label, value) => {
+        const result = document.createDocumentFragment();
+        result.append(String(label || "팀") + " ");
+        const b = document.createElement("b"); b.textContent = String(value) + "점"; result.append(b); return result;
+      };
+      if (data.scoreA !== undefined) $("paScoreA").replaceChildren(scoreLabel(data.teamA,data.scoreA));
+      if (data.scoreB !== undefined) $("paScoreB").replaceChildren(scoreLabel(data.teamB,data.scoreB));
+    }
+    function paintQuestion(data) {
+      if (!Array.isArray(data.items) || data.items.length !== 3) return;
+      $("paRound").textContent = String(data.label || "문제");
+      const cards = data.items.map(item => {
+        const card = document.createElement("article"), letter = document.createElement("span"), image = document.createElement("div");
+        card.className = "pa-card"; letter.className = "pa-letter"; letter.textContent = item.choice; image.className = "pa-image";
+        const img = document.createElement("img"); img.alt = "상품 " + item.choice + " 사진";
+        img.addEventListener("error", () => { const fallback = document.createElement("span"); fallback.textContent = "사진 표시 불가"; image.replaceChildren(fallback); }, {once:true});
+        img.src = item.imageData; image.append(img); card.append(letter,image);
+        if (data.revealed === true) {
+          const info = document.createElement("div"), name = document.createElement("strong"), price = document.createElement("b");
+          info.className = "pa-card-info"; name.textContent = String(item.name || ""); price.textContent = Number(item.price).toLocaleString("ko-KR")+"원";
+          info.append(name,price);
+          if (item.choice === data.answer) { card.classList.add("highest"); const top = document.createElement("span"); top.textContent = "최고가"; info.append(top); }
+          card.append(info);
+        }
+        return card;
+      });
+      $("paCards").classList.toggle("revealed", data.revealed === true);
+      $("paCards").replaceChildren(...cards);
+      $("paAnswer").textContent = data.revealed === true ? "정답 · " + String(data.answer) : "정답을 선택하세요!";
+      paintStatus(data);
+    }
+    window.addEventListener("message", event => {
+      if (event.origin !== sameOrigin || event.source !== window.opener || !event.data || event.data.channel !== channel) return;
+      if (event.data.type === "question") paintQuestion(event.data.payload || {});
+      if (event.data.type === "status") paintStatus(event.data.payload || {});
+    });
+    $("paFullscreen").addEventListener("click", async () => {
+      try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen(); } catch {}
+    });
+    if (window.opener && sameOrigin !== "null") window.opener.postMessage({channel,type:"ready"},sameOrigin);
+  }
+  if (location.hash === "#audience") { audienceMode(); return; }
+  if (!window.BNRecreation || !window.BNRecreation.requireHost()) return;
+  $("priceHost").hidden = false;
+
+  const fileInput = $("fileInput");
+  const loader = $("loader");
+  const app = $("app");
+  const loadError = $("loadError");
+  const topStatus = $("topStatus");
+  const cardsEl = $("cards");
+  const answerBanner = $("answerBanner");
+  const revealButton = $("revealButton");
+  const prevButton = $("prevButton");
+  const nextButton = $("nextButton");
+  const scoreBackupInput = $("scoreBackupInput");
+  const saveStatus = $("saveStatus");
+
+  let gameData = null;
+  let currentIndex = 0;
+  let revealed = false;
+  let timerSeconds = 20;
+  let remaining = 20;
+  let timerHandle = null;
+  let scoreState = [];
+  let sessionStorageKey = null;
+  let dataFingerprint = null;
+  let audienceWindow = null;
+  function scoreTotals() {
+    return {scoreA:scoreState.reduce((sum,row)=>sum+cleanScore(row.a),0),
+      scoreB:scoreState.reduce((sum,row)=>sum+cleanScore(row.b),0)};
+  }
+  function audienceStatus() {
+    return {...scoreTotals(), teamA:$("teamA").value.trim() || "1팀", teamB:$("teamB").value.trim() || "2팀",timer:remaining};
+  }
+  function postAudience(type,payload) {
+    if (!audienceWindow || audienceWindow.closed) return;
+    audienceWindow.postMessage({channel,type,payload},sameOrigin);
+  }
+  function publishAudienceStatus() { if (gameData) postAudience("status",audienceStatus()); }
+  function publishAudienceQuestion() {
+    if (!gameData) return;
+    const q = gameData.questions[currentIndex];
+    // Construct from an allowlist; never send names, prices, answer, source or other question data before reveal.
+    const items = q.items.map(item=>{
+      const visible = {choice:item.choice,imageData:item.imageData};
+      if (revealed) { visible.name=item.name; visible.price=item.price; }
+      return visible;
+    });
+    const visible = {label:q.label,items,revealed,...audienceStatus()};
+    if (revealed) visible.answer=q.answer;
+    postAudience("question",visible);
+  }
+  $("openPriceAudience").addEventListener("click", () => {
+    if (!gameData) return;
+    if (!audienceWindow || audienceWindow.closed) audienceWindow = window.open(location.href.split("#")[0]+"#audience","bn-price-projector","width=1280,height=720");
+    if (!audienceWindow) { topStatus.textContent="팝업 차단됨 · 허용 후 다시 열어주세요"; return; }
+    audienceWindow.focus();
+    publishAudienceQuestion();
+  });
+  window.addEventListener("message", event=>{
+    if (event.origin!==sameOrigin || event.source!==audienceWindow || !event.data || event.data.channel!==channel || event.data.type!=="ready") return;
+    publishAudienceQuestion();
+  });
+  $("sendPriceScores").addEventListener("click", () => {
+    if (!gameData) return;
+    const {scoreA,scoreB}=scoreTotals();
+    try {
+      window.BNRecreation.sendScore("price",scoreA,scoreB);
+      $("sendScoreStatus").style.color="var(--green)";
+      $("sendScoreStatus").textContent="공통 점수판 반영 완료: "+scoreA+" : "+scoreB+" (이전 가격 게임 점수 교체)";
+    } catch(err) {
+      $("sendScoreStatus").style.color="var(--red)";
+      $("sendScoreStatus").textContent=err?.message || "공통 점수판 전송 실패";
+    }
+  });
+
+
+  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[ch]));
+  const money = (value) => Number(value).toLocaleString("ko-KR") + "원";
+  const safeHttpUrl = (value) => {
+    try {
+      const u = new URL(value);
+      return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
+    } catch { return ""; }
+  };
+
+  function isValidJpegDataUri(value) {
+    if (typeof value !== "string") return false;
+    const match = value.match(/^data:image\/jpeg;base64,([A-Za-z0-9+/]+={0,2})$/);
+    if (!match) return false;
+    try {
+      const bytes = atob(match[1]);
+      return bytes.length > 4 &&
+        bytes.charCodeAt(0) === 0xff &&
+        bytes.charCodeAt(1) === 0xd8 &&
+        bytes.charCodeAt(bytes.length - 2) === 0xff &&
+        bytes.charCodeAt(bytes.length - 1) === 0xd9;
+    } catch {
+      return false;
+    }
+  }
+
+  function fingerprintData(data) {
+    const source = data.questions.map((q, index) =>
+      `${q.id || index}|${q.type}|${q.answer}|${q.items.map(item =>
+        `${item.choice}:${item.code || item.name}:${item.price}`
+      ).join("|")}`
+    ).join("||");
+    let hash = 2166136261;
+    for (let i = 0; i < source.length; i++) {
+      hash ^= source.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return (hash >>> 0).toString(16).padStart(8, "0");
+  }
+
+  function validateData(data) {
+    if (!data || data.schemaVersion !== 1 || data.game !== "higher-price" || !Array.isArray(data.questions)) {
+      throw new Error("지원하지 않는 문제 파일 형식입니다.");
+    }
+    if (data.questions.length !== 11) throw new Error("문제 파일에는 본문 10문제와 예비 1문제가 있어야 합니다.");
+    data.questions.forEach((q, index) => {
+      if (!Array.isArray(q.items) || q.items.length !== 3) throw new Error(`문제 ${index + 1}: 상품 3개가 필요합니다.`);
+      const letters = q.items.map(x => x.choice).sort().join("");
+      if (letters !== "ABC") throw new Error(`문제 ${index + 1}: 선택지는 A/B/C여야 합니다.`);
+      const highest = Math.max(...q.items.map(x => Number(x.price)));
+      const winners = q.items.filter(x => Number(x.price) === highest);
+      if (winners.length !== 1 || winners[0].choice !== q.answer) {
+        throw new Error(`문제 ${index + 1}: 정답 또는 최고가 데이터가 일치하지 않습니다.`);
+      }
+      q.items.forEach(item => {
+        if (!safeHttpUrl(item.image) || !safeHttpUrl(item.source) ||
+            !Number.isFinite(Number(item.price)) || !isValidJpegDataUri(item.imageData)) {
+          throw new Error(`문제 ${index + 1}: 내장 JPEG·예비 이미지 URL·출처·가격 데이터에 오류가 있습니다.`);
+        }
+      });
+    });
+    if (data.questions.slice(0,10).some(q => q.type !== "main") || data.questions[10].type !== "reserve") {
+      throw new Error("문제 유형은 본문 10문제와 마지막 예비 문제 순서여야 합니다.");
+    }
+  }
+
+  function cleanScore(value) {
+    const parsed = Number.parseInt(value, 10);
+    return Number.isFinite(parsed) ? Math.max(0, Math.min(1, parsed)) : 0;
+  }
+
+  function currentSessionPayload() {
+    return {
+      schemaVersion: 1,
+      game: "higher-price-session",
+      fingerprint: dataFingerprint,
+      savedAt: new Date().toISOString(),
+      currentIndex,
+      teamA: $("teamA").value || "1팀",
+      teamB: $("teamB").value || "2팀",
+      scores: scoreState.map(row => ({a: cleanScore(row.a), b: cleanScore(row.b)}))
+    };
+  }
+
+  function saveSession() {
+    if (!gameData || !sessionStorageKey) return;
+    try {
+      localStorage.setItem(sessionStorageKey, JSON.stringify(currentSessionPayload()));
+      saveStatus.textContent = `자동 저장 완료 · ${new Date().toLocaleTimeString("ko-KR", {hour:"2-digit",minute:"2-digit",second:"2-digit"})}`;
+      saveStatus.style.color = "var(--green)";
+    } catch (error) {
+      saveStatus.textContent = "브라우저 자동 저장을 사용할 수 없습니다. 점수 백업 파일을 내려받으세요.";
+      saveStatus.style.color = "var(--red)";
+    }
+  }
+
+  function restoreSession() {
+    if (!sessionStorageKey) return false;
+    try {
+      const raw = localStorage.getItem(sessionStorageKey);
+      if (!raw) return false;
+      const saved = JSON.parse(raw);
+      if (saved.game !== "higher-price-session" || saved.fingerprint !== dataFingerprint ||
+          !Array.isArray(saved.scores) || saved.scores.length !== gameData.questions.length) return false;
+      scoreState = saved.scores.map(row => ({a: cleanScore(row?.a), b: cleanScore(row?.b)}));
+      currentIndex = Math.max(0, Math.min(gameData.questions.length - 1, Number(saved.currentIndex) || 0));
+      $("teamA").value = String(saved.teamA || "1팀").slice(0,14);
+      $("teamB").value = String(saved.teamB || "2팀").slice(0,14);
+      $("teamAHead").textContent = $("teamA").value;
+      $("teamBHead").textContent = $("teamB").value;
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function buildScoreRows() {
+    const tbody = $("scoreRows");
+    tbody.innerHTML = "";
+    gameData.questions.forEach((q, index) => {
+      const tr = document.createElement("tr");
+      tr.dataset.index = String(index);
+      const label = q.type === "reserve" ? "예비" : String(index + 1).padStart(2,"0");
+      tr.innerHTML = `<td>${label}</td>
+        <td><input class="score-input" type="number" min="0" max="1" step="1" value="${cleanScore(scoreState[index]?.a)}" aria-label="${label} 1팀 점수"></td>
+        <td><input class="score-input" type="number" min="0" max="1" step="1" value="${cleanScore(scoreState[index]?.b)}" aria-label="${label} 2팀 점수"></td>`;
+      const inputs = tr.querySelectorAll("input");
+      inputs[0].addEventListener("input", () => setScore(index, "a", inputs[0]));
+      inputs[1].addEventListener("input", () => setScore(index, "b", inputs[1]));
+      tbody.appendChild(tr);
+    });
+    highlightScoreRow();
+  }
+
+  function setScore(index, team, input) {
+    scoreState[index][team] = cleanScore(input.value);
+    input.value = String(scoreState[index][team]);
+    updateTotals();
+    saveSession();
+  }
+
+  function updateTotals() {
+    const a = scoreState.reduce((sum, row) => sum + cleanScore(row.a), 0);
+    const b = scoreState.reduce((sum, row) => sum + cleanScore(row.b), 0);
+    $("totalA").textContent = String(a);
+    $("totalB").textContent = String(b);
+    publishAudienceStatus();
+  }
+
+  function downloadScoreBackup() {
+    if (!gameData) return;
+    const payload = currentSessionPayload();
+    payload.game = "higher-price-score-backup";
+    payload.exportedAt = new Date().toISOString();
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `higher-price-score-backup-${new Date().toISOString().replace(/[:.]/g,"-")}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    saveStatus.textContent = "점수 백업 파일을 다운로드했습니다.";
+    saveStatus.style.color = "var(--green)";
+  }
+
+  scoreBackupInput.addEventListener("change", async () => {
+    const file = scoreBackupInput.files && scoreBackupInput.files[0];
+    if (!file || !gameData) return;
+    try {
+      const backup = JSON.parse(await file.text());
+      if (backup.game !== "higher-price-score-backup" || backup.schemaVersion !== 1) {
+        throw new Error("높은 가격 맞추기 점수 백업 파일이 아닙니다.");
+      }
+      if (backup.fingerprint !== dataFingerprint) {
+        throw new Error("현재 문제 데이터와 백업 파일의 문제 구성이 다릅니다. 다른 버전의 점수는 복구할 수 없습니다.");
+      }
+      if (!Array.isArray(backup.scores) || backup.scores.length !== gameData.questions.length) {
+        throw new Error("점수 백업의 문제 수가 일치하지 않습니다.");
+      }
+      scoreState = backup.scores.map(row => ({a: cleanScore(row?.a), b: cleanScore(row?.b)}));
+      currentIndex = Math.max(0, Math.min(gameData.questions.length - 1, Number(backup.currentIndex) || 0));
+      $("teamA").value = String(backup.teamA || "1팀").slice(0,14);
+      $("teamB").value = String(backup.teamB || "2팀").slice(0,14);
+      $("teamAHead").textContent = $("teamA").value;
+      $("teamBHead").textContent = $("teamB").value;
+      buildScoreRows();
+      renderQuestion();
+      updateTotals();
+      saveSession();
+      saveStatus.textContent = "점수 백업 복구 완료.";
+      saveStatus.style.color = "var(--green)";
+    } catch (error) {
+      saveStatus.textContent = error?.message || "점수 백업을 복구하지 못했습니다.";
+      saveStatus.style.color = "var(--red)";
+    } finally {
+      scoreBackupInput.value = "";
+    }
+  });
+
+  $("downloadScoreBackup").addEventListener("click", downloadScoreBackup);
+
+  $("newGameButton").addEventListener("click", () => {
+    if (!gameData) return;
+    const confirmed = window.confirm(
+      "새 게임을 시작할까요?\n모든 문제의 팀 점수, 현재 문제 위치, 타이머가 초기화됩니다.\n팀 이름은 유지됩니다."
+    );
+    if (!confirmed) return;
+
+    stopTimer();
+    scoreState = gameData.questions.map(() => ({a: 0, b: 0}));
+    currentIndex = 0;
+    buildScoreRows();
+    updateTotals();
+    renderQuestion();
+    saveStatus.textContent = "새 게임 시작: 점수·문제 위치·타이머가 초기화되었습니다.";
+    saveStatus.style.color = "var(--green)";
+  });
+
+
+  function loadPriceData(parsed) {
+      validateData(parsed);
+      gameData = parsed;
+      timerSeconds = Number(parsed.timerSeconds) > 0 ? Number(parsed.timerSeconds) : 20;
+      dataFingerprint = fingerprintData(parsed);
+      sessionStorageKey = `brothers-night:higher-price:${dataFingerprint}`;
+      scoreState = parsed.questions.map(() => ({a:0,b:0}));
+      currentIndex = 0;
+      const restored = restoreSession();
+      loader.hidden = true;
+      app.hidden = false;
+      $("openPriceAudience").disabled = false;
+      topStatus.textContent = `문제 데이터 로드 완료 · ${parsed.questions.length}문제${restored ? " · 점수 자동 복구" : ""}`;
+      $("priceBasisNotice").textContent = `가격 기준: ${parsed.priceBasis}`;
+      buildScoreRows();
+      renderQuestion();
+      updateTotals();
+      if (restored) {
+        saveStatus.textContent = "이전 진행 점수와 팀 이름을 자동 복구했습니다.";
+        saveStatus.style.color = "var(--green)";
+      } else {
+        saveSession();
+      }
+  }
+  let loadingGeneration=0;
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    ++loadingGeneration;
+    try { loadPriceData(JSON.parse(await file.text())); }
+    catch (error) { loadError.textContent = error?.message || "문제 파일을 읽지 못했습니다."; fileInput.value = ""; }
+  });
+
+  function highlightScoreRow() {
+    document.querySelectorAll("#scoreRows tr").forEach((row, i) => {
+      row.classList.toggle("active", i === currentIndex);
+    });
+  }
+
+  function stopTimer() {
+    if (timerHandle !== null) clearInterval(timerHandle);
+    timerHandle = null;
+  }
+  function updateTimer() {
+    const mm = String(Math.floor(remaining / 60)).padStart(2,"0");
+    const ss = String(remaining % 60).padStart(2,"0");
+    $("timerValue").textContent = `${mm}:${ss}`;
+    $("timerState").textContent = remaining === 0 ? "시간 종료" : (timerHandle ? "진행 중" : "대기 / 일시정지");
+    publishAudienceStatus();
+  }
+  function resetTimer() {
+    stopTimer();
+    remaining = timerSeconds;
+    updateTimer();
+  }
+  $("timerStart").addEventListener("click", () => {
+    if (!gameData || timerHandle !== null) return;
+    if (remaining <= 0) remaining = timerSeconds;
+    timerHandle = setInterval(() => {
+      remaining = Math.max(0, remaining - 1);
+      if (remaining === 0) {
+        stopTimer();
+        updateTimer();
+        return;
+      }
+      updateTimer();
+    }, 1000);
+    updateTimer();
+  });
+  $("timerPause").addEventListener("click", () => {
+    stopTimer();
+    updateTimer();
+  });
+  $("timerReset").addEventListener("click", resetTimer);
+
+  function renderQuestion() {
+    if (!gameData) return;
+    const q = gameData.questions[currentIndex];
+    revealed = false;
+    stopTimer();
+    remaining = timerSeconds;
+    updateTimer();
+
+    $("roundChip").textContent = q.type === "reserve" ? "TIE-BREAKER · RESERVE" : "MAIN ROUND";
+    $("roundTitle").textContent = q.label;
+    $("roundSub").textContent = q.type === "reserve" ? "동점 시 사용하는 예비 문제" : `본문 10문제 중 ${currentIndex + 1}번째`;
+    revealButton.disabled = false;
+    revealButton.textContent = "정답 공개";
+    answerBanner.hidden = true;
+    answerBanner.textContent = "";
+
+    cardsEl.innerHTML = q.items.map(item => {
+      return `<article class="product-card" data-choice="${esc(item.choice)}">
+        <div class="choice-tag">${esc(item.choice)}</div>
+        <div class="highest-tag">최고가</div>
+        <div class="image-wrap">
+          <img alt="상품 ${esc(item.choice)} 사진">
+          <div class="image-fallback">내장 사진과 예비 이미지 주소를 모두 불러오지 못했습니다.</div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">${esc(item.name)}</div>
+          <div class="product-price">${money(item.price)}</div>
+          ${item.priceNote ? `<div class="product-note">${esc(item.priceNote)}</div>` : ""}
+          <div class="product-meta">
+            <span>확인 ${esc(item.checkedAt || gameData.checkedAt)}</span>
+            <a href="${esc(safeHttpUrl(item.source))}" target="_blank" rel="noopener noreferrer">공식 출처 ↗</a>
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+
+    cardsEl.querySelectorAll("img").forEach((img, index) => {
+      const item = q.items[index];
+      const embeddedImage = isValidJpegDataUri(item.imageData) ? item.imageData : "";
+      const remoteFallback = safeHttpUrl(item.image);
+      let usingEmbeddedImage = Boolean(embeddedImage);
+      let triedRemoteFallback = false;
+
+      img.addEventListener("error", () => {
+        if (usingEmbeddedImage && remoteFallback && !triedRemoteFallback) {
+          usingEmbeddedImage = false;
+          triedRemoteFallback = true;
+          img.src = remoteFallback;
+          return;
+        }
+        img.style.display = "none";
+        const fallback = img.parentElement.querySelector(".image-fallback");
+        if (fallback) fallback.style.display = "grid";
+      });
+
+      if (embeddedImage) {
+        img.src = embeddedImage;
+      } else if (remoteFallback) {
+        usingEmbeddedImage = false;
+        img.src = remoteFallback;
+      } else {
+        img.style.display = "none";
+        const fallback = img.parentElement.querySelector(".image-fallback");
+        if (fallback) fallback.style.display = "grid";
+      }
+    });
+
+    prevButton.disabled = currentIndex === 0;
+    nextButton.disabled = currentIndex === gameData.questions.length - 1;
+    nextButton.textContent = currentIndex === 9 ? "예비 문제 →" : "다음 문제 →";
+    highlightScoreRow();
+    saveSession();
+    publishAudienceQuestion();
+  }
+
+  revealButton.addEventListener("click", () => {
+    if (!gameData || revealed) return;
+    const q = gameData.questions[currentIndex];
+    revealed = true;
+    cardsEl.querySelectorAll(".product-card").forEach(card => {
+      card.classList.add("revealed");
+      if (card.dataset.choice === q.answer) card.classList.add("highest");
+    });
+    answerBanner.textContent = `정답은 ${q.answer}입니다. 세 상품의 공식 판매가를 공개했습니다.`;
+    answerBanner.hidden = false;
+    revealButton.disabled = true;
+    revealButton.textContent = "정답 공개 완료";
+    publishAudienceQuestion();
+  });
+
+  prevButton.addEventListener("click", () => {
+    if (!gameData || currentIndex <= 0) return;
+    currentIndex -= 1;
+    renderQuestion();
+  });
+  nextButton.addEventListener("click", () => {
+    if (!gameData || currentIndex >= gameData.questions.length - 1) return;
+    currentIndex += 1;
+    renderQuestion();
+  });
+
+  $("teamA").addEventListener("input", () => {
+    $("teamAHead").textContent = $("teamA").value.trim() || "1팀";
+    saveSession();
+    publishAudienceStatus();
+  });
+  $("teamB").addEventListener("input", () => {
+    $("teamBHead").textContent = $("teamB").value.trim() || "2팀";
+    saveSession();
+    publishAudienceStatus();
+  });
+  // Start automatic loading only after all host listeners and state are set up.
+  const generation=++loadingGeneration;
+  Promise.resolve().then(()=>window.BNRecreation.readData("price")).then(parsed=>{
+    if(generation===loadingGeneration) loadPriceData(parsed);
+  }).catch(err=>{
+    if(generation!==loadingGeneration) return;
+    loadError.textContent="서버 문제를 열지 못했습니다. 비공개 JSON으로 직접 불러오세요. "+(err?.message || "");
+  });
+})();
+</script>
+</body>
+</html>
