@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#111318">
+<title>이심전심 · 형제들의 밤</title>
+<style>
+:root{color-scheme:dark;--bg:#111318;--panel:#1a1e26;--panel2:#222833;--line:#394353;--gold:#e6c58e;--ink:#f5f2eb;--muted:#aeb7c4;--a:#77d8e2;--b:#ff9c83;--green:#9bd6a6;--red:#ff9b8e;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#343b49 0%,#171b22 44%,#101216 100%);color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid #647083;background:#2b3340;color:var(--ink);border-radius:12px;padding:11px 15px;font-weight:800;transition:.15s}button:hover:not(:disabled){transform:translateY(-1px);border-color:var(--gold);background:#384353}button:disabled{opacity:.38;cursor:not-allowed}button.primary{background:var(--gold);color:#211a11;border-color:var(--gold)}button.primary:hover:not(:disabled){background:#f0d7aa}button.danger{border-color:#a65f50;color:#ffb5a6}input,textarea,select{width:100%;background:#11151b;color:var(--ink);border:1px solid #536174;border-radius:10px;padding:11px 12px}textarea{min-height:96px;resize:vertical}label{display:block;color:var(--muted);font-size:13px;font-weight:700;margin:8px 0}.app{max-width:1240px;margin:auto;padding:18px clamp(14px,3vw,34px) 44px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0 16px;border-bottom:1px solid #e4c68b35}.brand{font-weight:950;letter-spacing:-.05em}.brand span{color:var(--gold)}.eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.16em}.hero{text-align:center;padding:24px 0 14px}.hero h1{font-size:clamp(36px,6vw,66px);letter-spacing:-.075em;line-height:1;margin:10px 0}.hero p,.muted{color:var(--muted);line-height:1.55}.hero p{margin:8px 0 0}.panel{background:linear-gradient(150deg,#252b35ed,#181c23f5);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-width:0}.panel h2{margin:5px 0 12px;font-size:18px;letter-spacing:-.03em}.panel h3{font-size:14px;margin:18px 0 8px;color:var(--gold)}.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(290px,.8fr);gap:15px;align-items:start}.stack{display:flex;flex-direction:column;gap:14px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.fit{flex:0 0 auto}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.metric{border:1px solid #ffffff18;background:#ffffff07;border-radius:12px;padding:12px;text-align:center}.metric b{display:block;font-size:25px;font-variant-numeric:tabular-nums}.metric span{font-size:11px;color:var(--muted)}.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}.team-card{border:1px solid #ffffff1b;border-top:3px solid var(--team);border-radius:13px;padding:12px;background:#ffffff05;min-width:0}.team-card.a{--team:var(--a)}.team-card.b{--team:var(--b)}.team-name{font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--team)}.score{font-size:38px;font-weight:950;line-height:1.2;margin:4px 0;font-variant-numeric:tabular-nums}.sub{font-size:11px;color:var(--muted)}.question-box{border:1px solid #d5b47b66;background:linear-gradient(145deg,#39312499,#20232b);border-radius:16px;padding:clamp(17px,3vw,28px);text-align:center;margin:14px 0}.q-number{color:var(--gold);font-size:11px;letter-spacing:.16em;font-weight:900}.q-type{display:inline-block;margin:10px 0 0;padding:5px 9px;border:1px solid #a9895b66;border-radius:999px;color:#f1d9ad;font-size:10px;font-weight:900}.question{font-size:clamp(25px,4vw,42px);font-weight:950;letter-spacing:-.055em;line-height:1.2;margin:13px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.option{border:1px solid #a98b5b77;background:#ffffff08;border-radius:13px;padding:14px 10px;font-weight:900;font-size:clamp(16px,2vw,22px)}.option span{display:block;font-size:11px;color:var(--gold);margin-bottom:6px}.phase{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:11px;font-weight:900;color:#f1d9ad}.dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}.phase.open .dot{background:var(--green);box-shadow:0 0 12px var(--green)}.phase.closed .dot{background:var(--red)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1;min-width:130px}.status{font-size:12px;color:var(--muted);min-height:18px;margin-top:9px;line-height:1.5}.tiny{font-size:11px;color:var(--muted);line-height:1.5}.pill{display:inline-block;border-radius:999px;padding:4px 8px;font-size:10px;font-weight:900;background:#ffffff10;color:var(--muted)}.list{display:flex;flex-direction:column;gap:8px}.person{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px;align-items:center;padding:9px 10px;background:#ffffff06;border:1px solid #ffffff13;border-radius:10px}.person strong{display:block;font-size:13px}.person small{display:block;color:var(--muted);font-size:10px}.missing{padding:11px;border:1px solid #a65f50;background:#3b2424;border-radius:12px;color:#ffd0c7;line-height:1.7;font-size:13px}.notice{padding:10px;border-left:3px solid var(--gold);background:#ffffff06;color:var(--muted);font-size:12px;line-height:1.55;margin-top:10px}.answer-row{border:1px solid #ffffff18;background:#ffffff06;border-radius:11px;padding:11px;margin:8px 0}.answer-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.answer-head strong{font-size:13px}.answer-head span{font-size:11px;color:var(--gold)}.answer-row select{margin-top:8px;font-size:12px}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result-team{border:1px solid #ffffff1c;border-radius:12px;padding:13px;min-width:0}.result-team.a{border-top:3px solid var(--a)}.result-team.b{border-top:3px solid var(--b)}.result-team b{font-size:26px}.result-team .label{font-size:11px;color:var(--muted)}.result-banner{border:1px solid #d5b47b88;background:#3a2c1a;border-radius:13px;padding:14px;text-align:center;margin-top:12px}.result-banner strong{display:block;font-size:22px;color:#f4ddb4;margin-bottom:5px}.join-card{max-width:560px;margin:0 auto}.player-stage{text-align:center}.player-stage .question{font-size:clamp(27px,6vw,48px)}.player-stage .option{min-height:105px;font-size:clamp(18px,4vw,27px)}.submit-btn{width:100%;margin-top:12px;padding:15px}.submitted{border:1px solid #75b88688;background:#203326;border-radius:14px;padding:18px;text-align:center;margin-top:14px}.submitted strong{display:block;color:#b9e7c0;font-size:20px}.wait{border:1px dashed #92774f;border-radius:14px;padding:20px;text-align:center;color:var(--muted);margin-top:12px}.hidden{display:none!important}.copybox{display:flex;gap:7px}.copybox input{font-size:11px}.scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.screen{max-width:1500px}.screen .question{font-size:clamp(36px,6vw,76px)}.screen .score{font-size:clamp(48px,7vw,84px)}.screen .metric b{font-size:clamp(30px,4vw,50px)}.progress-track{height:16px;background:#ffffff18;border-radius:999px;overflow:hidden;margin-top:8px}.progress-fill{height:100%;background:var(--gold);border-radius:999px}.screen-result{font-size:clamp(16px,2.2vw,25px);line-height:1.6}.screen-result .answer-row{padding:18px}.footer{border-top:1px solid #ffffff15;margin-top:22px;padding-top:12px;color:#858d99;font-size:11px;line-height:1.6}.login{max-width:500px;margin:24px auto}.screen-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.screen-actions{display:flex;gap:8px;flex-wrap:wrap}.lock-note{color:#f3d5a0}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.panel{padding:15px}}
+@media(max-width:520px){.app{padding:12px 12px 35px}.hero{padding:18px 0 10px}.teams{gap:7px}.team-card{padding:10px}.score{font-size:31px}.metrics{gap:6px}.metric{padding:9px 5px}.metric b{font-size:21px}.person{grid-template-columns:1fr 105px}.actions button{min-width:0}.result-grid{grid-template-columns:1fr 1fr}.options{gap:8px}.option{padding:12px 8px}.panel h2{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="app" id="hostApp">
+  <header class="top"><div class="brand"><span>제4회</span> 형제들의 밤 <small>2026 — 2027</small></div><div class="row fit"><span class="pill" id="environmentPill">FIREBASE EMULATOR</span><span class="pill">사회자 전용</span></div></header>
+  <section class="hero"><div class="eyebrow">BROTHERS NIGHT · TEAM SYNC GAME</div><h1>이심전심</h1><p>사회자 진행 및 비공개 채점 화면</p></section>
+  <section id="hostLogin" class="panel login">
+    <span class="eyebrow">ADMIN AUTHENTICATION</span><h2>사회자 인증</h2>
+    <form id="loginForm">
+      <label>관리자 이메일<input id="adminEmail" type="email" autocomplete="username" required></label>
+      <label>관리자 비밀번호<input id="adminPassword" type="password" autocomplete="current-password" required></label>
+      <button class="primary submit-btn" type="submit">관리자 로그인</button>
+    </form><div id="loginStatus" class="status"></div>
+  </section>
+  <main id="hostDashboard" class="hidden">
+    <div class="grid">
+      <section class="stack">
+        <div class="panel">
+          <div class="row"><div><span class="eyebrow">HOST CONTROL</span><h2>사회자 진행석</h2></div><div class="fit"><span class="phase" id="hostPhase"><i class="dot"></i><span>방 선택</span></span></div></div>
+          <div class="row">
+            <label>방 코드<input id="roomCodeInput" maxlength="12" value="BROTHERS"></label>
+            <button id="loadRoom" class="fit" style="align-self:end">방 불러오기</button>
+            <button id="createRoom" class="fit primary" style="align-self:end">새 방 만들기</button>
+          </div>
+          <div class="status" id="hostStatus">관리자 인증 후 방을 불러오거나 새 방을 만드세요.</div>
+          <div id="hostRoomControls" class="hidden">
+            <div class="row" style="margin-top:10px">
+              <label>A팀 이름<input id="teamAName" maxlength="16"></label>
+              <label>B팀 이름<input id="teamBName" maxlength="16"></label>
+              <button id="saveTeamNames" class="fit" style="align-self:end">팀 이름 저장</button>
+            </div>
+            <div class="row">
+              <label>참가자 접속 주소<div class="copybox"><input id="playerUrl" readonly><button type="button" id="copyPlayerUrl" class="fit">복사</button></div></label>
+              <label>관객용 스크린 주소<div class="copybox"><input id="screenUrl" readonly><button type="button" id="copyScreenUrl" class="fit">복사</button></div></label>
+            </div>
+          </div>
+        </div>
+        <div class="panel" id="roundPanel">
+          <div class="row"><div><span class="eyebrow">ROUND CONTROL</span><h2>문제 및 제출 현황</h2></div><div class="fit"><span class="phase" id="roundPhase"><i class="dot"></i><span>대기 중</span></span></div></div>
+          <div class="metrics">
+            <div class="metric"><b id="submittedTotal">0 / 0</b><span>전체 제출</span></div>
+            <div class="metric"><b id="submittedA">0 / 0</b><span id="submittedALabel">A팀 제출</span></div>
+            <div class="metric"><b id="submittedB">0 / 0</b><span id="submittedBLabel">B팀 제출</span></div>
+          </div>
+          <div class="question-box">
+            <div class="q-number" id="hostQuestionNumber">아직 시작 전</div>
+            <span class="q-type" id="hostQuestionType">문제 대기</span>
+            <div class="question" id="hostQuestionText">참가자 팀 배정을 마친 뒤 문제를 시작하세요.</div>
+            <div id="hostOptions" class="options"></div>
+          </div>
+          <div class="teams">
+            <article class="team-card a"><div class="team-name" id="hostTeamAName">A TEAM</div><div class="score" id="hostScoreA">0</div><div class="sub">누적 점수</div></article>
+            <article class="team-card b"><div class="team-name" id="hostTeamBName">B TEAM</div><div class="score" id="hostScoreB">0</div><div class="sub">누적 점수</div></article>
+          </div>
+          <h3 id="missingListTitle">미제출자</h3><div id="missingList" class="missing">라운드 시작 전입니다.</div>
+          <div class="actions">
+            <button class="primary" id="startRound" disabled>문제 시작</button>
+            <button id="closeRound" disabled>제출 마감</button>
+            <button class="danger" id="invalidateRound" disabled>라운드 무효 처리</button>
+            <button id="finalizeGrading" disabled>채점 확정</button>
+            <button id="revealRound" disabled>결과 공개</button>
+          </div>
+          <div class="notice">양 팀 전원이 제출해야 마감할 수 있습니다. 접속 불능 등으로 진행이 불가능하면 미완료 라운드를 무효 처리할 수 있으며, 기존 답안은 공개되지 않습니다. 같은 문제는 새 라운드로 재시작합니다. 팀 명단은 라운드 시작 시 고정됩니다.</div>
+        </div>
+        <div class="panel">
+          <span class="eyebrow">PRIVATE GRADING</span><h2>비공개 채점</h2>
+          <div id="gradingContent" class="muted">모든 참가자가 제출하고 라운드가 마감된 뒤에만 답안이 표시됩니다.</div>
+          <div class="actions"><button id="saveGradingDraft" disabled>그룹 임시 저장</button></div>
+        </div>
+        <div class="panel"><span class="eyebrow">ROUND HISTORY</span><h2>현재 결과</h2><div id="hostResult" class="muted">아직 공개된 결과가 없습니다.</div></div>
+      </section>
+      <aside class="stack">
+        <section class="panel"><span class="eyebrow">ROSTER MANAGEMENT</span><h2>참가자 및 팀 배정</h2><div class="tiny">참가자 등록은 참가자 화면에서 진행합니다. 팀 변경은 라운드 사이에서만 가능합니다.</div><div id="rosterRecoveryNote" class="notice hidden">무효 라운드 명단 정리 중입니다. 접속 불능 참가자는 삭제하고, 새 UID로 입장한 참가자를 팀에 배정하세요. 기존 라운드의 명단·답안·점수는 변경되지 않습니다.</div><div id="participantList" class="list" style="margin-top:12px"><div class="wait">방을 불러오세요.</div></div></section>
+        <section class="panel"><span class="eyebrow">DISPLAY</span><h2>관객용 스크린</h2><p class="muted">스크린 화면에는 문제, 제출 인원, 공개된 팀별 선택 결과와 점수만 표시됩니다. 비공개 답안과 사회자 기능은 포함하지 않습니다.</p><button id="openScreen" class="primary" style="width:100%" disabled>관객용 전체화면 열기</button></section>
+        <section class="panel"><span class="eyebrow">SESSION</span><h2>관리자 세션</h2><div id="adminIdentity" class="tiny"></div><button id="logout" class="danger" style="width:100%;margin-top:10px">로그아웃</button></section>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">이심전심 · 독립 HTML · 기존 운영 index.html, admin.html, 떡국런 및 Firebase 설정 파일을 수정하지 않습니다.</footer>
+</div>
+
+<div class="app hidden" id="playerApp">
+  <header class="top"><div class="brand"><span>제4회</span> 형제들의 밤 <small>2026 — 2027</small></div><span class="pill">참가자 화면</span></header>
+  <section class="hero"><div class="eyebrow">PLAYER ACCESS</div><h1>이심전심</h1><p>같은 질문에 각자 답하세요. 제출 전까지 다른 사람의 답은 공개되지 않습니다.</p></section>
+  <section id="joinPanel" class="panel join-card">
+    <h2>참가자 입장</h2><label>방 코드<input id="playerRoomCode" maxlength="12" autocomplete="off" value="BROTHERS"></label><label>이름<input id="playerName" maxlength="16" autocomplete="nickname" placeholder="이름 또는 별명"></label><button id="joinRoom" class="primary submit-btn">입장하기</button><div id="joinStatus" class="status"></div>
+  </section>
+  <section id="playerGame" class="panel join-card player-stage hidden">
+    <span class="phase" id="playerPhase"><i class="dot"></i><span>대기 중</span></span><div class="pill" id="playerTeam">팀 배정 대기</div>
+    <div class="question-box"><div class="q-number" id="playerQuestionNumber">QUESTION</div><span class="q-type" id="playerQuestionType">문제 대기</span><div class="question" id="playerQuestionText">사회자가 문제를 시작할 때까지 기다려 주세요.</div><div id="playerOptions" class="options"></div></div>
+    <div id="playerTextWrap" class="hidden"><label style="text-align:left">나의 답변<textarea id="playerText" maxlength="100" placeholder="떠오르는 답을 입력하세요."></textarea></label><button id="submitText" class="primary submit-btn">답변 제출</button></div>
+    <div id="playerSubmitted" class="submitted hidden"><strong>제출 완료</strong><span class="muted">답변이 접수되었습니다. 공개 전까지 다른 참가자의 답은 볼 수 없습니다.</span></div>
+    <div id="playerWait" class="wait">사회자가 문제를 시작할 때까지 기다려 주세요.</div>
+    <div id="playerPublicResult" class="hidden"></div>
+    <div id="playerStatus" class="status"></div>
+  </section>
+  <footer class="footer">재접속 시 동일한 브라우저 프로필의 익명 인증 UID로 참가 기록을 복구합니다. 팀 변경은 사회자만 가능합니다.</footer>
+</div>
+
+<div class="app screen hidden" id="screenApp">
+  <header class="screen-top"><div class="brand"><span>제4회</span> 형제들의 밤 · 이심전심</div><div class="screen-actions"><button id="fullscreenBtn" class="primary">전체화면</button></div></header>
+  <section class="hero"><div class="eyebrow">BROTHERS NIGHT · LIVE ROUND</div><h1 id="screenTitle">이심전심</h1><p id="screenSubtitle">사회자가 문제를 시작할 때까지 기다려 주세요.</p></section>
+  <div class="question-box"><div class="q-number" id="screenQuestionNumber">ROUND WAITING</div><span class="q-type" id="screenQuestionType">진행 대기</span><div class="question" id="screenQuestionText">잠시만 기다려 주세요.</div><div id="screenOptions" class="options"></div></div>
+  <div class="scoreboard">
+    <article class="team-card a"><div class="team-name" id="screenTeamA">A TEAM</div><div class="score" id="screenScoreA">0</div><div class="sub">누적 점수</div><div class="metric" style="margin-top:12px"><b id="screenProgressA">0 / 0</b><span>제출 현황</span><div class="progress-track"><div id="screenBarA" class="progress-fill" style="width:0%"></div></div></div></article>
+    <article class="team-card b"><div class="team-name" id="screenTeamB">B TEAM</div><div class="score" id="screenScoreB">0</div><div class="sub">누적 점수</div><div class="metric" style="margin-top:12px"><b id="screenProgressB">0 / 0</b><span>제출 현황</span><div class="progress-track"><div id="screenBarB" class="progress-fill" style="width:0%"></div></div></div></article>
+  </div>
+  <section id="screenResults" class="screen-result hidden"></section>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+  initializeAuth, browserSessionPersistence, browserLocalPersistence,
+  onAuthStateChanged, signInWithEmailAndPassword, signInAnonymously, signOut,
+  connectAuthEmulator
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {
+  getFirestore, doc, collection, getDoc, getDocs, onSnapshot,
+  writeBatch, runTransaction, setDoc, updateDoc, deleteDoc, serverTimestamp, increment,
+  connectFirestoreEmulator, getDocsFromServer
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB1DjLBV6B6na0lm01NnrdBJugv1fJfoyU",
+  authDomain: "brothers-night.firebaseapp.com",
+  projectId: "brothers-night",
+  storageBucket: "brothers-night.firebasestorage.app",
+  messagingSenderId: "69802927975",
+  appId: "1:69802927975:web:07cd0d3dc7aed0487bb1c2"
+};
+const ADMIN_UID = "KUymziijFUdIwOPbHAOCGzCCSyK2";
+const QUESTIONS = [
+  {type:"choice",question:"중국집은?",options:["짜장면","짬뽕"]},
+  {type:"choice",question:"냉면은?",options:["물냉면","비빔냉면"]},
+  {type:"choice",question:"치킨은?",options:["후라이드","양념"]},
+  {type:"choice",question:"계절은?",options:["여름","겨울"]},
+  {type:"choice",question:"둘 중 하나를 고른다면?",options:["나 혼자 10억 받기","팀원들과 1인당 1억씩 받기"]},
+  {type:"choice",question:"고기는?",options:["돼지고기","소고기"]},
+  {type:"choice",question:"둘 중 하나를 고른다면?",options:["머리카락이 매일 1cm 자라기","손톱이 매일 1cm 자라기"]},
+  {type:"choice",question:"위인은?",options:["이순신","세종대왕"]},
+  {type:"choice",question:"콜라는?",options:["제로","일반"]},
+  {type:"text",question:"분식하면 떠오르는 것은?",options:[]},
+  {type:"choice",question:"붕어빵은?",options:["팥붕","슈붕"]},
+  {type:"choice",question:"여행은?",options:["국내","해외"]},
+  {type:"text",question:"우리 팀원 중에서 가장 위가 클 것 같은 사람은?",options:[]}
+];
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const params = new URLSearchParams(location.search);
+const view = ["host","player","screen"].includes(params.get("view")) ? params.get("view") : "host";
+const initialRoomCode = (params.get("room") || "BROTHERS").toUpperCase();
+const environment = params.get("env") === "production" ? "production" : "emulator";
+const hostAppAuth = initializeApp(FIREBASE_CONFIG, "bn-isim-host-auth");
+const playerAppAuth = initializeApp(FIREBASE_CONFIG, "bn-isim-player-auth");
+const screenAppAuth = initializeApp(FIREBASE_CONFIG, "bn-isim-screen-auth");
+// Firestore must use the same Firebase App instance as the active view's Auth instance.
+const db = getFirestore(view==="host" ? hostAppAuth : view==="player" ? playerAppAuth : screenAppAuth);
+const hostAuth = initializeAuth(hostAppAuth, {persistence:browserSessionPersistence});
+const playerAuth = initializeAuth(playerAppAuth, {persistence:browserLocalPersistence});
+const screenAuth = initializeAuth(screenAppAuth, {persistence:browserLocalPersistence});
+if(environment==="emulator") {
+  connectFirestoreEmulator(db,"127.0.0.1",8080);
+  connectAuthEmulator(hostAuth,"http://127.0.0.1:9099",{disableWarnings:true});
+  connectAuthEmulator(playerAuth,"http://127.0.0.1:9099",{disableWarnings:true});
+  connectAuthEmulator(screenAuth,"http://127.0.0.1:9099",{disableWarnings:true});
+}
+if($("environmentPill")) $("environmentPill").textContent=environment==="emulator"?"FIREBASE EMULATOR":"PRODUCTION FIREBASE";
+
+const pathRoom = code => doc(db,"isimJeonsimRooms",code);
+const pathParticipants = code => collection(db,"isimJeonsimRooms",code,"participants");
+const pathParticipant = (code,uid) => doc(db,"isimJeonsimRooms",code,"participants",uid);
+const pathRound = (code,qid) => doc(db,"isimJeonsimRooms",code,"rounds",qid);
+const pathRoster = (code,qid) => collection(db,"isimJeonsimRooms",code,"rounds",qid,"roster");
+const pathRosterMember = (code,qid,uid) => doc(db,"isimJeonsimRooms",code,"rounds",qid,"roster",uid);
+const pathStatus = (code,qid,uid) => doc(db,"isimJeonsimRooms",code,"rounds",qid,"submissionStatus",uid);
+const pathStatuses = (code,qid) => collection(db,"isimJeonsimRooms",code,"rounds",qid,"submissionStatus");
+const pathAnswer = (code,qid,uid) => doc(db,"isimJeonsimRooms",code,"rounds",qid,"answers",uid);
+const pathAnswers = (code,qid) => collection(db,"isimJeonsimRooms",code,"rounds",qid,"answers");
+const pathGrading = (code,qid) => doc(db,"isimJeonsimRooms",code,"rounds",qid,"grading","final");
+const pathResult = (code,qid) => doc(db,"isimJeonsimRooms",code,"rounds",qid,"results","public");
+
+function showOnly(id) {
+  ["hostApp","playerApp","screenApp"].forEach(x => $(x).classList.toggle("hidden",x!==id));
+}
+function setStatus(id,message) { const el=$(id); if(el) el.textContent=message; }
+function roomCodeValid(code) { return /^[A-Z0-9]{4,12}$/.test(code); }
+function qidFor(index,attempt=1) {
+  const base="q"+String(index+1).padStart(2,"0");
+  return attempt>1?`${base}_r${attempt}`:base;
+}
+function roundAttempt(qid) {
+  const match=String(qid||"").match(/_r(\d+)$/);
+  return match?Number(match[1]):1;
+}
+function phaseLabel(phase) {
+  return ({lobby:"대기 중",open:"답변 접수 중",closed:"제출 마감",revealed:"결과 공개",invalidated:"라운드 무효 처리"})[phase] || "방 선택";
+}
+function normalizeText(value) {
+  return String(value??"").normalize("NFKC").toLocaleLowerCase("ko-KR").replace(/[\s\p{P}\p{S}]+/gu,"").trim();
+}
+function rootGroup(key,map) {
+  let current=key, seen=new Set();
+  while(map[current] && map[current]!==current && !seen.has(current)) { seen.add(current); current=map[current]; }
+  return current;
+}
+function displayUrl(target,code) {
+  const u=new URL(location.href); u.search=""; u.searchParams.set("view",target); u.searchParams.set("room",code); u.searchParams.set("env",environment); return u.toString();
+}
+async function copyValue(value,statusId) {
+  try { await navigator.clipboard.writeText(value); setStatus(statusId,"주소를 복사했습니다."); }
+  catch { setStatus(statusId,"브라우저에서 클립보드 권한을 허용해 주세요."); }
+}
+
+// ------------------------- HOST -------------------------
+let hostUser=null, hostCode=null, hostRoom=null, hostParticipants=[], hostRound=null;
+let hostRoster=[], hostStatuses=[], hostAnswers=[], hostGrading=null, hostResult=null;
+let hostGroupMap={}, hostSubs=[], hostRoundSubs=[], hostActiveQid=null;
+let hostRoundLoading=false;
+let rosterActionPending=false;
+
+function clearHostRoundListeners() {
+  hostRoundSubs.forEach(fn=>{try{fn();}catch{}});
+  hostRoundSubs=[]; hostActiveQid=null; hostPrivateQid=null; hostRound=null;
+  hostRoster=[]; hostStatuses=[]; hostAnswers=[]; hostGrading=null; hostResult=null; hostGroupMap={};
+}
+function clearHostListeners() {
+  hostSubs.forEach(fn=>{try{fn();}catch{}});
+  hostSubs=[]; clearHostRoundListeners();
+}
+function connectHostRound(qid) {
+  if(hostActiveQid===qid) return;
+  clearHostRoundListeners();
+  if(!qid) { renderHost(); return; }
+  hostActiveQid=qid; hostRoundLoading=true;
+  const rr=pathRound(hostCode,qid);
+  hostRoundSubs.push(onSnapshot(rr,{includeMetadataChanges:true},snap=>{
+    hostRound=snap.exists()?{id:snap.id,...snap.data()}:null;
+    hostRoundLoading=false;
+    if(hostRound && !snap.metadata.hasPendingWrites && !snap.metadata.fromCache && ["closed","revealed"].includes(hostRound.phase)) ensureHostPrivateListeners(qid,hostRound.phase);
+    renderHost();
+  },err=>setStatus("hostStatus","라운드 연결 오류: "+err.code)));
+  hostRoundSubs.push(onSnapshot(pathRoster(hostCode,qid),snap=>{
+    hostRoster=snap.docs.map(d=>({id:d.id,...d.data()})); renderHost();
+  },err=>setStatus("hostStatus","라운드 명단 조회 실패: "+err.code)));
+  hostRoundSubs.push(onSnapshot(pathStatuses(hostCode,qid),snap=>{
+    hostStatuses=snap.docs.map(d=>({id:d.id,...d.data()})); renderHost();
+  },err=>setStatus("hostStatus","제출 상태 조회 실패: "+err.code)));
+}
+let hostPrivateQid=null;
+function ensureHostPrivateListeners(qid,phase) {
+  if(!["closed","revealed"].includes(phase)) return;
+  if(hostPrivateQid===qid) return;
+  hostPrivateQid=qid;
+  hostRoundSubs.push(onSnapshot(pathAnswers(hostCode,qid),snap=>{
+    hostAnswers=snap.docs.map(d=>({id:d.id,...d.data()})); renderHost();
+  },err=>setStatus("hostStatus","비공개 답안 조회 실패: "+err.code)));
+  hostRoundSubs.push(onSnapshot(pathGrading(hostCode,qid),snap=>{
+    hostGrading=snap.exists()?snap.data():null;
+    hostGroupMap={};
+    (hostGrading?.groups||[]).forEach(g=>{if(g.key && g.target)hostGroupMap[g.key]=g.target;});
+    renderHost();
+  },err=>setStatus("hostStatus","채점 데이터 조회 실패: "+err.code)));
+  hostRoundSubs.push(onSnapshot(pathResult(hostCode,qid),snap=>{
+    hostResult=snap.exists()?snap.data():null; renderHost();
+  },err=>setStatus("hostStatus","결과 조회 실패: "+err.code)));
+}
+function connectHostRoom(code) {
+  clearHostListeners(); hostCode=code; hostRoom=null; hostParticipants=[];
+  $("hostRoomControls").classList.remove("hidden");
+  $("roomCodeInput").value=code;
+  const roomRef=pathRoom(code);
+  hostSubs.push(onSnapshot(roomRef,snap=>{
+    if(!snap.exists()) { hostRoom=null; setStatus("hostStatus","해당 방이 없습니다. 새 방 만들기를 이용하세요."); renderHost(); return; }
+    hostRoom=snap.data();
+    if(hostRoom.currentQuestionId!==hostActiveQid) connectHostRound(hostRoom.currentQuestionId);
+    renderHost();
+  },err=>setStatus("hostStatus","방 연결 실패: "+err.code)));
+  hostSubs.push(onSnapshot(pathParticipants(code),snap=>{
+    hostParticipants=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(String(b.name),"ko"));
+    renderHost();
+  },err=>setStatus("hostStatus","참가자 목록 조회 실패: "+err.code)));
+  const u=new URL(location.href);u.searchParams.set("view","host");u.searchParams.set("room",code);history.replaceState({},"",u);
+  $("playerUrl").value=displayUrl("player",code);
+  $("screenUrl").value=displayUrl("screen",code);
+  $("openScreen").disabled=false;
+}
+async function loadHostRoom() {
+  const code=$("roomCodeInput").value.trim().toUpperCase();
+  if(!roomCodeValid(code)) throw Error("방 코드는 영문 대문자·숫자 4~12자로 입력하세요.");
+  const snap=await getDoc(pathRoom(code));
+  if(!snap.exists()) throw Error("해당 방이 없습니다. 새 방 만들기를 이용하세요.");
+  connectHostRoom(code); setStatus("hostStatus","방에 연결했습니다.");
+}
+async function createHostRoom() {
+  const code=$("roomCodeInput").value.trim().toUpperCase();
+  if(!roomCodeValid(code)) throw Error("방 코드는 영문 대문자·숫자 4~12자로 입력하세요.");
+  const existing=await getDoc(pathRoom(code));
+  if(existing.exists()) throw Error("이미 존재하는 방 코드입니다. 방 불러오기를 이용하세요.");
+  const names={A:$("teamAName").value.trim()||"A팀",B:$("teamBName").value.trim()||"B팀"};
+  await setDoc(pathRoom(code),{
+    roomCode:code,status:"lobby",currentQuestionId:null,currentQuestionIndex:-1,
+    teamNames:names,scores:{A:0,B:0},createdBy:hostUser.uid,
+    createdAt:serverTimestamp(),updatedAt:serverTimestamp()
+  });
+  connectHostRoom(code); setStatus("hostStatus","새 방을 만들었습니다. 참가자에게 접속 주소를 전달하세요.");
+}
+async function saveTeamNames() {
+  if(!hostRoom) return;
+  if(!["lobby","revealed"].includes(hostRoom.status)) throw Error("라운드 진행 중에는 팀 이름을 변경할 수 없습니다.");
+  const names={A:$("teamAName").value.trim().slice(0,16)||"A팀",B:$("teamBName").value.trim().slice(0,16)||"B팀"};
+  await updateDoc(pathRoom(hostCode),{teamNames:names,updatedAt:serverTimestamp()});
+}
+async function assignTeam(uid,team) {
+  if(!hostRoom || !["lobby","revealed","invalidated"].includes(hostRoom.status)) throw Error("라운드 명단이 확정된 동안에는 팀을 변경할 수 없습니다.");
+  await updateDoc(pathParticipant(hostCode,uid),{team:team||null});
+}
+async function removeInvalidatedParticipant(uid) {
+  if(!hostRoom || hostRoom.status!=="invalidated") throw Error("무효 상태에서만 참가자를 삭제할 수 있습니다.");
+  const person=hostParticipants.find(p=>p.id===uid);
+  if(!person) throw Error("참가자 목록을 다시 확인하세요.");
+  if(!window.confirm(`${person.name} 참가자를 현재 명단에서 삭제할까요? 기존 라운드 기록은 유지됩니다.`)) return;
+  await deleteDoc(pathParticipant(hostCode,uid));
+  setStatus("hostStatus","현재 참가자 명단에서 삭제했습니다. 기존 라운드 기록은 유지됩니다.");
+}
+async function startRound() {
+  if(!hostRoom || !["lobby","revealed","invalidated"].includes(hostRoom.status)) throw Error("현재 상태에서는 새 라운드를 시작할 수 없습니다.");
+  const retrying=hostRoom.status==="invalidated";
+  const snap=await (retrying?getDocsFromServer(pathParticipants(hostCode)):getDocs(pathParticipants(hostCode)));
+  const players=snap.docs.map(d=>({id:d.id,...d.data()}));
+  if(players.length<2) throw Error("참가자가 최소 2명 필요합니다.");
+  if(players.length>200) throw Error("현재 라운드 참가자는 최대 200명까지 지원합니다.");
+  if(players.some(p=>!["A","B"].includes(p.team))) throw Error("팀 미배정 참가자가 있습니다. 전원 팀을 배정하세요.");
+  const a=players.filter(p=>p.team==="A"), b=players.filter(p=>p.team==="B");
+  if(!a.length || !b.length) throw Error("양 팀 모두 최소 1명 이상 배정해야 합니다.");
+  const index=retrying?hostRoom.currentQuestionIndex:hostRoom.currentQuestionIndex+1;
+  if(index<0 || index>=QUESTIONS.length) throw Error("준비된 13문제가 모두 끝났습니다.");
+  const attempt=retrying?roundAttempt(hostRoom.currentQuestionId)+1:1;
+  const q=QUESTIONS[index], qid=qidFor(index,attempt), batch=writeBatch(db);
+  const roundRef=pathRound(hostCode,qid);
+  batch.set(roundRef,{
+    questionId:qid,questionIndex:index,questionType:q.type,questionText:q.question,options:q.options,
+    phase:"open",teamNames:hostRoom.teamNames,
+    rosterA:a.length,rosterB:b.length,rosterTotal:players.length,
+    submittedA:0,submittedB:0,submittedTotal:0,
+    createdBy:hostUser.uid,createdAt:serverTimestamp(),updatedAt:serverTimestamp()
+  });
+  players.forEach(p=>{
+    batch.set(pathRosterMember(hostCode,qid,p.id),{
+      uid:p.id,name:p.name,team:p.team,createdAt:serverTimestamp()
+    });
+  });
+  batch.update(pathRoom(hostCode),{
+    status:"open",currentQuestionId:qid,currentQuestionIndex:index,updatedAt:serverTimestamp()
+  });
+  await batch.commit();
+  setStatus("hostStatus",`문제 ${index+1}번을 시작했습니다. 참가자 명단 ${players.length}명을 고정했습니다.`);
+}
+async function closeRound() {
+  if(!hostRoom || !hostRound || hostRound.phase!=="open") throw Error("현재 마감할 라운드가 없습니다.");
+  if(hostRound.submittedTotal!==hostRound.rosterTotal || hostRound.submittedA!==hostRound.rosterA || hostRound.submittedB!==hostRound.rosterB) {
+    throw Error("양 팀 전원이 제출하기 전에는 마감할 수 없습니다.");
+  }
+  const batch=writeBatch(db);
+  batch.update(pathRound(hostCode,hostRound.id),{phase:"closed",closedAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  batch.update(pathRoom(hostCode),{status:"closed",updatedAt:serverTimestamp()});
+  await batch.commit();
+  setStatus("hostStatus","전원 제출을 확인하고 마감했습니다. 이제 비공개 답안을 확인할 수 있습니다.");
+}
+async function invalidateRound() {
+  if(!hostRoom || !hostRound || hostRound.phase!=="open") throw Error("무효 처리할 진행 중 라운드가 없습니다.");
+  if(hostRound.submittedTotal>=hostRound.rosterTotal) throw Error("전원 제출이 완료되었습니다. 무효 처리 대신 정상 마감을 진행하세요.");
+  const missing=hostRound.rosterTotal-hostRound.submittedTotal;
+  const confirmed=window.confirm(
+    `현재 라운드를 무효 처리할까요?\n미제출 ${missing}명\n이미 제출된 답안도 공개되지 않으며, 점수는 반영되지 않습니다.\n같은 문제를 새 라운드로 다시 시작할 수 있습니다.`
+  );
+  if(!confirmed) return;
+  const batch=writeBatch(db);
+  batch.update(pathRound(hostCode,hostRound.id),{
+    phase:"invalidated",invalidatedAt:serverTimestamp(),updatedAt:serverTimestamp()
+  });
+  batch.update(pathRoom(hostCode),{status:"invalidated",updatedAt:serverTimestamp()});
+  await batch.commit();
+  setStatus("hostStatus","라운드를 무효 처리했습니다. 기존 답안은 계속 비공개이며, 참가자 접속을 확인한 뒤 같은 문제를 새 라운드로 재시작할 수 있습니다.");
+}
+function uniqueTextAnswers() {
+  const map=new Map();
+  hostAnswers.forEach(a=>{
+    const key=normalizeText(a.answer);
+    if(!map.has(key)) map.set(key,[]);
+    map.get(key).push(a);
+  });
+  return map;
+}
+function currentTextDistribution(team) {
+  const groups=uniqueTextAnswers(), counts=new Map(), labels=new Map();
+  hostAnswers.filter(a=>a.team===team).forEach(a=>{
+    const key=normalizeText(a.answer), root=rootGroup(key,hostGroupMap);
+    counts.set(root,(counts.get(root)||0)+1);
+    if(!labels.has(root)) labels.set(root,groups.get(key)?.[0]?.answer||a.answer);
+  });
+  return [...counts.entries()].map(([key,count])=>({key,label:labels.get(key)||key,count}));
+}
+function renderGrading() {
+  const box=$("gradingContent");
+  if(hostRound?.phase==="invalidated") {
+    box.textContent="무효 처리된 라운드입니다. 제출된 답안은 공개되지 않으며 점수에도 반영되지 않습니다."; return;
+  }
+  if(!hostRound || !["closed","revealed"].includes(hostRound.phase)) {
+    box.textContent="양 팀 전원이 제출하고 사회자가 마감한 뒤에만 답안이 표시됩니다."; return;
+  }
+  if(hostAnswers.length!==hostRound.rosterTotal) {
+    box.textContent=`답안 동기화 중입니다. ${hostAnswers.length}/${hostRound.rosterTotal}건 확인했습니다.`; return;
+  }
+  if(hostRound.questionType==="choice") {
+    const parts=["A","B"].map(team=>{
+      const rows=hostAnswers.filter(a=>a.team===team);
+      const countA=rows.filter(a=>a.answer==="A").length, countB=rows.filter(a=>a.answer==="B").length;
+      return `<div class="answer-row"><strong>${esc(hostRound.teamNames[team])}</strong><div class="tiny">A: ${countA}명 · B: ${countB}명</div></div>`;
+    }).join("");
+    box.innerHTML=`<p class="muted">선택형은 각 팀의 전원이 같은 선택지를 골랐을 때 해당 팀에만 1점이 부여됩니다.</p>${parts}`;
+    return;
+  }
+  const unique=uniqueTextAnswers(), keys=[...unique.keys()];
+  if(!keys.length) { box.textContent="제출 답안이 없습니다."; return; }
+  const finalized=hostGrading?.finalized===true;
+  box.innerHTML=`<p class="muted">공백·문장부호·대소문자 차이는 자동 정규화했습니다. 같은 의미의 답변은 사회자가 같은 그룹으로 묶으세요. 이 영역은 사회자에게만 보입니다.</p>`+
+    keys.map(key=>{
+      const sample=unique.get(key)[0].answer;
+      const target=rootGroup(key,hostGroupMap);
+      const canonicalKeys=[...new Set(keys.map(other=>rootGroup(other,hostGroupMap)))].filter(other=>other!==key);
+      const selectedTarget=hostGroupMap[key]?target:"";
+      const options=canonicalKeys.map(other=>`<option value="${esc(other)}" ${other===selectedTarget?"selected":""}>${esc(unique.get(other)?.[0]?.answer||other)}</option>`).join("");
+      const currentLabel=unique.get(target)?.[0]?.answer||sample;
+      return `<div class="answer-row"><div class="answer-head"><strong>${esc(sample)}</strong><span>${unique.get(key).length}건</span></div><div class="tiny">현재 묶음: ${esc(currentLabel)}</div><label>같은 답변 그룹<select data-group-key="${esc(key)}" ${finalized?"disabled":""}><option value="" ${!selectedTarget?"selected":""}>독립 그룹 유지</option>${options}</select></label></div>`;
+    }).join("");
+  box.querySelectorAll("select[data-group-key]").forEach(sel=>sel.addEventListener("change",()=>{
+    const key=sel.dataset.groupKey;
+    if(sel.value) hostGroupMap[key]=sel.value; else delete hostGroupMap[key];
+    renderGrading();
+  }));
+}
+async function saveGrading(finalized) {
+  if(!hostRound || hostRound.phase!=="closed") throw Error("마감된 라운드에서만 채점을 저장할 수 있습니다.");
+  if(hostRound.questionType==="text" && hostAnswers.length!==hostRound.rosterTotal) throw Error("모든 서술형 답안을 불러온 뒤 진행하세요.");
+  const groups=Object.entries(hostGroupMap).map(([key,target])=>({key,target}));
+  await setDoc(pathGrading(hostCode,hostRound.id),{
+    groups,finalized:!!finalized,updatedAt:serverTimestamp()
+  });
+  hostGrading={groups,finalized:!!finalized};
+  setStatus("hostStatus",finalized?"채점을 확정했습니다. 이제 결과를 공개할 수 있습니다.":"서술형 그룹 임시 저장을 완료했습니다.");
+}
+function resultForTeam(team) {
+  const memberCount=team==="A"?hostRound.rosterA:hostRound.rosterB;
+  const rows=hostAnswers.filter(a=>a.team===team);
+  if(rows.length!==memberCount) throw Error(`${hostRound.teamNames[team]} 팀 답안이 전원 수집되지 않았습니다.`);
+  if(hostRound.questionType==="choice") {
+    const countA=rows.filter(a=>a.answer==="A").length, countB=rows.filter(a=>a.answer==="B").length;
+    const allMatch=countA===memberCount || countB===memberCount;
+    const selected=countA===memberCount?"A":countB===memberCount?"B":null;
+    const displayAnswer=selected?hostRound.options[selected==="A"?0:1]:"불일치";
+    return {memberCount,submittedCount:rows.length,allMatch,displayAnswer,
+      distribution:`${hostRound.options[0]} ${countA}명 · ${hostRound.options[1]} ${countB}명`,point:allMatch?1:0};
+  }
+  const dist=currentTextDistribution(team);
+  const allMatch=dist.length===1 && dist[0].count===memberCount;
+  return {memberCount,submittedCount:rows.length,allMatch,
+    displayAnswer:allMatch?dist[0].label:"불일치",
+    distribution:dist.map(x=>`${x.label} ${x.count}명`).join(" · "),point:allMatch?1:0};
+}
+async function revealRound() {
+  if(!hostRound || hostRound.phase!=="closed") throw Error("마감된 라운드가 없습니다.");
+  if(!hostGrading?.finalized) throw Error("먼저 채점을 확정하세요.");
+  if(hostAnswers.length!==hostRound.rosterTotal) throw Error("모든 답안을 확인한 뒤 공개하세요.");
+  const teamA=resultForTeam("A"), teamB=resultForTeam("B");
+  const resultRef=pathResult(hostCode,hostRound.id);
+  const batch=writeBatch(db);
+  batch.set(resultRef,{
+    questionId:hostRound.id,questionType:hostRound.questionType,
+    teamA,teamB,isPublic:true,revealedAt:serverTimestamp()
+  });
+  batch.update(pathRound(hostCode,hostRound.id),{phase:"revealed",revealedAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  batch.update(pathRoom(hostCode),{
+    status:"revealed",
+    scores:{A:hostRoom.scores.A+teamA.point,B:hostRoom.scores.B+teamB.point},
+    updatedAt:serverTimestamp()
+  });
+  await batch.commit();
+  setStatus("hostStatus",`결과 공개 완료. ${hostRound.teamNames.A} +${teamA.point}점 · ${hostRound.teamNames.B} +${teamB.point}점`);
+}
+function renderHost() {
+  const connected=!!hostRoom;
+  $("hostRoomControls").classList.toggle("hidden",!connected);
+  $("openScreen").disabled=!connected;
+  if(!connected) return;
+  $("teamAName").value=hostRoom.teamNames.A;
+  $("teamBName").value=hostRoom.teamNames.B;
+  const teamEditAllowed=["lobby","revealed"].includes(hostRoom.status);
+  $("teamAName").disabled=!teamEditAllowed;
+  $("teamBName").disabled=!teamEditAllowed;
+  $("saveTeamNames").disabled=!teamEditAllowed;
+  const visibleTeamNames=hostRound?.teamNames||hostRoom.teamNames;
+  $("hostTeamAName").textContent=visibleTeamNames.A;
+  $("hostTeamBName").textContent=visibleTeamNames.B;
+  $("hostScoreA").textContent=hostRoom.scores.A;
+  $("hostScoreB").textContent=hostRoom.scores.B;
+  $("hostPhase").className="phase "+(hostRoom.status==="open"?"open":hostRoom.status==="closed"?"closed":"");
+  $("hostPhase").lastElementChild.textContent=phaseLabel(hostRoom.status);
+  $("roundPhase").className="phase "+(hostRound?.phase==="open"?"open":hostRound?.phase==="closed"?"closed":"");
+  $("roundPhase").lastElementChild.textContent=hostRound?phaseLabel(hostRound.phase):"라운드 대기";
+  $("hostQuestionNumber").textContent=hostRound?`QUESTION ${String(hostRound.questionIndex+1).padStart(2,"0")} / ${QUESTIONS.length}`:"라운드 대기";
+  $("hostQuestionType").textContent=hostRound?(hostRound.questionType==="choice"?"일반 · A/B 선택":"스페셜 · 서술형"):"문제 대기";
+  $("hostQuestionText").textContent=hostRound?hostRound.questionText:"참가자 팀 배정을 마친 뒤 문제를 시작하세요.";
+  $("hostOptions").innerHTML=hostRound?.questionType==="choice"?hostRound.options.map((o,i)=>`<div class="option"><span>${i===0?"A":"B"}</span>${esc(o)}</div>`).join(""):"";
+  const total=hostRound?.submittedTotal||0, totalRoster=hostRound?.rosterTotal||0;
+  $("submittedTotal").textContent=`${total} / ${totalRoster}`;
+  $("submittedA").textContent=`${hostRound?.submittedA||0} / ${hostRound?.rosterA||0}`;
+  $("submittedB").textContent=`${hostRound?.submittedB||0} / ${hostRound?.rosterB||0}`;
+  $("submittedALabel").textContent=visibleTeamNames.A+" 제출";
+  $("submittedBLabel").textContent=visibleTeamNames.B+" 제출";
+  const submittedIds=new Set(hostStatuses.map(s=>s.id));
+  const missing=hostRoster.filter(p=>!submittedIds.has(p.id));
+  $("missingListTitle").textContent=hostRound?.phase==="invalidated"?"무효 라운드 당시 미제출자":"미제출자";
+  $("missingList").innerHTML=hostRound?(
+    missing.length?missing.map(p=>`<div>• ${esc(p.name)}</div>`).join(""):"전원 제출 완료"
+  ):"라운드 시작 전입니다.";
+  const canRetryInvalidated=hostRoom.status==="invalidated";
+  $("rosterRecoveryNote").classList.toggle("hidden",!canRetryInvalidated);
+  $("startRound").disabled=rosterActionPending||!(["lobby","revealed"].includes(hostRoom.status)||canRetryInvalidated)
+    ||(!canRetryInvalidated&&hostRoom.currentQuestionIndex>=QUESTIONS.length-1);
+  $("startRound").textContent=canRetryInvalidated?"무효된 문제 다시 시작":hostRoom.currentQuestionIndex<0?"첫 문제 시작":hostRoom.currentQuestionIndex>=QUESTIONS.length-1?"모든 문제 종료":"다음 문제 시작";
+  $("closeRound").disabled=!hostRound||hostRound.phase!=="open"||totalRoster===0||total!==totalRoster;
+  $("invalidateRound").disabled=!hostRound||hostRound.phase!=="open"||totalRoster===0||total>=totalRoster;
+  $("finalizeGrading").disabled=!hostRound||hostRound.phase!=="closed"||hostAnswers.length!==totalRoster||hostGrading?.finalized===true;
+  $("saveGradingDraft").disabled=!hostRound||hostRound.phase!=="closed"||hostRound.questionType!=="text"||hostAnswers.length!==totalRoster||hostGrading?.finalized===true;
+  $("revealRound").disabled=!hostRound||hostRound.phase!=="closed"||!hostGrading?.finalized||hostAnswers.length!==totalRoster;
+  $("participantList").innerHTML=hostParticipants.length?hostParticipants.map(p=>`
+    <div class="person"><div><strong>${esc(p.name)}</strong><small>${p.id.slice(0,6)} · ${p.team==="A"?esc(hostRoom.teamNames.A):p.team==="B"?esc(hostRoom.teamNames.B):"팀 미배정"}</small></div>
+      <select data-team-uid="${esc(p.id)}" aria-label="${esc(p.name)} 팀 배정" ${rosterActionPending||!["lobby","revealed","invalidated"].includes(hostRoom.status)?"disabled":""}>
+        <option value="" ${!p.team?"selected":""}>미배정</option>
+        <option value="A" ${p.team==="A"?"selected":""}>${esc(hostRoom.teamNames.A)}</option>
+        <option value="B" ${p.team==="B"?"selected":""}>${esc(hostRoom.teamNames.B)}</option>
+      </select>${canRetryInvalidated?`<button type="button" class="danger" style="grid-column:1/-1" data-remove-uid="${esc(p.id)}" ${rosterActionPending?"disabled":""}>현재 명단에서 삭제</button>`:""}</div>`).join(""):"<div class='wait'>아직 참가자가 없습니다.</div>";
+  $("participantList").querySelectorAll("select[data-team-uid]").forEach(sel=>sel.addEventListener("change",()=>runRosterAction(()=>assignTeam(sel.dataset.teamUid,sel.value))));
+  $("participantList").querySelectorAll("button[data-remove-uid]").forEach(btn=>btn.addEventListener("click",()=>runRosterAction(()=>removeInvalidatedParticipant(btn.dataset.removeUid))));
+  renderGrading();
+  if(hostResult) {
+    $("hostResult").innerHTML=`<div class="result-grid">
+      <div class="result-team a"><div class="label">${esc(hostRound?.teamNames.A||hostRoom.teamNames.A)}</div><b>${hostResult.teamA.point>0?"+1점":"0점"}</b><div class="tiny">${esc(hostResult.teamA.displayAnswer)} · ${esc(hostResult.teamA.distribution)}</div></div>
+      <div class="result-team b"><div class="label">${esc(hostRound?.teamNames.B||hostRoom.teamNames.B)}</div><b>${hostResult.teamB.point>0?"+1점":"0점"}</b><div class="tiny">${esc(hostResult.teamB.displayAnswer)} · ${esc(hostResult.teamB.distribution)}</div></div>
+    </div>`;
+  } else $("hostResult").textContent="아직 공개된 결과가 없습니다.";
+}
+async function runRosterAction(fn) {
+  if(rosterActionPending) return;
+  rosterActionPending=true;
+  renderHost();
+  try { await runHostAction(fn); }
+  finally { rosterActionPending=false; renderHost(); }
+}
+async function runHostAction(fn) {
+  try { await fn(); }
+  catch(e) { setStatus("hostStatus",e.message||e.code||"작업에 실패했습니다."); }
+}
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();setStatus("loginStatus","로그인 중…");
+  try {
+    const cred=await signInWithEmailAndPassword(hostAuth,$("adminEmail").value.trim(),$("adminPassword").value);
+    if(cred.user.uid!==ADMIN_UID) { await signOut(hostAuth); throw Error("관리자 권한이 없는 계정입니다."); }
+  } catch(err) { setStatus("loginStatus","로그인 실패: "+(err.message||err.code)); }
+});
+$("logout").onclick=()=>signOut(hostAuth);
+$("loadRoom").onclick=()=>runHostAction(loadHostRoom);
+$("createRoom").onclick=()=>runHostAction(createHostRoom);
+$("saveTeamNames").onclick=()=>runHostAction(saveTeamNames);
+$("startRound").onclick=()=>runRosterAction(startRound);
+$("closeRound").onclick=()=>runHostAction(closeRound);
+$("invalidateRound").onclick=()=>runHostAction(invalidateRound);
+$("finalizeGrading").onclick=()=>runHostAction(()=>saveGrading(true));
+$("saveGradingDraft").onclick=()=>runHostAction(()=>saveGrading(false));
+$("revealRound").onclick=()=>runHostAction(revealRound);
+$("copyPlayerUrl").onclick=()=>copyValue($("playerUrl").value,"hostStatus");
+$("copyScreenUrl").onclick=()=>copyValue($("screenUrl").value,"hostStatus");
+$("openScreen").onclick=()=>window.open($("screenUrl").value,"_blank","noopener");
+if(view==="host") onAuthStateChanged(hostAuth,async user=>{
+  hostUser=user||null;
+  if(!user) { $("hostLogin").classList.remove("hidden");$("hostDashboard").classList.add("hidden");return; }
+  if(user.uid!==ADMIN_UID) { await signOut(hostAuth);setStatus("loginStatus","관리자 권한이 없는 계정입니다.");return; }
+  $("hostLogin").classList.add("hidden");$("hostDashboard").classList.remove("hidden");
+  $("adminIdentity").textContent="인증된 관리자 UID: "+user.uid;
+  const code=roomCodeValid(initialRoomCode)?initialRoomCode:"BROTHERS";
+  $("roomCodeInput").value=code;
+  const snap=await getDoc(pathRoom(code));
+  if(snap.exists()) connectHostRoom(code);
+  else setStatus("hostStatus","관리자 인증 완료. 방이 없습니다. 새 방 만들기를 진행하세요.");
+});
+
+// ------------------------- PLAYER -------------------------
+let playerUser=null, playerCode=null, playerRoom=null, playerProfile=null, playerRound=null;
+let playerRoster=null, playerSubmission=null, playerResult=null;
+let playerRoomUnsubs=[], playerRoundUnsubs=[], playerActiveQid=null, playerPrivateQid=null, playerResultQid=null;
+function clearPlayerRoundListeners() {
+  playerRoundUnsubs.forEach(fn=>{try{fn();}catch{}});
+  playerRoundUnsubs=[];playerActiveQid=null;playerPrivateQid=null;playerResultQid=null;
+}
+function clearPlayerRoomListeners() {
+  playerRoomUnsubs.forEach(fn=>{try{fn();}catch{}});
+  playerRoomUnsubs=[];clearPlayerRoundListeners();
+}
+function connectPlayerRound(qid) {
+  if(playerActiveQid===qid)return;
+  clearPlayerRoundListeners();
+  playerRound=null;playerRoster=null;playerSubmission=null;playerResult=null;playerActiveQid=qid;
+  if($("playerText")) $("playerText").value="";
+  if(!qid){renderPlayer();return;}
+  playerRoundUnsubs.push(onSnapshot(pathRound(playerCode,qid),snap=>{
+    playerRound=snap.exists()?{id:snap.id,...snap.data()}:null;
+    if(playerRound && playerPrivateQid!==qid) {
+      playerPrivateQid=qid;
+      playerRoundUnsubs.push(onSnapshot(pathRosterMember(playerCode,qid,playerUser.uid),s=>{playerRoster=s.exists()?s.data():null;renderPlayer();}));
+      playerRoundUnsubs.push(onSnapshot(pathStatus(playerCode,qid,playerUser.uid),s=>{playerSubmission=s.exists()?s.data():null;renderPlayer();}));
+    }
+    if(playerRound?.phase==="revealed" && playerResultQid!==qid) {
+      playerResultQid=qid;
+      playerRoundUnsubs.push(onSnapshot(pathResult(playerCode,qid),s=>{playerResult=s.exists()?s.data():null;renderPlayer();}));
+    }
+    renderPlayer();
+  },err=>setStatus("playerStatus","문제 연결 실패: "+err.code)));
+}
+function connectPlayerRoom(code) {
+  clearPlayerRoomListeners();playerCode=code;playerRoom=null;playerProfile=null;playerRound=null;playerRoster=null;playerSubmission=null;
+  const roomRef=pathRoom(code);
+  playerRoomUnsubs.push(onSnapshot(roomRef,snap=>{
+    playerRoom=snap.exists()?snap.data():null;
+    if((playerRoom?.currentQuestionId||null)!==playerActiveQid) connectPlayerRound(playerRoom?.currentQuestionId||null);
+    renderPlayer();
+  },err=>setStatus("joinStatus","방 연결 실패: "+err.code)));
+  playerRoomUnsubs.push(onSnapshot(pathParticipant(code,playerUser.uid),snap=>{
+    playerProfile=snap.exists()?snap.data():null;renderPlayer();
+  },err=>setStatus("playerStatus","참가자 정보 조회 실패: "+err.code)));
+}
+async function joinPlayer() {
+  const code=$("playerRoomCode").value.trim().toUpperCase();
+  const name=$("playerName").value.trim();
+  if(!roomCodeValid(code)) throw Error("방 코드를 확인하세요.");
+  if(!name || name.length>16) throw Error("이름을 1~16자로 입력하세요.");
+  const roomSnap=await getDoc(pathRoom(code));
+  if(!roomSnap.exists()) throw Error("존재하지 않는 방입니다.");
+  const profileRef=pathParticipant(code,playerUser.uid);
+  const profileSnap=await getDoc(profileRef);
+  if(profileSnap.exists()) {
+    playerProfile=profileSnap.data();
+  } else {
+    if(!["lobby","revealed","invalidated"].includes(roomSnap.data().status)) throw Error("라운드가 진행 중입니다. 이번 문제 명단은 이미 확정되어 새 참가자를 받을 수 없습니다.");
+    await setDoc(profileRef,{uid:playerUser.uid,name,team:null,joinedAt:serverTimestamp()});
+  }
+  connectPlayerRoom(code);
+  const u=new URL(location.href);u.searchParams.set("view","player");u.searchParams.set("room",code);history.replaceState({},"",u);
+  setStatus("joinStatus","참가 등록을 완료했습니다.");
+}
+async function submitPlayerAnswer(answer) {
+  if(!playerRoom||!playerRound||!playerRoster) throw Error("이번 라운드의 참가 명단에 포함되어 있지 않습니다.");
+  const qid=playerRound.id, uid=playerUser.uid;
+  if(playerRound.phase!=="open") throw Error("제출 시간이 아닙니다.");
+  if(playerSubmission) throw Error("이미 제출했습니다.");
+  const frozenTeam=playerRoster.team;
+  if(!["A","B"].includes(frozenTeam)) throw Error("팀 배정이 올바르지 않습니다.");
+  if(playerRound.questionType==="choice"&&!["A","B"].includes(answer)) throw Error("선택지를 다시 확인하세요.");
+  if(playerRound.questionType==="text"&&(typeof answer!=="string"||!answer.trim()||answer.trim().length>100)) throw Error("답변은 1~100자로 입력하세요.");
+
+  // Answer, status marker and atomic progress increments are one Firestore batch.
+  // The rules require both private documents to exist after this same batch.
+  const batch=writeBatch(db);
+  batch.set(pathAnswer(playerCode,qid,uid),{
+    uid,team:frozenTeam,type:playerRound.questionType,
+    answer:playerRound.questionType==="text"?answer.trim():answer,
+    submittedAt:serverTimestamp()
+  });
+  batch.set(pathStatus(playerCode,qid,uid),{uid,submittedAt:serverTimestamp()});
+  const progress={submittedTotal:increment(1),updatedAt:serverTimestamp()};
+  if(frozenTeam==="A") progress.submittedA=increment(1);
+  else progress.submittedB=increment(1);
+  batch.update(pathRound(playerCode,qid),progress);
+  await batch.commit();
+  setStatus("playerStatus","답변 제출이 완료되었습니다.");
+}
+function renderPlayer() {
+  $("joinPanel").classList.toggle("hidden",!!playerProfile);
+  $("playerGame").classList.toggle("hidden",!playerProfile);
+  if(!playerProfile)return;
+  const playerTeamNames=playerRound?.teamNames||playerRoom?.teamNames||{A:"A팀",B:"B팀"};
+  $("playerTeam").textContent=playerProfile.team==="A"?playerTeamNames.A:playerProfile.team==="B"?playerTeamNames.B:"팀 배정 대기";
+  if(!playerRoom) { $("playerWait").textContent="방 정보를 불러오는 중입니다.";return; }
+  if(!playerRound) { $("playerQuestionText").textContent="사회자가 문제를 시작할 때까지 기다려 주세요."; $("playerWait").textContent="다음 라운드를 기다리는 중입니다.";return; }
+  const q=playerRound;
+  $("playerPhase").className="phase "+(q.phase==="open"?"open":q.phase==="closed"?"closed":"");
+  $("playerPhase").lastElementChild.textContent=phaseLabel(q.phase);
+  $("playerQuestionNumber").textContent=`QUESTION ${String(q.questionIndex+1).padStart(2,"0")} / ${QUESTIONS.length}`;
+  $("playerQuestionType").textContent=q.questionType==="choice"?"일반 · A/B 선택":"스페셜 · 서술형";
+  $("playerQuestionText").textContent=q.questionText;
+  const invalidated=q.phase==="invalidated";
+  const canAnswer=q.phase==="open"&&!!playerRoster&&!playerSubmission;
+  $("playerOptions").innerHTML=q.questionType==="choice"?q.options.map((o,i)=>`<button class="option" data-choice="${i===0?"A":"B"}"><span>${i===0?"A":"B"}</span>${esc(o)}</button>`).join(""):"";
+  $("playerOptions").classList.toggle("hidden",q.questionType!=="choice"||!canAnswer);
+  $("playerTextWrap").classList.toggle("hidden",q.questionType!=="text"||!canAnswer);
+  $("playerSubmitted").classList.toggle("hidden",invalidated||!playerSubmission);
+  $("playerWait").classList.toggle("hidden",!invalidated&&(canAnswer||!!playerSubmission||q.phase==="revealed"));
+  if(invalidated) $("playerWait").textContent="라운드가 무효 처리되었습니다. 제출된 답안은 공개되지 않으며, 같은 문제의 재시작을 기다려 주세요.";
+  else if(!playerRoster) $("playerWait").textContent="이번 라운드 명단에 포함되지 않았습니다. 다음 문제부터 참가할 수 있습니다.";
+  else if(!playerProfile.team) $("playerWait").textContent="사회자의 팀 배정을 기다리는 중입니다.";
+  else if(q.phase==="open"&&!playerSubmission) $("playerWait").textContent="답변을 선택하거나 입력해 제출하세요.";
+  else if(q.phase==="closed") $("playerWait").textContent="제출이 마감되었습니다. 결과 공개를 기다려 주세요.";
+  if(playerResult && q.phase==="revealed") {
+    $("playerPublicResult").classList.remove("hidden");
+    $("playerPublicResult").innerHTML=renderPublicResult(playerResult,playerRound.teamNames);
+  } else $("playerPublicResult").classList.add("hidden");
+  $("playerOptions").querySelectorAll("button[data-choice]").forEach(btn=>btn.addEventListener("click",()=>runPlayerAction(()=>submitPlayerAnswer(btn.dataset.choice))));
+}
+function runPlayerAction(fn) { fn().catch(e=>setStatus("playerStatus",e.message||e.code||"제출 실패")); }
+$("joinRoom").onclick=()=>joinPlayer().catch(e=>setStatus("joinStatus",e.message||e.code||"참가 등록 실패"));
+$("submitText").onclick=()=>runPlayerAction(()=>submitPlayerAnswer($("playerText").value));
+if(view==="player") onAuthStateChanged(playerAuth,async user=>{
+  if(!user) { try{await signInAnonymously(playerAuth);}catch(e){setStatus("joinStatus","익명 인증 실패: "+e.code);} return; }
+  playerUser=user;
+  const code=roomCodeValid(initialRoomCode)?initialRoomCode:"BROTHERS";
+  $("playerRoomCode").value=code;
+  const profile=await getDoc(pathParticipant(code,user.uid)).catch(()=>null);
+  if(profile?.exists()) { playerProfile=profile.data();connectPlayerRoom(code); }
+  else { $("joinPanel").classList.remove("hidden"); }
+});
+
+// ------------------------- AUDIENCE SCREEN -------------------------
+let screenUser=null,screenCode=null,screenRoom=null,screenRound=null,screenResult=null;
+let screenRoomUnsubs=[],screenRoundUnsubs=[],screenActiveQid=null,screenResultQid=null;
+function clearScreenRoundListeners(){
+  screenRoundUnsubs.forEach(fn=>{try{fn();}catch{}});
+  screenRoundUnsubs=[];screenActiveQid=null;screenResultQid=null;
+}
+function clearScreenRoomListeners(){
+  screenRoomUnsubs.forEach(fn=>{try{fn();}catch{}});
+  screenRoomUnsubs=[];clearScreenRoundListeners();
+}
+function connectScreenRound(qid) {
+  if(screenActiveQid===qid)return;
+  clearScreenRoundListeners();screenRound=null;screenResult=null;screenActiveQid=qid;
+  if(!qid){renderScreen();return;}
+  screenRoundUnsubs.push(onSnapshot(pathRound(screenCode,qid),snap=>{
+    screenRound=snap.exists()?{id:snap.id,...snap.data()}:null;
+    if(screenRound?.phase==="revealed" && screenResultQid!==qid) {
+      screenResultQid=qid;
+      screenRoundUnsubs.push(onSnapshot(pathResult(screenCode,qid),r=>{screenResult=r.exists()?r.data():null;renderScreen();}));
+    }
+    renderScreen();
+  },err=>setStatus("screenSubtitle","스크린 연결 실패: "+err.code)));
+}
+function connectScreenRoom(code) {
+  clearScreenRoomListeners();screenCode=code;
+  screenRoomUnsubs.push(onSnapshot(pathRoom(code),snap=>{
+    screenRoom=snap.exists()?snap.data():null;
+    if((screenRoom?.currentQuestionId||null)!==screenActiveQid) connectScreenRound(screenRoom?.currentQuestionId||null);
+    renderScreen();
+  },err=>setStatus("screenSubtitle","방 연결 실패: "+err.code)));
+}
+function renderPublicResult(result,names) {
+  return `<div class="result-banner"><strong>최종 결과</strong><div class="result-grid">
+    <div class="result-team a"><div class="label">${esc(names.A)}</div><b>${result.teamA.point?"+1점":"0점"}</b><div>${esc(result.teamA.displayAnswer)}</div><div class="tiny">${esc(result.teamA.distribution)}</div></div>
+    <div class="result-team b"><div class="label">${esc(names.B)}</div><b>${result.teamB.point?"+1점":"0점"}</b><div>${esc(result.teamB.displayAnswer)}</div><div class="tiny">${esc(result.teamB.distribution)}</div></div>
+  </div></div>`;
+}
+function renderScreen() {
+  if(!screenRoom) { $("screenSubtitle").textContent="방 정보를 불러오지 못했습니다. 방 코드와 연결 상태를 확인하세요.";return; }
+  const screenTeamNames=screenRound?.teamNames||screenRoom.teamNames;
+  $("screenTeamA").textContent=screenTeamNames.A;
+  $("screenTeamB").textContent=screenTeamNames.B;
+  $("screenScoreA").textContent=screenRoom.scores.A;
+  $("screenScoreB").textContent=screenRoom.scores.B;
+  if(!screenRound) {
+    $("screenQuestionNumber").textContent="ROUND WAITING";
+    $("screenQuestionType").textContent="진행 대기";
+    $("screenQuestionText").textContent="사회자가 문제를 시작할 때까지 기다려 주세요.";
+    $("screenSubtitle").textContent="참가자 접속 및 팀 배정 중";
+    $("screenOptions").innerHTML="";
+    $("screenProgressA").textContent="0 / 0";$("screenProgressB").textContent="0 / 0";
+    $("screenBarA").style.width="0%";$("screenBarB").style.width="0%";
+    $("screenResults").classList.add("hidden");return;
+  }
+  const q=screenRound;
+  $("screenQuestionNumber").textContent=`QUESTION ${String(q.questionIndex+1).padStart(2,"0")} / ${QUESTIONS.length}`;
+  $("screenQuestionType").textContent=q.questionType==="choice"?"일반 · A/B 선택":"스페셜 · 서술형";
+  $("screenQuestionText").textContent=q.questionText;
+  $("screenOptions").innerHTML=q.questionType==="choice"?q.options.map((o,i)=>`<div class="option"><span>${i===0?"A":"B"}</span>${esc(o)}</div>`).join(""):"";
+  $("screenSubtitle").textContent=q.phase==="invalidated"
+    ?"라운드 무효 처리 · 제출 답안 비공개 · 같은 문제 재시작 대기"
+    :phaseLabel(q.phase);
+  $("screenProgressA").textContent=`${q.submittedA} / ${q.rosterA}`;
+  $("screenProgressB").textContent=`${q.submittedB} / ${q.rosterB}`;
+  $("screenBarA").style.width=(q.rosterA?q.submittedA/q.rosterA*100:0)+"%";
+  $("screenBarB").style.width=(q.rosterB?q.submittedB/q.rosterB*100:0)+"%";
+  if(q.phase==="revealed"&&screenResult) {
+    $("screenResults").classList.remove("hidden");
+    $("screenResults").innerHTML=renderPublicResult(screenResult,screenRound.teamNames);
+  } else $("screenResults").classList.add("hidden");
+}
+$("fullscreenBtn").onclick=async()=>{
+  try { if(!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen(); }
+  catch { setStatus("screenSubtitle","전체화면 전환은 브라우저 메뉴에서 실행해 주세요."); }
+};
+if(view==="screen") onAuthStateChanged(screenAuth,async user=>{
+  if(!user) { try{await signInAnonymously(screenAuth);}catch(e){setStatus("screenSubtitle","스크린 인증 실패: "+e.code);} return; }
+  screenUser=user;
+  if(roomCodeValid(initialRoomCode)) connectScreenRoom(initialRoomCode);
+});
+
+// ------------------------- VIEW BOOT -------------------------
+if(view==="host") {
+  showOnly("hostApp");
+} else if(view==="player") {
+  showOnly("playerApp");
+} else {
+  showOnly("screenApp");
+}
+</script>
+</body>
+</html>
