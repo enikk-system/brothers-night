@@ -8,7 +8,7 @@ const src=new URL(document.currentScript.src);
 const hub=new URL("../recreation.html",src);
 const KEY="bn-recreation-private-key-v1",UNLOCK="bn-recreation-pin-v1",BOARD="brothers-night-scoreboard-v2",TEAMSET="bn-recreation-team-configured-v1";
 const PIN_HASH="b8d3db5ee15e3be377f8cf175689348daa5818855aa07b095b9d4428d1127870";
-const gameIndex={price:0,isim:1,mosaic:2,car:3};
+const gameIndex={price:0,isim:1,mosaic:2,car:3,yang:4};
 const HASH=/^[A-Za-z0-9_-]{43}$/;
 function readSession(k){try{return sessionStorage.getItem(k)}catch{return null}}
 function keyPresent(){return HASH.test(readSession(KEY)||"")}
@@ -50,11 +50,11 @@ async function unlock(pin){
 }
 function requireHost(){if(isUnlocked())return true;location.replace(hub.href);return false}
 const scoreOK=n=>Number.isInteger(n)&&n>=0&&n<=999999;
-function fresh(){return {v:2,names:{A:"A팀",B:"B팀"},scores:Array.from({length:4},()=>({A:0,B:0})),game:0,final:false,timer:{duration:60,remaining:60,end:null,show:false}}}
+function fresh(){return {v:2,names:{A:"A팀",B:"B팀"},scores:Array.from({length:5},()=>({A:0,B:0})),game:0,final:false,timer:{duration:60,remaining:60,end:null,show:false}}}
 function validBoard(s){
- return s&&s.v===2&&s.names&&["A","B"].every(t=>typeof s.names[t]==="string"&&s.names[t].trim()&&s.names[t].length<=30)&&Array.isArray(s.scores)&&s.scores.length===4&&s.scores.every(x=>x&&scoreOK(x.A)&&scoreOK(x.B))&&Number.isInteger(s.game)&&s.game>=0&&s.game<4&&typeof s.final==="boolean"&&s.timer&&Number.isInteger(s.timer.duration)&&s.timer.duration>=1&&s.timer.duration<=3600&&Number.isInteger(s.timer.remaining)&&s.timer.remaining>=0&&s.timer.remaining<=3600&&(s.timer.end===null||(Number.isFinite(s.timer.end)&&s.timer.end>=0))&&typeof s.timer.show==="boolean";
+ return s&&s.v===2&&s.names&&["A","B"].every(t=>typeof s.names[t]==="string"&&s.names[t].trim()&&s.names[t].length<=30)&&Array.isArray(s.scores)&&[4,5].includes(s.scores.length)&&s.scores.every(x=>x&&scoreOK(x.A)&&scoreOK(x.B))&&Number.isInteger(s.game)&&s.game>=0&&s.game<s.scores.length&&typeof s.final==="boolean"&&s.timer&&Number.isInteger(s.timer.duration)&&s.timer.duration>=1&&s.timer.duration<=3600&&Number.isInteger(s.timer.remaining)&&s.timer.remaining>=0&&s.timer.remaining<=3600&&(s.timer.end===null||(Number.isFinite(s.timer.end)&&s.timer.end>=0))&&typeof s.timer.show==="boolean";
 }
-function getBoard(){const raw=localStorage.getItem(BOARD);if(!raw)return fresh();let state=JSON.parse(raw);if(!validBoard(state))throw Error("공통 점수판 저장본을 읽을 수 없습니다. 점수판에서 백업을 확인하세요.");return state}
+function getBoard(){const raw=localStorage.getItem(BOARD);if(!raw)return fresh();let state=JSON.parse(raw);if(!validBoard(state))throw Error("공통 점수판 저장본을 읽을 수 없습니다. 점수판에서 백업을 확인하세요.");while(state.scores.length<5)state.scores.push({A:0,B:0});return state}
 function getTeamNames(){const n=getBoard().names;return {A:n.A.trim().slice(0,14)||"A팀",B:n.B.trim().slice(0,14)||"B팀"}}
 function teamsConfigured(){try{return localStorage.getItem(TEAMSET)==="1"}catch{return false}}
 function setTeamNames(a,b){
