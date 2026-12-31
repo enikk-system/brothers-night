@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>형제들의 밤 · TEAM SCOREBOARD</title>
+<style>
+:root{color-scheme:dark;--bg:#101614;--panel:#1d2723;--border:#52604e;--gold:#f2ce83;--muted:#aabaad;--a:#f4a475;--b:#a0d6d0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#283328,#101614 58%);color:#f6f1dc;font-family:system-ui,"Malgun Gothic",sans-serif;min-height:100vh}button,input,select{font:inherit}button,input,select{border:1px solid var(--border);border-radius:7px;background:#111c17;color:#f6f1dc;padding:.65rem .9rem}button{cursor:pointer;font-weight:700}button:hover{border-color:var(--gold);color:var(--gold)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--gold);color:#241d10;border-color:var(--gold)}.primary:hover{color:#241d10;background:#ffe8ac}.minor{font-size:.86rem}.danger{color:#f6b6aa}.wrap{max-width:1120px;margin:auto;padding:24px}header,.bar,.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header{justify-content:space-between;margin-bottom:24px}.stamp{letter-spacing:.18em;color:var(--gold);font-size:.72rem;font-weight:800}h1{margin:.2rem 0;font-size:clamp(1.7rem,4vw,2.5rem)}h2{font-size:1.07rem;margin:0 0 12px;color:var(--gold)}p{color:var(--muted);line-height:1.5}.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:20px;margin-bottom:15px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:12px}.scorecard{border:1px solid var(--border);border-top:5px solid var(--a);padding:18px;border-radius:11px;background:#151d19;min-width:0}.scorecard.b{border-top-color:var(--b)}.scorecard label{display:block;font-size:.85rem;color:var(--muted)}.scorecard input{width:100%;max-width:240px;margin:7px 0}.number{font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.04em;font-size:clamp(2.8rem,7vw,4.7rem);line-height:1.1}.scorecard.a .number{color:var(--a)}.scorecard.b .number{color:var(--b)}.games{display:flex;flex-wrap:wrap;gap:8px}.games button.active{color:#251e0e;background:var(--gold);border-color:var(--gold)}.gameEdit{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.edit{padding:14px;border:1px solid var(--border);border-radius:9px;min-width:0}.edit input{width:105px;min-width:0}.edit strong{display:block;margin-bottom:9px}.edit .row{gap:7px}.edit .row button{min-width:48px}.table{overflow:auto}table{width:100%;border-collapse:collapse;min-width:320px}th,td{text-align:center;padding:11px 8px;border-bottom:1px solid #38483b}th:first-child,td:first-child{text-align:left}tfoot{font-weight:800;color:var(--gold)}.status{min-height:1.4em;color:var(--muted);font-size:.86rem;margin-top:8px}.timer{font-variant-numeric:tabular-nums;font-size:2.6rem;font-weight:800;color:var(--gold);min-width:120px}.small{font-size:.85rem;color:var(--muted)}.spacer{flex:1}.mode{font-size:.82rem;background:#111c17;color:var(--gold);padding:7px 10px;border:1px solid var(--border);border-radius:25px}.audience{min-height:100vh;display:flex;flex-direction:column;padding:clamp(15px,4vw,60px);gap:3vh}.audience header{margin:0}.audience header h1{font-size:clamp(1.6rem,4vw,4rem)}.audience .summary{flex:1;min-height:35vh;gap:3vw}.audience .scorecard{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2vh;padding:3vw;text-align:center;overflow:hidden}.audience .team{font-size:clamp(1.6rem,5vw,4rem);font-weight:800;overflow-wrap:anywhere}.audience .number{font-size:clamp(4.8rem,20vw,18rem);line-height:.95}.audience .subscore{font-size:clamp(1rem,2.4vw,2.4rem);color:var(--muted)}.audience .foot{display:flex;justify-content:space-between;gap:2vw;align-items:center;flex-wrap:wrap}.audience .gameNow{font-size:clamp(1.2rem,3vw,3.3rem);font-weight:800;color:var(--gold)}.audience .timer{font-size:clamp(2rem,7vw,6rem)}.audience .result{font-size:clamp(1.4rem,4vw,4rem);font-weight:900;text-align:center;color:var(--gold);overflow-wrap:anywhere}.audience .fs{opacity:.65}.hidden{display:none!important}@media(max-width:650px){.wrap{padding:14px}.panel{padding:13px}.edit{padding:10px}.gameEdit{grid-template-columns:1fr}.scorecard{padding:12px}.audience .summary{gap:8px}.audience .number{font-size:24vw}.audience .team{font-size:6vw}.audience .scorecard{padding:12px}.audience .result{font-size:6vw}.audience .foot{justify-content:center}.audience .gameNow{font-size:5vw}}
+.audience{height:100dvh;min-height:0;padding:clamp(14px,3vh,40px) clamp(14px,4vw,60px);gap:clamp(8px,2vh,22px);overflow:hidden}.audience header{flex-shrink:0}.audience .summary{min-height:0;flex:1 1 0}.audience .scorecard{min-height:0;gap:clamp(6px,1.5vh,18px);padding:clamp(8px,2vh,28px)}.audience .team{font-size:clamp(1.1rem,min(5vw,7vh),4rem)}.audience .number{font-size:clamp(1.7rem,min(20vw,28vh,calc(68vw / var(--digits,1))),13rem);line-height:.95}.audience .subscore{font-size:clamp(.8rem,min(2.4vw,3.5vh),2rem);overflow-wrap:anywhere}.audience .result{font-size:clamp(1.2rem,min(4vw,6vh),3.5rem);flex-shrink:0}.audience .foot{flex-shrink:0}.audience .gameNow{font-size:clamp(1rem,min(3vw,5vh),2.8rem)}.audience .timer{font-size:clamp(1.6rem,min(7vw,8vh),4.5rem)}.audience #screenLink:empty{display:none}.summary,.gameEdit{grid-template-columns:repeat(3,minmax(0,1fr))}.scorecard.c{border-color:#b89cff}.scorecard.c .number{color:#b89cff}.scorecard{min-width:0;overflow-wrap:anywhere}@media(max-width:700px){.gameEdit{grid-template-columns:1fr}}
+</style></head><body>
+<main id="host" class="wrap hidden">
+<header><div><div class="stamp">2026 → 2027 · BROTHERS' NIGHT</div><h1>형제들의 밤 공통 점수판</h1><div class="small">네 종목 점수를 수동으로 입력하고 한 화면에 합산</div></div><button class="primary" id="openScreen">관객용 화면 열기 ↗</button></header>
+<section class="panel"><h2>누적 점수 · 팀 이름</h2><div class="summary"><div class="scorecard a"><label for="teamA">A팀 이름</label><input id="teamA" maxlength="14" value="A팀"><div id="totalA" class="number">0</div></div><div class="scorecard b"><label for="teamB">B팀 이름</label><input id="teamB" maxlength="14" value="B팀"><div id="totalB" class="number">0</div></div><div class="scorecard c"><label for="teamC">C팀 이름</label><input id="teamC" maxlength="14" value="C팀"><div id="totalC" class="number">0</div></div></div><div class="bar" style="margin-top:12px"><button id="saveNames">팀 이름 반영</button><span class="small">점수는 종목별로 관리되며 자동 합산됩니다.</span></div></section>
+<section class="panel"><h2>현재 경기 · 종목별 점수 입력</h2><div id="games" class="games"></div><div class="gameEdit"><div class="edit"><strong id="editNameA">A팀</strong><div class="row"><button data-add="A,-1">−1</button><button data-add="A,1">+1</button><label for="scoreA" class="small">점수</label><input id="scoreA" type="number" min="0" max="999999" step="1" inputmode="numeric"><button data-set="A">반영</button></div></div><div class="edit"><strong id="editNameB">B팀</strong><div class="row"><button data-add="B,-1">−1</button><button data-add="B,1">+1</button><label for="scoreB" class="small">점수</label><input id="scoreB" type="number" min="0" max="999999" step="1" inputmode="numeric"><button data-set="B">반영</button></div></div><div class="edit"><strong id="editNameC">C팀</strong><div class="row"><button data-add="C,-1">−1</button><button data-add="C,1">+1</button><label for="scoreC" class="small">점수</label><input id="scoreC" type="number" min="0" max="999999" step="1" inputmode="numeric"><button data-set="C">반영</button></div></div></div><div class="bar" style="margin-top:12px"><button id="undo">↶ 마지막 점수 수정 취소</button><span class="small">각 게임의 최종 점수를 옮겨 적거나 +1/−1로 진행하시오.</span></div></section>
+<section class="panel"><h2>전체 경기 결과</h2><div class="table"><table><thead><tr><th>종목</th><th id="colA">A팀</th><th id="colB">B팀</th><th id="colC">C팀</th></tr></thead><tbody id="rows"></tbody><tfoot><tr><td>합계</td><td id="sumA">0</td><td id="sumB">0</td><td id="sumC">0</td></tr></tfoot></table></div><div class="bar" style="margin-top:14px"><button id="final" class="primary">최종 결과 공개</button><button id="normal">경기 화면으로 돌아가기</button><span class="mode" id="currentMode">진행 중</span></div></section>
+<section class="panel"><h2>진행 타이머 (선택)</h2><div class="row"><div class="timer" id="hostTimer">01:00</div><label for="seconds" class="small">초</label><input type="number" id="seconds" value="60" min="1" max="3600" style="width:92px"><button id="setTime">설정</button><button id="startTimer">시작 / 계속</button><button id="pauseTimer">일시정지</button><button id="resetTimer">초기화</button><label><input id="showTimer" type="checkbox"> 관객에 표시</label></div></section>
+<section class="panel"><h2>저장 및 복구</h2><div class="bar"><button id="backup">점수 백업 JSON 저장</button><button id="importBtn">백업 불러오기</button><input type="file" id="importFile" accept=".json,application/json" hidden><span class="spacer"></span><button id="resetAll" class="danger">전체 점수 초기화</button></div><div id="status" class="status" aria-live="polite"></div><div class="small">같은 PC·브라우저에서 관객용 창을 별도 화면에 띄우고, 종목 전환 때 점수를 확인하시오. 인터넷이나 Firebase 없이 작동합니다. 자동 저장과 별도로 JSON 백업을 권장합니다.</div></section>
+</main>
+<main id="screen" class="audience hidden">
+<header><div><div class="stamp">BROTHERS' NIGHT · TEAM MATCH</div><h1>형제들의 밤</h1></div><button id="fullscreen" class="fs minor">전체 화면 ⛶</button></header>
+<div class="summary"><div class="scorecard a"><div id="screenNameA" class="team">A팀</div><div id="screenA" class="number">0</div><div id="screenGameA" class="subscore"></div></div><div class="scorecard b"><div id="screenNameB" class="team">B팀</div><div id="screenB" class="number">0</div><div id="screenGameB" class="subscore"></div></div><div class="scorecard c"><div id="screenNameC" class="team">C팀</div><div id="screenC" class="number">0</div><div id="screenGameC" class="subscore"></div></div></div>
+<div id="screenResult" class="result hidden"></div><div class="foot"><div id="screenGame" class="gameNow">사회자 연결 대기</div><div id="screenTimer" class="timer hidden">01:00</div></div><div id="screenLink" class="small">사회자 화면에서 ‘관객용 화면 열기’를 사용하시오.</div>
+</main>
+<script src="./common3.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), KEY='brothers-night-scoreboard-3-v1',
+GAMES=['높은 가격 맞추기','이심전심','모자이크 게임','자동차 브랜드 맞히기'];
+const scoreOK=n=>Number.isInteger(n)&&n>=0&&n<=999999;
+const clone=x=>JSON.parse(JSON.stringify(x));
+const defaults=()=>({v:3,names:{A:'A팀',B:'B팀',C:'C팀'},scores:GAMES.map(()=>({A:0,B:0,C:0})),game:0,final:false,timer:{duration:60,remaining:60,end:null,show:false}});
+const validate=x=>{
+ if(!x||x.v!==3||!x.names||!['A','B','C'].every(k=>typeof x.names[k]==='string'&&x.names[k].trim()&&x.names[k].length<=30)||!Array.isArray(x.scores)||x.scores.length!==4||!x.scores.every(s=>s&&scoreOK(s.A)&&scoreOK(s.B)&&scoreOK(s.C))||!Number.isInteger(x.game)||x.game<0||x.game>=x.scores.length||typeof x.final!=='boolean')throw Error('지원하지 않는 점수판 백업입니다.');
+ const t=x.timer;
+ if(!t||!Number.isInteger(t.duration)||t.duration<1||t.duration>3600||!Number.isInteger(t.remaining)||t.remaining<0||t.remaining>3600||!(t.end===null||(Number.isFinite(t.end)&&t.end>=0))||typeof t.show!=='boolean')throw Error('타이머 값이 잘못되었습니다.');
+ return {v:3,names:{A:x.names.A.trim(),B:x.names.B.trim(),C:x.names.C.trim()},scores:x.scores.map(s=>({A:s.A,B:s.B,C:s.C})),game:x.game,final:x.final,timer:{duration:t.duration,remaining:t.remaining,end:t.end,show:t.show}};
+};
+let state=defaults(),undoStack=[],popup=null,storeOK=true;
+const isScreen=location.hash==='#screen';
+function remaining(s){return s.timer.end===null?s.timer.remaining:Math.max(0,Math.min(s.timer.duration,Math.ceil((s.timer.end-Date.now())/1000)))}
+const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+const total=(s,k)=>s.scores.reduce((a,x)=>a+x[k],0);
+function status(s){$('status').textContent=s}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storeOK=true}catch{storeOK=false}}
+function broadcast(){if(popup&&!popup.closed)popup.postMessage({type:'bn-score-display',state:clone(state)},location.origin)}
+function changed(msg){save();renderHost();broadcast();status(msg+(storeOK?' · 자동 저장 완료':' · 자동 저장 불가: JSON으로 백업하시오.'))}
+function renderHost(){
+ for(const k of ['A','B','C']){$('total'+k).textContent=total(state,k).toLocaleString('ko-KR');$('sum'+k).textContent=total(state,k).toLocaleString('ko-KR');$('col'+k).textContent=state.names[k];$('editName'+k).textContent=state.names[k];$('score'+k).value=state.scores[state.game][k]}
+ $('games').replaceChildren(...GAMES.map((g,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+g;b.classList.toggle('active',i===state.game);b.setAttribute('aria-pressed',i===state.game);b.onclick=()=>{state.game=i;state.final=false;changed(g+' 선택')};return b}));
+ $('rows').replaceChildren(...GAMES.map((g,i)=>{const tr=document.createElement('tr');[g,state.scores[i].A,state.scores[i].B,state.scores[i].C].forEach(v=>{const td=document.createElement('td');td.textContent=typeof v==='number'?v.toLocaleString('ko-KR'):v;tr.append(td)});return tr}));
+ $('currentMode').textContent=state.final?'최종 결과 공개 중':'진행 중';$('undo').disabled=!undoStack.length;$('showTimer').checked=state.timer.show;$('hostTimer').textContent=fmt(remaining(state));
+}
+function renderScreen(s){
+ for(const k of ['A','B','C']){$('screenName'+k).textContent=s.names[k];$('screen'+k).textContent=total(s,k).toLocaleString('ko-KR');$('screen'+k).style.setProperty('--digits',Math.max(1,$('screen'+k).textContent.length));$('screenGame'+k).textContent=s.final?'누적 점수':GAMES[s.game]+' · '+s.scores[s.game][k].toLocaleString('ko-KR')+'점'}
+ $('screenGame').textContent=s.final?'TEAM MATCH · FINAL RESULT':'현재 경기 · '+GAMES[s.game];
+ const high=Math.max(...['A','B','C'].map(k=>total(s,k))),winners=['A','B','C'].filter(k=>total(s,k)===high);
+ $('screenResult').textContent=winners.length===3?'세 팀 무승부!':winners.map(k=>s.names[k]).join(' · ')+(winners.length===1?' 승리!':' 공동 1위!');
+ $('screenResult').classList.toggle('hidden',!s.final);$('screenTimer').classList.toggle('hidden',!s.timer.show||s.final);$('screenTimer').textContent=fmt(remaining(s));$('screenLink').textContent='';$('screen').classList.remove('hidden');
+}
+function editScore(k,v){
+ if(!scoreOK(v)){status('0~999,999 사이 정수만 입력하시오.');return}
+ const old=state.scores[state.game][k];if(old===v){status('변경 없음');return}
+ undoStack.push({game:state.game,k,old});if(undoStack.length>100)undoStack.shift();state.scores[state.game][k]=v;changed(GAMES[state.game]+' · '+state.names[k]+' '+v+'점');
+}
+function download(){
+ const s=clone(state);s.timer.remaining=remaining(s);s.timer.end=null;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='형제의밤_공통점수_'+new Date().toISOString().replaceAll(':','-').slice(0,19)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);status('백업 파일 다운로드 요청 완료');
+}
+if(isScreen){
+ $('host').classList.add('hidden');$('screen').classList.remove('hidden');
+ let shown=null;window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==window.opener||e.data?.type!=='bn-score-display')return;try{shown=validate(e.data.state);renderScreen(shown)}catch{}});
+ if(window.opener)window.opener.postMessage({type:'bn-score-ready'},location.origin);
+ setInterval(()=>{if(shown){$('screenTimer').textContent=fmt(remaining(shown));if(window.opener?.closed)$('screenLink').textContent='사회자 화면 연결이 끊겼습니다.'}},250);
+ $('fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen().catch(()=>{})};
+}else if(window.BNRecreation&&BNRecreation.requireHost()){
+ $('host').classList.remove('hidden');
+ try{const raw=localStorage.getItem(KEY);if(raw)state=validate(JSON.parse(raw))}catch{storeOK=false}
+ for(const k of ['A','B','C'])$('team'+k).value=state.names[k];$('seconds').value=state.timer.duration;
+ renderHost();status(storeOK?'준비 완료':'자동 저장에 접근할 수 없습니다. JSON으로 백업하시오.');
+ window.addEventListener('storage',e=>{
+  if(e.key!==KEY||e.storageArea!==localStorage||!e.newValue)return;
+  try{
+   const incoming=validate(JSON.parse(e.newValue));
+   state=incoming;
+   undoStack=[];
+   for(const k of ['A','B','C'])$('team'+k).value=state.names[k];$('seconds').value=state.timer.duration;
+   renderHost();broadcast();status('다른 게임에서 전송한 점수 반영 완료');
+  }catch(err){status('잘못된 점수판 업데이트를 무시했습니다.');}
+ });
+
+ $('openScreen').onclick=()=>{if(popup&&!popup.closed){popup.focus();broadcast();return}popup=window.open(location.href.split('#')[0]+'#screen','bn-scoreboard-screen-3','width=1280,height=720');if(!popup){status('팝업이 차단되었습니다. 브라우저에서 허용하시오.');return}setTimeout(broadcast,350);status('관객 화면을 열었습니다. 스크린으로 옮겨 전체 화면을 누르시오.')};
+ window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===popup&&e.data?.type==='bn-score-ready')broadcast()});
+ $('saveNames').onclick=()=>{try{state=validate(BNRecreation.setTeamNames($('teamA').value,$('teamB').value,$('teamC').value));for(const k of ['A','B','C'])$('team'+k).value=state.names[k];renderHost();broadcast();status('공통 팀 이름 저장 완료')}catch(e){status(e.message)}};
+ document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const [k,d]=b.dataset.add.split(',');editScore(k,Math.max(0,state.scores[state.game][k]+Number(d)))});
+ document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{const k=b.dataset.set,v=$('score'+k).value.trim();if(!v){status('점수를 입력하시오.');return}editScore(k,Number(v))});
+ for(const k of ['A','B','C'])$('score'+k).addEventListener('keydown',e=>{if(e.key==='Enter')document.querySelector('[data-set="'+k+'"]').click()});
+ $('undo').onclick=()=>{const u=undoStack.pop();if(u){state.scores[u.game][u.k]=u.old;changed('마지막 점수 수정 취소')}};
+ $('final').onclick=()=>{state.final=true;changed('최종 결과 공개')};$('normal').onclick=()=>{state.final=false;changed('경기 화면으로 복귀')};
+ $('setTime').onclick=()=>{const n=Number($('seconds').value);if(!Number.isInteger(n)||n<1||n>3600){status('1~3,600초를 입력하시오.');return}state.timer.duration=n;state.timer.remaining=n;state.timer.end=null;changed('타이머 설정')};
+ $('startTimer').onclick=()=>{if(state.timer.end!==null&&remaining(state)>0)return;const n=remaining(state);if(n<=0){status('타이머를 초기화한 후 시작하시오.');return}state.timer.remaining=n;state.timer.end=Date.now()+n*1000;changed('타이머 시작')};
+ $('pauseTimer').onclick=()=>{state.timer.remaining=remaining(state);state.timer.end=null;changed('타이머 일시정지')};
+ $('resetTimer').onclick=()=>{state.timer.remaining=state.timer.duration;state.timer.end=null;changed('타이머 초기화')};$('showTimer').onchange=()=>{state.timer.show=$('showTimer').checked;changed('관객 타이머 표시 변경')};
+ setInterval(()=>{$('hostTimer').textContent=fmt(remaining(state));if(state.timer.end!==null&&remaining(state)===0){state.timer.remaining=0;state.timer.end=null;save();broadcast();status('시간 종료')}},200);
+ $('backup').onclick=download;$('importBtn').onclick=()=>$('importFile').click();
+ $('importFile').onchange=async()=>{const f=$('importFile').files[0];if(!f)return;try{if(f.size>100000)throw Error('점수판 백업만 선택하시오.');const s=validate(JSON.parse(await f.text()));if(!confirm('현재 점수를 백업 파일의 점수로 교체하겠습니까?'))return;state=s;state.timer.remaining=remaining(state);state.timer.end=null;undoStack=[];for(const k of ['A','B','C'])$('team'+k).value=state.names[k];$('seconds').value=state.timer.duration;changed('백업 복구 완료')}catch(e){status('복구 실패: '+e.message)}finally{$('importFile').value=''}};
+ $('resetAll').onclick=()=>{if(!confirm('네 종목의 모든 점수를 0으로 초기화합니까? 팀 이름은 유지됩니다.'))return;state.scores=defaults().scores;state.final=false;state.game=0;undoStack=[];changed('전체 초기화 완료')};
+}
+</script></body></html>
