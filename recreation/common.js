@@ -6,7 +6,7 @@
 "use strict";
 const src=new URL(document.currentScript.src);
 const hub=new URL("../recreation.html",src);
-const KEY="bn-recreation-private-key-v1",UNLOCK="bn-recreation-pin-v1",BOARD="brothers-night-scoreboard-v2";
+const KEY="bn-recreation-private-key-v1",UNLOCK="bn-recreation-pin-v1",BOARD="brothers-night-scoreboard-v2",TEAMSET="bn-recreation-team-configured-v1";
 const PIN_HASH="b8d3db5ee15e3be377f8cf175689348daa5818855aa07b095b9d4428d1127870";
 const gameIndex={price:0,isim:1,mosaic:2,car:3};
 const HASH=/^[A-Za-z0-9_-]{43}$/;
@@ -55,6 +55,14 @@ function validBoard(s){
  return s&&s.v===2&&s.names&&["A","B"].every(t=>typeof s.names[t]==="string"&&s.names[t].trim()&&s.names[t].length<=30)&&Array.isArray(s.scores)&&s.scores.length===4&&s.scores.every(x=>x&&scoreOK(x.A)&&scoreOK(x.B))&&Number.isInteger(s.game)&&s.game>=0&&s.game<4&&typeof s.final==="boolean"&&s.timer&&Number.isInteger(s.timer.duration)&&s.timer.duration>=1&&s.timer.duration<=3600&&Number.isInteger(s.timer.remaining)&&s.timer.remaining>=0&&s.timer.remaining<=3600&&(s.timer.end===null||(Number.isFinite(s.timer.end)&&s.timer.end>=0))&&typeof s.timer.show==="boolean";
 }
 function getBoard(){const raw=localStorage.getItem(BOARD);if(!raw)return fresh();let state=JSON.parse(raw);if(!validBoard(state))throw Error("공통 점수판 저장본을 읽을 수 없습니다. 점수판에서 백업을 확인하세요.");return state}
+function getTeamNames(){const n=getBoard().names;return {A:n.A.trim().slice(0,14)||"A팀",B:n.B.trim().slice(0,14)||"B팀"}}
+function teamsConfigured(){try{return localStorage.getItem(TEAMSET)==="1"}catch{return false}}
+function setTeamNames(a,b){
+ if(!isUnlocked())throw Error("사회자 전용 진행실에서 팀 이름을 설정하세요.");
+ const A=String(a).trim(),B=String(b).trim();
+ if(!A||!B||A.length>14||B.length>14)throw Error("팀 이름은 각각 1~14자로 입력하세요.");
+ const state=getBoard();state.names={A,B};localStorage.setItem(TEAMSET,"1");localStorage.setItem(BOARD,JSON.stringify(state));return state;
+}
 function sendScore(id,a,b){
  if(!isUnlocked())throw Error("사회자 전용 진행실에서 게임을 열어 주세요.");
  const idx=gameIndex[id];if(idx===undefined||!scoreOK(a)||!scoreOK(b))throw Error("전송할 점수를 확인하세요.");
@@ -64,5 +72,5 @@ function sendScore(id,a,b){
 // Audience popups should not retain inherited host secrets. Clearing this
 // per-tab sessionStorage does not log out the opener or alter Firebase.
 if(["#audience","#screen"].includes(location.hash)||["player","screen"].includes(new URLSearchParams(location.search).get("view")))clearHost();
-window.BNRecreation=Object.freeze({takeLinkKey,keyPresent,isUnlocked,unlock,requireHost,readData:game=>decrypt(game),sendScore,getBoard,lock:clearHost});
+window.BNRecreation=Object.freeze({takeLinkKey,keyPresent,isUnlocked,unlock,requireHost,readData:game=>decrypt(game),sendScore,getBoard,getTeamNames,teamsConfigured,setTeamNames,lock:clearHost});
 })();

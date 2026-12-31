@@ -280,8 +280,28 @@ function ensureHostPrivateListeners(qid,phase) {
     hostResult=snap.exists()?snap.data():null; renderHost();
   },err=>setStatus("hostStatus","결과 조회 실패: "+err.code)));
 }
+// Only an authenticated host with an explicitly configured recreation board
+// may synchronize the official room. Never rename during an open/closed round.
+let teamSyncPending=false,teamSyncAttempt="";
+function configuredTeams(){try{return window.BNRecreation?.isUnlocked()&&BNRecreation.teamsConfigured()?BNRecreation.getTeamNames():null}catch{return null}}
+function maybeSyncRoomTeams(){
+ const desired=configuredTeams(),code=hostCode;
+ if(!desired||code!=="BROTHERS"||hostUser?.uid!==ADMIN_UID||!hostRoom||!["lobby","revealed"].includes(hostRoom.status)||teamSyncPending)return;
+ if(hostRoom.teamNames.A===desired.A&&hostRoom.teamNames.B===desired.B)return;
+ const attempt=JSON.stringify([code,hostRoom.status,hostRoom.currentQuestionId,hostRoom.teamNames,desired]);
+ if(attempt===teamSyncAttempt)return;teamSyncAttempt=attempt;teamSyncPending=true;$("startRound").disabled=true;
+ runTransaction(db,async tx=>{
+  const ref=pathRoom(code),snap=await tx.get(ref);
+  if(!snap.exists()||hostCode!==code||hostUser?.uid!==ADMIN_UID)return;
+  const d=snap.data();
+  if(!["lobby","revealed"].includes(d.status))return;
+  if(d.teamNames.A===desired.A&&d.teamNames.B===desired.B)return;
+  tx.update(ref,{teamNames:desired,updatedAt:serverTimestamp()});
+ }).catch(e=>setStatus("hostStatus","공통 팀 이름 반영 실패. 진행실 팀 이름을 확인하세요: "+(e.code||e.message))).finally(()=>{teamSyncPending=false;renderHost();maybeSyncRoomTeams()});
+}
+window.addEventListener("storage",e=>{if(view==="host"&&e.key==="brothers-night-scoreboard-v2"){maybeSyncRoomTeams();renderHost()}});
 function connectHostRoom(code) {
-  clearHostListeners(); hostCode=code; hostRoom=null; hostParticipants=[];
+  clearHostListeners(); hostCode=code; hostRoom=null; hostParticipants=[]; teamSyncAttempt="";
   $("hostRoomControls").classList.remove("hidden");
   $("roomCodeInput").value=code;
   const roomRef=pathRoom(code);
@@ -289,7 +309,7 @@ function connectHostRoom(code) {
     if(!snap.exists()) { hostRoom=null; setStatus("hostStatus","해당 방이 없습니다. 새 방 만들기를 이용하세요."); renderHost(); return; }
     hostRoom=snap.data();
     if(hostRoom.currentQuestionId!==hostActiveQid) connectHostRound(hostRoom.currentQuestionId);
-    renderHost();
+    renderHost();maybeSyncRoomTeams();
   },err=>setStatus("hostStatus","방 연결 실패: "+err.code)));
   hostSubs.push(onSnapshot(pathParticipants(code),snap=>{
     hostParticipants=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(String(b.name),"ko"));
@@ -312,7 +332,7 @@ async function createHostRoom() {
   if(!roomCodeValid(code)) throw Error("방 코드는 영문 대문자·숫자 4~12자로 입력하세요.");
   const existing=await getDoc(pathRoom(code));
   if(existing.exists()) throw Error("이미 존재하는 방 코드입니다. 방 불러오기를 이용하세요.");
-  const names={A:$("teamAName").value.trim()||"A팀",B:$("teamBName").value.trim()||"B팀"};
+  const names=configuredTeams()||{A:$("teamAName").value.trim()||"A팀",B:$("teamBName").value.trim()||"B팀"};
   await setDoc(pathRoom(code),{
     roomCode:code,status:"lobby",currentQuestionId:null,currentQuestionIndex:-1,
     teamNames:names,scores:{A:0,B:0},createdBy:hostUser.uid,
@@ -339,6 +359,7 @@ async function removeInvalidatedParticipant(uid) {
   setStatus("hostStatus","현재 참가자 명단에서 삭제했습니다. 기존 라운드 기록은 유지됩니다.");
 }
 async function startRound() {
+  if(teamSyncPending) throw Error("공통 팀 이름을 적용하고 있습니다. 잠시 후 다시 시작하세요.");
   if(!hostRoom || !["lobby","revealed","invalidated"].includes(hostRoom.status)) throw Error("현재 상태에서는 새 라운드를 시작할 수 없습니다.");
   const retrying=hostRoom.status==="invalidated";
   const snap=await (retrying?getDocsFromServer(pathParticipants(hostCode)):getDocs(pathParticipants(hostCode)));
@@ -514,7 +535,9 @@ function renderHost() {
   if(!connected) return;
   $("teamAName").value=hostRoom.teamNames.A;
   $("teamBName").value=hostRoom.teamNames.B;
-  const teamEditAllowed=["lobby","revealed"].includes(hostRoom.status);
+  const commonTeams=hostCode==="BROTHERS"&&!!configuredTeams();
+  const teamEditAllowed=["lobby","revealed"].includes(hostRoom.status)&&!commonTeams;
+  $("teamAName").title=$("teamBName").title=commonTeams?"진행실에서 공통 팀 이름을 변경하세요.":"";
   $("teamAName").disabled=!teamEditAllowed;
   $("teamBName").disabled=!teamEditAllowed;
   $("saveTeamNames").disabled=!teamEditAllowed;
@@ -545,7 +568,7 @@ function renderHost() {
   ):"라운드 시작 전입니다.";
   const canRetryInvalidated=hostRoom.status==="invalidated";
   $("rosterRecoveryNote").classList.toggle("hidden",!canRetryInvalidated);
-  $("startRound").disabled=rosterActionPending||!(["lobby","revealed"].includes(hostRoom.status)||canRetryInvalidated)
+  $("startRound").disabled=teamSyncPending||rosterActionPending||!(["lobby","revealed"].includes(hostRoom.status)||canRetryInvalidated)
     ||(!canRetryInvalidated&&hostRoom.currentQuestionIndex>=QUESTIONS.length-1);
   $("startRound").textContent=canRetryInvalidated?"무효된 문제 다시 시작":hostRoom.currentQuestionIndex<0?"첫 문제 시작":hostRoom.currentQuestionIndex>=QUESTIONS.length-1?"모든 문제 종료":"다음 문제 시작";
   $("closeRound").disabled=!hostRound||hostRound.phase!=="open"||totalRoster===0||total!==totalRoster;

@@ -565,6 +565,7 @@ h1{margin:0;font-size:24px;letter-spacing:.12em;font-weight:850}
       $("teamB").value = String(backup.teamB || "2팀").slice(0,14);
       $("teamAHead").textContent = $("teamA").value;
       $("teamBHead").textContent = $("teamB").value;
+      sharedTeams();
       buildScoreRows();
       renderQuestion();
       updateTotals();
@@ -599,6 +600,11 @@ h1{margin:0;font-size:24px;letter-spacing:.12em;font-weight:850}
   });
 
 
+  function sharedTeams(){
+    try{const names=BNRecreation.getTeamNames();for(const t of ["A","B"]){$("team"+t).value=names[t];$("team"+t+"Head").textContent=names[t];$("team"+t).readOnly=true;$("team"+t).title="진행실에서 공통 팀 이름을 변경하세요.";}}catch(e){console.warn("팀 이름 동기화 실패",e.message)}
+  }
+  window.addEventListener("storage",e=>{if(e.key==="brothers-night-scoreboard-v2"&&gameData){sharedTeams();saveSession();publishAudienceStatus()}});
+  window.addEventListener("focus",()=>{if(gameData){sharedTeams();publishAudienceStatus()}});
   function loadPriceData(parsed) {
       validateData(parsed);
       gameData = parsed;
@@ -608,6 +614,7 @@ h1{margin:0;font-size:24px;letter-spacing:.12em;font-weight:850}
       scoreState = parsed.questions.map(() => ({a:0,b:0}));
       currentIndex = 0;
       const restored = restoreSession();
+      sharedTeams();
       loader.hidden = true;
       app.hidden = false;
       $("openPriceAudience").disabled = false;
@@ -617,7 +624,7 @@ h1{margin:0;font-size:24px;letter-spacing:.12em;font-weight:850}
       renderQuestion();
       updateTotals();
       if (restored) {
-        saveStatus.textContent = "이전 진행 점수와 팀 이름을 자동 복구했습니다.";
+        saveStatus.textContent = "이전 진행 점수를 자동 복구했습니다. 팀 이름은 진행실과 연결됩니다.";
         saveStatus.style.color = "var(--green)";
       } else {
         saveSession();
