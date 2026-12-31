@@ -5,7 +5,7 @@
 .audience{height:100dvh;min-height:0;padding:clamp(14px,3vh,40px) clamp(14px,4vw,60px);gap:clamp(8px,2vh,22px);overflow:hidden}.audience header{flex-shrink:0}.audience .summary{min-height:0;flex:1 1 0}.audience .scorecard{min-height:0;gap:clamp(6px,1.5vh,18px);padding:clamp(8px,2vh,28px)}.audience .team{font-size:clamp(1.1rem,min(5vw,7vh),4rem)}.audience .number{font-size:clamp(1.7rem,min(20vw,28vh,calc(68vw / var(--digits,1))),13rem);line-height:.95}.audience .subscore{font-size:clamp(.8rem,min(2.4vw,3.5vh),2rem);overflow-wrap:anywhere}.audience .result{font-size:clamp(1.2rem,min(4vw,6vh),3.5rem);flex-shrink:0}.audience .foot{flex-shrink:0}.audience .gameNow{font-size:clamp(1rem,min(3vw,5vh),2.8rem)}.audience .timer{font-size:clamp(1.6rem,min(7vw,8vh),4.5rem)}.audience #screenLink:empty{display:none}.summary,.gameEdit{grid-template-columns:repeat(3,minmax(0,1fr))}.scorecard.c{border-color:#b89cff}.scorecard.c .number{color:#b89cff}.scorecard{min-width:0;overflow-wrap:anywhere}@media(max-width:700px){.gameEdit{grid-template-columns:1fr}}
 </style></head><body>
 <main id="host" class="wrap hidden">
-<header><div><div class="stamp">2026 → 2027 · BROTHERS' NIGHT</div><h1>형제들의 밤 공통 점수판</h1><div class="small">네 종목 점수를 수동으로 입력하고 한 화면에 합산</div></div><button class="primary" id="openScreen">관객용 화면 열기 ↗</button></header>
+<header><div><div class="stamp">2026 → 2027 · BROTHERS' NIGHT</div><h1>형제들의 밤 공통 점수판</h1><div class="small">다섯 종목 점수를 수동으로 입력하고 한 화면에 합산</div></div><button class="primary" id="openScreen">관객용 화면 열기 ↗</button></header>
 <section class="panel"><h2>누적 점수 · 팀 이름</h2><div class="summary"><div class="scorecard a"><label for="teamA">A팀 이름</label><input id="teamA" maxlength="14" value="A팀"><div id="totalA" class="number">0</div></div><div class="scorecard b"><label for="teamB">B팀 이름</label><input id="teamB" maxlength="14" value="B팀"><div id="totalB" class="number">0</div></div><div class="scorecard c"><label for="teamC">C팀 이름</label><input id="teamC" maxlength="14" value="C팀"><div id="totalC" class="number">0</div></div></div><div class="bar" style="margin-top:12px"><button id="saveNames">팀 이름 반영</button><span class="small">점수는 종목별로 관리되며 자동 합산됩니다.</span></div></section>
 <section class="panel"><h2>현재 경기 · 종목별 점수 입력</h2><div id="games" class="games"></div><div class="gameEdit"><div class="edit"><strong id="editNameA">A팀</strong><div class="row"><button data-add="A,-1">−1</button><button data-add="A,1">+1</button><label for="scoreA" class="small">점수</label><input id="scoreA" type="number" min="0" max="999999" step="1" inputmode="numeric"><button data-set="A">반영</button></div></div><div class="edit"><strong id="editNameB">B팀</strong><div class="row"><button data-add="B,-1">−1</button><button data-add="B,1">+1</button><label for="scoreB" class="small">점수</label><input id="scoreB" type="number" min="0" max="999999" step="1" inputmode="numeric"><button data-set="B">반영</button></div></div><div class="edit"><strong id="editNameC">C팀</strong><div class="row"><button data-add="C,-1">−1</button><button data-add="C,1">+1</button><label for="scoreC" class="small">점수</label><input id="scoreC" type="number" min="0" max="999999" step="1" inputmode="numeric"><button data-set="C">반영</button></div></div></div><div class="bar" style="margin-top:12px"><button id="undo">↶ 마지막 점수 수정 취소</button><span class="small">각 게임의 최종 점수를 옮겨 적거나 +1/−1로 진행하시오.</span></div></section>
 <section class="panel"><h2>전체 경기 결과</h2><div class="table"><table><thead><tr><th>종목</th><th id="colA">A팀</th><th id="colB">B팀</th><th id="colC">C팀</th></tr></thead><tbody id="rows"></tbody><tfoot><tr><td>합계</td><td id="sumA">0</td><td id="sumB">0</td><td id="sumC">0</td></tr></tfoot></table></div><div class="bar" style="margin-top:14px"><button id="final" class="primary">최종 결과 공개</button><button id="normal">경기 화면으로 돌아가기</button><span class="mode" id="currentMode">진행 중</span></div></section>
@@ -17,19 +17,19 @@
 <div class="summary"><div class="scorecard a"><div id="screenNameA" class="team">A팀</div><div id="screenA" class="number">0</div><div id="screenGameA" class="subscore"></div></div><div class="scorecard b"><div id="screenNameB" class="team">B팀</div><div id="screenB" class="number">0</div><div id="screenGameB" class="subscore"></div></div><div class="scorecard c"><div id="screenNameC" class="team">C팀</div><div id="screenC" class="number">0</div><div id="screenGameC" class="subscore"></div></div></div>
 <div id="screenResult" class="result hidden"></div><div class="foot"><div id="screenGame" class="gameNow">사회자 연결 대기</div><div id="screenTimer" class="timer hidden">01:00</div></div><div id="screenLink" class="small">사회자 화면에서 ‘관객용 화면 열기’를 사용하시오.</div>
 </main>
-<script src="./common3.js"></script>
+<script src="./common3.js?v=5"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), KEY='brothers-night-scoreboard-3-v1',
-GAMES=['높은 가격 맞추기','이심전심','모자이크 게임','자동차 브랜드 맞히기'];
+GAMES=['높은 가격 맞추기','이심전심','모자이크 게임','자동차 브랜드 맞히기','양세찬 게임'];
 const scoreOK=n=>Number.isInteger(n)&&n>=0&&n<=999999;
 const clone=x=>JSON.parse(JSON.stringify(x));
 const defaults=()=>({v:3,names:{A:'A팀',B:'B팀',C:'C팀'},scores:GAMES.map(()=>({A:0,B:0,C:0})),game:0,final:false,timer:{duration:60,remaining:60,end:null,show:false}});
 const validate=x=>{
- if(!x||x.v!==3||!x.names||!['A','B','C'].every(k=>typeof x.names[k]==='string'&&x.names[k].trim()&&x.names[k].length<=30)||!Array.isArray(x.scores)||x.scores.length!==4||!x.scores.every(s=>s&&scoreOK(s.A)&&scoreOK(s.B)&&scoreOK(s.C))||!Number.isInteger(x.game)||x.game<0||x.game>=x.scores.length||typeof x.final!=='boolean')throw Error('지원하지 않는 점수판 백업입니다.');
+ if(!x||x.v!==3||!x.names||!['A','B','C'].every(k=>typeof x.names[k]==='string'&&x.names[k].trim()&&x.names[k].length<=30)||!Array.isArray(x.scores)||![4,5].includes(x.scores.length)||!x.scores.every(s=>s&&scoreOK(s.A)&&scoreOK(s.B)&&scoreOK(s.C))||!Number.isInteger(x.game)||x.game<0||x.game>=x.scores.length||typeof x.final!=='boolean')throw Error('지원하지 않는 점수판 백업입니다.');
  const t=x.timer;
  if(!t||!Number.isInteger(t.duration)||t.duration<1||t.duration>3600||!Number.isInteger(t.remaining)||t.remaining<0||t.remaining>3600||!(t.end===null||(Number.isFinite(t.end)&&t.end>=0))||typeof t.show!=='boolean')throw Error('타이머 값이 잘못되었습니다.');
- return {v:3,names:{A:x.names.A.trim(),B:x.names.B.trim(),C:x.names.C.trim()},scores:x.scores.map(s=>({A:s.A,B:s.B,C:s.C})),game:x.game,final:x.final,timer:{duration:t.duration,remaining:t.remaining,end:t.end,show:t.show}};
+ return {v:3,names:{A:x.names.A.trim(),B:x.names.B.trim(),C:x.names.C.trim()},scores:[...x.scores.map(s=>({A:s.A,B:s.B,C:s.C})),...Array.from({length:5-x.scores.length},()=>({A:0,B:0,C:0}))],game:x.game,final:x.final,timer:{duration:t.duration,remaining:t.remaining,end:t.end,show:t.show}};
 };
 let state=defaults(),undoStack=[],popup=null,storeOK=true;
 const isScreen=location.hash==='#screen';
@@ -99,6 +99,6 @@ if(isScreen){
  setInterval(()=>{$('hostTimer').textContent=fmt(remaining(state));if(state.timer.end!==null&&remaining(state)===0){state.timer.remaining=0;state.timer.end=null;save();broadcast();status('시간 종료')}},200);
  $('backup').onclick=download;$('importBtn').onclick=()=>$('importFile').click();
  $('importFile').onchange=async()=>{const f=$('importFile').files[0];if(!f)return;try{if(f.size>100000)throw Error('점수판 백업만 선택하시오.');const s=validate(JSON.parse(await f.text()));if(!confirm('현재 점수를 백업 파일의 점수로 교체하겠습니까?'))return;state=s;state.timer.remaining=remaining(state);state.timer.end=null;undoStack=[];for(const k of ['A','B','C'])$('team'+k).value=state.names[k];$('seconds').value=state.timer.duration;changed('백업 복구 완료')}catch(e){status('복구 실패: '+e.message)}finally{$('importFile').value=''}};
- $('resetAll').onclick=()=>{if(!confirm('네 종목의 모든 점수를 0으로 초기화합니까? 팀 이름은 유지됩니다.'))return;state.scores=defaults().scores;state.final=false;state.game=0;undoStack=[];changed('전체 초기화 완료')};
+ $('resetAll').onclick=()=>{if(!confirm('다섯 종목의 모든 점수를 0으로 초기화합니까? 팀 이름은 유지됩니다.'))return;state.scores=defaults().scores;state.final=false;state.game=0;undoStack=[];changed('전체 초기화 완료')};
 }
 </script></body></html>
