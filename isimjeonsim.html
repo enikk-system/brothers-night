@@ -65,6 +65,7 @@
             <article class="team-card a"><div class="team-name" id="hostTeamAName">A TEAM</div><div class="score" id="hostScoreA">0</div><div class="sub">누적 점수</div></article>
             <article class="team-card b"><div class="team-name" id="hostTeamBName">B TEAM</div><div class="score" id="hostScoreB">0</div><div class="sub">누적 점수</div></article>
           </div>
+          <div id="scoreTransferBox" class="actions hidden"><button id="sendCommonScore" disabled>공통 점수판에 최종 점수 전송</button><span id="scoreTransferStatus" class="tiny" role="status"></span></div>
           <h3 id="missingListTitle">미제출자</h3><div id="missingList" class="missing">라운드 시작 전입니다.</div>
           <div class="actions">
             <button class="primary" id="startRound" disabled>문제 시작</button>
@@ -121,6 +122,7 @@
   <section id="screenResults" class="screen-result hidden"></section>
 </div>
 
+<script src="./recreation/common.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {
@@ -131,7 +133,7 @@ import {
 import {
   getFirestore, doc, collection, getDoc, getDocs, onSnapshot,
   writeBatch, runTransaction, setDoc, updateDoc, deleteDoc, serverTimestamp, increment,
-  connectFirestoreEmulator, getDocsFromServer
+  connectFirestoreEmulator, getDocsFromServer, getDocFromServer
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const FIREBASE_CONFIG = {
@@ -505,6 +507,10 @@ function renderHost() {
   const connected=!!hostRoom;
   $("hostRoomControls").classList.toggle("hidden",!connected);
   $("openScreen").disabled=!connected;
+  const commonAvailable=!!window.BNRecreation?.isUnlocked();
+  $("scoreTransferBox").classList.toggle("hidden",!commonAvailable);
+  $("sendCommonScore").disabled=!(commonAvailable&&connected&&hostCode==="BROTHERS"&&hostRoom.status==="revealed");
+
   if(!connected) return;
   $("teamAName").value=hostRoom.teamNames.A;
   $("teamBName").value=hostRoom.teamNames.B;
@@ -595,6 +601,21 @@ $("revealRound").onclick=()=>runHostAction(revealRound);
 $("copyPlayerUrl").onclick=()=>copyValue($("playerUrl").value,"hostStatus");
 $("copyScreenUrl").onclick=()=>copyValue($("screenUrl").value,"hostStatus");
 $("openScreen").onclick=()=>window.open($("screenUrl").value,"_blank","noopener");
+$("sendCommonScore").onclick=async()=>{
+  const status=$("scoreTransferStatus");
+  if(view!=="host"||hostUser?.uid!==ADMIN_UID||!window.BNRecreation?.isUnlocked()||hostCode!=="BROTHERS"||!hostRoom||hostRoom.status!=="revealed"){status.textContent="실전 방의 공개된 결과만 전송할 수 있습니다.";return;}
+  $("sendCommonScore").disabled=true;
+  try{
+    const snap=await getDocFromServer(pathRoom("BROTHERS"));
+    if(!snap.exists()||hostCode!=="BROTHERS"||snap.data().status!=="revealed"||hostUser?.uid!==ADMIN_UID)throw Error("공개가 완료된 실전 방 점수를 확인하세요.");
+    const scores=snap.data().scores;
+    if(!confirm("이심전심 최종 점수를 공통 점수판에 반영할까요? ("+scores.A+" : "+scores.B+")"))return;
+    window.BNRecreation.sendScore("isim",scores.A,scores.B);
+    status.textContent="공통 점수판으로 최종 점수 전송 완료.";
+  }catch(err){status.textContent=err?.message||"전송 실패: 공통 점수판에서 직접 입력하세요.";}
+  finally{renderHost();}
+};
+
 if(view==="host") onAuthStateChanged(hostAuth,async user=>{
   hostUser=user||null;
   if(!user) { $("hostLogin").classList.remove("hidden");$("hostDashboard").classList.add("hidden");return; }
